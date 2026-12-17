@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'terrao-pwa-v1.5-1';
+const CACHE = 'terrao-pwa-v1.6-1';
 const BASE = self.registration.scope;
 const SHELL = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'].map(p => new URL(p, BASE).href);
 self.addEventListener('install', event => {
