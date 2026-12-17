@@ -1,0 +1,237 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Do Terrão à Champions</title><style> *{box-sizing:border-box}body{margin:auto;max-width:760px;padding:14px;background:#101b19;color:#edf5ef;font:16px system-ui}header,section{background:#20332c;border-radius:14px;padding:16px;margin-bottom:12px}h1{font-size:24px;margin:0}h2{margin:0 0 12px}button,input,select{font:inherit;padding:12px;border-radius:9px;border:1px solid #587369}button{background:#305744;color:white;cursor:pointer;min-height:48px}button:hover{background:#40765a}button:disabled{opacity:.4}input,select{width:100%;background:#fff;color:#111;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.primary{background:#16874e;font-weight:bold}.bar{height:9px;background:#14251d;border-radius:8px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:100%;background:#60cf88}.row{display:flex;justify-content:space-between;gap:10px}.muted{color:#b9c9bf;font-size:13px}.entry{padding:9px 0;border-bottom:1px solid #40554b}.celebrate{text-align:center;background:#102d23;padding:15px;border-radius:12px}.lift{animation:lift .9s ease-out both}@keyframes lift{from{transform:translateY(60px)}to{transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.lift{animation:none}}[hidden]{display:none!important}.match-meta{font-size:.88rem;color:#c8d7cc;margin-bottom:8px}.last-play{border-left:3px solid #78c99a;padding:8px 12px;background:#132820;border-radius:5px}.result-score{text-align:center;background:#152b22;padding:15px;border-radius:10px}.result-score span{font-size:.83rem;letter-spacing:.06em;color:#b0c4b5}.result-score h1{font-size:42px;margin:6px 0 0}.match-stats{background:#2e4338;border-radius:8px;padding:10px;margin:10px 0}.pen-call{text-align:center;background:#172e22;padding:20px 14px;border:2px solid #caad58;border-radius:12px}.pen-call span{font-size:.85rem;color:#efcb75;font-weight:bold;letter-spacing:.08em}.pen-call h2{font-size:34px;margin:10px 0;color:#ffdb76}.pen-wrap{position:relative}.pen-score{display:flex;justify-content:space-between;background:#13291f;padding:9px 12px;border-radius:8px 8px 0 0}.pen-wrap canvas{display:block;width:100%;height:auto;touch-action:none;background:#347f4c;border-radius:0 0 10px 10px}.pen-hint{padding:10px 0;min-height:54px;font-weight:600}.power-track{position:relative;border:1px solid #849586;background:linear-gradient(90deg,#b74848 0%,#d9a345 39%,#6cce7c 39%,#6cce7c 71%,#d9a345 71%,#bd4545 100%);border-radius:8px;height:24px;margin:5px 6px 9px}.power-green{position:absolute;left:39%;width:32%;height:100%;border-left:2px solid white;border-right:2px solid white}.power-track i{position:absolute;left:0;top:-5px;height:32px;width:5px;background:#fff;box-shadow:0 0 4px #17261d;transform:translateX(-50%);border-radius:4px}.phase{font-weight:700}.phase.bad{color:#ff9999}.phase.good{color:#80dcaa}.phase.neutral{color:#f0d084}#actions button{line-height:1.35}#event p{line-height:1.5}button:focus-visible{outline:3px solid #e4cb7a;outline-offset:2px}@media(max-width:400px){body{padding:9px}section{padding:12px}h1{font-size:22px}button{padding:10px}} </style><header><div class="muted">MODO CARREIRA • V1.5</div><h1>⚽ Do Terrão à Champions</h1></header><section id="start"><h2>Nova carreira</h2><label>Nome<input id="name" maxlength="40"></label><label>Posição<select id="pos"></select></label><p class="muted">Brasil · 12 anos · dificuldade realista</p><div class="grid"><button id="new" class="primary">Começar carreira</button><button id="resume">Continuar carreira</button></div><p class="muted" style="margin:12px 0 0"><a href="./index.html" download="index.html" style="color:#9ddbb0">Baixar HTML para atualizar o jogo no GitHub</a></p></section><main id="game" hidden><section><div class="row"><div id="avatar"></div><div id="profile" style="flex:1"></div><button id="social">📱 Social</button></div><div id="numbers" class="grid"></div></section><section id="bars" class="grid"></section><section id="event" aria-live="polite"></section><section id="actions" class="grid"></section><section><h2>📖 Diário</h2><div id="log"></div></section><p class="muted" id="saveStatus"></p></main><script>
+'use strict';const $=id=>document.getElementById(id),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],C=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const positions=['Centroavante','Ponta direita','Ponta esquerda','Meia-atacante','Meia central','Volante','Lateral direito','Lateral esquerdo','Zagueiro','Goleiro'];positions.forEach(p=>$('pos').add(new Option(p,p)));const clubs=[['Manaus FC','ASA','Treze','Ferroviário','São José-RS'],['Remo','Paysandu','Amazonas FC','Ceará','Sport','Vila Nova'],['Flamengo','Palmeiras','Corinthians','São Paulo','Santos','Grêmio','Botafogo','Internacional','Fluminense'],['Porto','Benfica','Ajax','Brighton','Borussia Dortmund','Atlético de Madrid','Liverpool','Barcelona','Real Madrid','Manchester City']];let s,locked=false;const key='terrao-career-v14',age=()=>12+Math.floor(s.m/12),year=()=>2027+Math.floor(s.m/12),date=()=>['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][s.m%12]+' '+year(),cat=()=>s.stage===0?'Várzea':s.stage===1?'Peneira':s.pro?'Profissional':age()<13?'Sub-13':age()<15?'Sub-15':age()<17?'Sub-17':'Sub-20',shirt=()=>['#36875a','#2870ae','#b84040','#7861bb'][s.tier];function save(){try{localStorage.setItem(key,JSON.stringify(s));$('saveStatus').textContent='✓ Carreira salva neste navegador'}catch(e){$('saveStatus').textContent='Não foi possível salvar neste navegador.'}}function load(){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}function log(t){s.logs.unshift(date()+' — '+t);s.logs=s.logs.slice(0,1500)}function post(t,bad=false){s.feed.unshift({t,bad,date:date()});s.feed=s.feed.slice(0,40);s.unread++}function avatar(){return `<svg width="76" viewBox="0 0 100 110"><rect width="100" height="110" rx="15" fill="#dce9df"/><path d="M8 110 Q10 78 40 77 H60 Q90 78 92 110" fill="${shirt()}"/><ellipse cx="50" cy="47" rx="25" ry="32" fill="${s.skin}"/><path d="M25 39 Q17 9 50 9 Q84 9 75 39 L65 24 Q47 32 34 23Z" fill="${s.hair}"/><circle cx="40" cy="44" r="3"/><circle cx="60" cy="44" r="3"/><path d="M44 61 Q50 65 56 61" fill="none" stroke="#704438" stroke-width="2"/>${age()>21?`<path d="M30 61 Q50 79 70 61 L65 72 Q50 86 35 72" fill="${s.hair}" opacity=".6"/>`:''}<text x="50" y="104" text-anchor="middle" fill="white">${s.number}</text></svg>`}function render(){ $('avatar').innerHTML=avatar();$('profile').innerHTML=`<h2>${E(s.name)}</h2>${age()} anos · ${date()}<br><b>${E(s.club)}</b><br><span class="muted">${cat()} · ${E(s.pos)}</span><br><span class="phase ${s.form}">${phaseName()}</span>`;$('social').disabled=locked||s.end;$('social').textContent='📱 Social '+(s.unread?'🔴'+s.unread:'');$('numbers').innerHTML=`<div>⭐ Overall ${Math.round(s.ov)}</div><div>💵 R$ ${s.cash.toLocaleString('pt-BR')}</div><div>⚽ ${s.goals} gols · ${s.assists} ass.</div><div>🏆 ${s.titles.length} conquistas</div>`;$('bars').innerHTML=[['Autoconfiança','conf'],['Energia','energy'],['Saúde','health'],['Felicidade','happy'],['Disciplina','disc'],['Confiança do técnico','trust'],['Reputação','rep'],['Estudos','school']].map(([n,k])=>`<div><div class="row muted"><span>${n}</span><b>${Math.round(s[k])}%</b></div><div class="bar"><i style="width:${C(s[k])}%;${k==='conf'?'background:#e9b64b':''}"></i></div></div>`).join('');$('log').innerHTML=s.logs.slice(0,10).map(t=>`<div class="entry">${E(t)}</div>`).join('');save()}
+function screen(title,body,opts,lock=false){locked=lock;render();$('event').innerHTML='<h2>'+title+'</h2>'+body;$('actions').replaceChildren();opts.forEach(([label,fn,main])=>{const b=document.createElement('button');b.textContent=label;if(main)b.className='primary';b.onclick=fn;$('actions').append(b)})}function home(msg=''){if(s.activeMatch)return resumeMatch();if(s.afterMatch)return showMatchResult();if(s.pending.length)return ceremony();if(s.end)return finish();screen(s.scout&&s.stage===0?'👀 Olheiro na arquibancada':s.stage===1?'📋 Peneira':'📅 Novo mês',E(msg|| (s.injury?'Você está lesionado.':s.stage===0&&s.scout?'Um olheiro observará sua próxima partida.':(s.form==='bad'?'Você atravessa uma má fase. Recupere a confiança e administre a energia.':s.form==='good'?'Você vive uma boa fase, mas nada está garantido.':'Prepare-se para a próxima partida. Nem sempre você será decisivo.'))),[...(s.injury?[['🩹 Recuperar',()=>{s.health=C(s.health+20);advance()},true]]:[['⚽ Jogar partida',()=>match(false),true],['⏩ Simular partida',()=>match(true)]]),['🏋️ Treinar',train],['👥 Vida pessoal',life],['💼 Carreira',career],['📊 Estatísticas',stats],['🏆 Sala de troféus',gallery],['📱 Redes sociais',social],['Salvar e sair',()=>{save();$('game').hidden=true;$('start').hidden=false;$('resume').disabled=false} ]])}function action(group,t,ch,gain=0){if(s.used[group])return home('Você já fez uma atividade desta categoria neste mês.');s.used[group]=true;Object.entries(ch).forEach(([k,v])=>s[k]=C(s[k]+v));s.ov=Math.min(s.potential,s.ov+gain*(age()<24?.53:.13));s.peak=Math.max(s.peak,s.ov);log(t);home(t)}function menu(title,group,items){screen(title,'Escolha uma atividade mensal.',[...items.map(([t,ch,g])=>[t,()=>action(group,t,ch,g)]),['Voltar',()=>home()]])}function train(){menu('🏋️ Treinamento','train',[['Finalização',{energy:-13,disc:3,conf:2},1],['Passe e visão',{energy:-9,disc:3},.95],['Velocidade e físico',{energy:-20,disc:3},1.1],['Marcação e reflexos',{energy:-12,disc:3},1],['Treino tático',{energy:-5,trust:5},.8],['Descansar',{energy:23,health:8},0]])}function life(){menu('👥 Vida pessoal','life',[['Estudar',{school:8,disc:6},0],['Amigos',{happy:14,energy:-9},0],['Família',{happy:10,conf:9,energy:6},0],['Dormir cedo',{energy:18,health:5},0],['Videogame até tarde',{happy:10,energy:-19,disc:-5},0],['Preparação mental',{conf:13,disc:3},0]])}function career(){screen('💼 Carreira','Salário: R$ '+s.salary.toLocaleString('pt-BR')+'/mês<br>Empresário: '+(s.agent?'Sim':'Não'),[['Conversar com técnico',()=>action('career','Conversou com técnico',{trust:6,conf:6})],['Buscar olheiros',()=>{if(s.stage===0)s.scout=true;action('career','Buscou oportunidades',{})}],['Contratar empresário',()=>{if(age()<16)return home('Ainda é cedo.');s.agent=true;home('Empresário contratado.')}],...(age()>=30?[['Aposentar-se',()=>screen('Encerrar carreira?','Confirme sua aposentadoria.',[['Confirmar',()=>{s.end=true;finish()}],['Cancelar',()=>home()]],true)]]:[]),['Voltar',()=>home()]])}function social(){if(locked)return;s.unread=0;screen('📱 Futebol Social',`<b>${s.followers.toLocaleString('pt-BR')} seguidores</b>`+s.feed.slice(0,10).map(p=>`<div class="entry">${p.bad?'👎 @corneta_fc':'❤️ @futebol_fans'}<br>${E(p.t)}<br><span class="muted">${p.date}</span></div>`).join(''),[['Ignorar críticas',()=>action('social','Ignorou críticas',{conf:3})],['Responder com respeito',()=>action('social','Respondeu com respeito',{conf:4,rep:3})],['Rebater haters',()=>action('social','Discutiu com haters',{conf:-8,rep:-4,happy:-5})],['Pausa nas redes',()=>{if(!s.used.social)s.offline=2;action('social','Pausa nas redes',{conf:10,happy:5})}],['Postar treino',()=>{if(!s.used.social)s.followers+=25;action('social','Publicou treino',{rep:1,conf:2})}],['Voltar',()=>home()]])}function stats(){screen('📊 Estatísticas',`Jogos: ${s.games}<br>Gols: ${s.goals}<br>Assistências: ${s.assists}<br>Nota média: ${s.games?(s.ratings/s.games).toFixed(2):'—'}<br>Jogos sem gol ou assistência (v1.5): ${s.noContribution}<br>Pênaltis: ${s.penalties.goals}/${s.penalties.attempts}<br>Lesões: ${s.injuries}<br>Maior overall: ${Math.round(s.peak)}<br>Clubes: ${E(s.clubs.join(' → '))}`,[['Voltar',()=>home()]])}function gallery(){screen('🏆 Sala de troféus',s.titles.length?s.titles.map(t=>`<div class="entry">${t.ind?'🥇':'🏆'} <b>${E(t.name)}</b><br>${E(t.club)} · ${t.year}</div>`).join(''):'Nenhum troféu ainda.',[['Voltar',()=>home()]])}
+const attack=[['Cara a cara com o goleiro',['Finalizar colocado','Cavadinha','Esperar defensor','Chutar forte'],[.85,.48,.1,.7],['g','g','n','g']],['Companheiro livre na área',['Chutar de longe','Passar','Driblar dois','Proteger bola'],[.35,.88,.3,.65],['g','a','g','n']],['Pressão de dois adversários',['Forçar drible','Tocar rápido','Chutar de longe','Recuar'],[.3,.88,.08,.7],['n','n','g','n']],['Linha de fundo',['Cruzar para atacante','Chutar sem ângulo','Recuar','Driblar'],[.87,.2,.45,.55],['a','g','n','n']],['Contra-ataque',['Tocar na hora certa','Chutar do meio','Prender bola','Inverter jogo'],[.87,.08,.3,.78],['a','g','n','a']]];const defense=[['Atacante avança',['Carrinho arriscado','Fechar espaço','Abandonar marcação','Pedir cobertura'],[.32,.85,.08,.88]],['Bola recuperada',['Forçar passe','Tocar livre','Driblar na defesa','Afastar'],[.4,.88,.22,.72]],['Cruzamento',['Antecipar','Esperar cair','Sair da marcação','Acompanhar atacante'],[.88,.3,.1,.7]],['Adversário tabela',['Perseguir bola','Bloquear passe','Fazer falta','Cobertura'],[.3,.86,.15,.78]],['Iniciar ataque',['Passe seguro','Lançar sem olhar','Avançar com cobertura','Chutar de longe'],[.85,.3,.78,.1]]];const keeper=[['Atacante sozinho',['Fechar ângulo','Sair sem controle','Ficar parado','Esperar e reagir'],[.88,.25,.3,.7]],['Cruzamento alto',['Sair se livre','Sair sem olhar','Virar costas','Orientar defesa'],[.85,.3,.05,.75]],['Recuo sob pressão',['Driblar','Passar ao lateral','Pegar com mãos','Afastar'],[.2,.88,.05,.7]],['Chute forte',['Posicionar e defender','Uma mão','Sair do gol','Espalmar para lado'],[.85,.3,.08,.8]],['Escanteio',['Organizar marcação','Ignorar','Sair do gol','Observar trajetória'],[.88,.1,.1,.8]]];const extraAttack=[
+['Você recebe de costas, vigiado por um zagueiro.',['Girar e finalizar','Fazer o pivô para o meia','Arriscar uma bicicleta','Devolver e se movimentar'],[.45,.72,.12,.83],['g','a','g','n']],
+['A bola sobra na entrada da área. O chão está molhado.',['Chutar de primeira','Dominar antes de chutar','Tocar para o lado','Tentar encobrir o goleiro'],[.48,.65,.77,.25],['g','g','n','g']],
+['O goleiro saiu mal, mas dois defensores fecham o gol.',['Chutar rasteiro','Tocar para o colega que chega','Tentar driblar todos','Segurar para esperar apoio'],[.51,.68,.30,.57],['g','a','g','n']],
+['O lateral está livre, mas seu marcador já se aproxima.',['Virar o jogo','Forçar cruzamento','Carregar a bola','Tentar uma caneta'],[.82,.47,.58,.24],['n','a','n','n']],
+['Você domina um lançamento longo, com pouco ângulo.',['Finalizar cruzado','Cruzar rasteiro','Voltar a jogada','Chutar no alto'],[.44,.70,.78,.35],['g','a','n','g']],
+['A defesa adversária está bem fechada.',['Arriscar de longe','Circular a bola com o time','Tentar passar entre os zagueiros','Buscar uma tabela curta'],[.28,.86,.32,.68],['g','n','n','a']],
+['Seu time está com dificuldade de manter a posse.',['Voltar para ajudar','Pressionar o portador da bola','Esperar no ataque','Tentar roubar com carrinho'],[.85,.75,.38,.22],['n','n','n','n']],
+['Você tem espaço para acelerar pelo corredor.',['Conduzir e cruzar','Buscar passe por dentro','Chutar de muito longe','Esperar a ultrapassagem'],[.66,.75,.15,.83],['a','a','g','n']],
+['Uma bola aérea chega atrás do seu corpo.',['Cabecear para o gol','Escorar para um companheiro','Dominar e proteger','Tentar voleio'],[.44,.74,.82,.31],['g','a','n','g']],
+['O marcador está cansado e há espaço entre as linhas.',['Arriscar chute colocado','Buscar o passe em profundidade','Conduzir pelo meio','Abusar do drible'],[.55,.72,.68,.25],['g','a','n','n']],
+['Você acaba de perder a bola perto do meio de campo.',['Recompor a defesa','Pressionar imediatamente','Reclamar com o árbitro','Ficar esperando o passe'],[.83,.72,.08,.25],['n','d','n','n']],
+['Seu time precisa segurar o resultado e faltam poucos minutos.',['Conservar a posse','Tentar um chute distante','Prender a bola na bandeirinha','Forçar passe vertical'],[.86,.26,.69,.51],['n','g','n','a']],
+['O goleiro defende um chute e a bola fica viva na área.',['Atacar o rebote','Tocar para o colega','Pedir falta','Esperar o defensor'],[.72,.63,.18,.30],['g','a','n','n']]
+];
+const extraDefense=[
+['O ponta adversário dispara em velocidade.',['Acompanhar por dentro','Dar o bote cedo','Induzir para a lateral','Puxar a camisa'],[.78,.40,.82,.10],['d','d','d','n']],
+['Você está pressionado na saída de bola.',['Passe curto ao volante','Lançar no corredor','Girar sob pressão','Recuar ao goleiro'],[.78,.60,.36,.83],['n','a','n','n']],
+['Um cruzamento vem no segundo pau.',['Disputar pelo alto','Blindar o atacante','Tentar dominar na pequena área','Deixar a bola passar'],[.76,.73,.30,.18],['d','d','n','n']],
+['O atacante prepara um chute de fora da área.',['Bloquear o chute','Fechar a linha de passe','Dar carrinho por trás','Recuar sem pressionar'],[.82,.72,.10,.35],['d','d','n','n']],
+['O time adversário está em superioridade numérica.',['Retardar a jogada','Tentar desarme imediato','Cobrir o lado mais perigoso','Sair correndo à frente'],[.84,.43,.78,.18],['d','d','d','n']],
+['Você sobe para o escanteio ofensivo.',['Atacar o primeiro pau','Aguardar sobra','Escorar para o atacante','Tentar voleio'],[.54,.50,.62,.25],['g','g','a','g']],
+['Você intercepta um passe e seu time pode contra-atacar.',['Acionar atacante no espaço','Conduzir até o meio','Recuar','Arriscar lançamento sem olhar'],[.65,.75,.85,.28],['a','n','n','a']],
+['O jogador adversário tenta uma tabela rápida.',['Acompanhar a corrida','Pressionar quem tem a bola','Tentar antecipar o passe','Fazer falta'],[.77,.65,.74,.20],['d','d','d','n']],
+['Uma bola longa cai entre você e o goleiro.',['Proteger para o goleiro','Afastar para a lateral','Tentar dominar','Disputar sem comunicação'],[.80,.76,.47,.18],['d','d','n','n']],
+['Seu lateral está isolado contra dois adversários.',['Dar cobertura','Acompanhar o atacante central','Abandonar a região','Correr direto para a bola'],[.85,.76,.13,.37],['d','d','n','d']]
+];
+const extraKeeper=[
+['Um chute desvia na zaga e muda de direção.',['Reagir com os pés','Tentar encaixar','Espalmar para longe','Sair antes do chute'],[.68,.49,.77,.18],['d','d','d','n']],
+['O atacante recebe a bola perto da pequena área.',['Reduzir o ângulo','Esperar sobre a linha','Atacar a bola com controle','Deslizar sem pensar'],[.80,.55,.72,.20],['d','d','d','n']],
+['A bola quica à sua frente em campo molhado.',['Espalmar para a lateral','Tentar agarrar de primeira','Amortecer com o corpo','Tocar de calcanhar'],[.81,.45,.74,.08],['d','d','d','n']],
+['Seu time recupera a posse e pode iniciar contra-ataque.',['Lançar para o ponta livre','Tocar curto','Segurar alguns segundos','Chutar sem olhar'],[.66,.83,.76,.25],['a','n','n','n']],
+['Falta perigosa perto da área.',['Organizar a barreira','Ajustar posição e esperar','Antecipar um lado','Ficar fora do centro'],[.82,.75,.35,.18],['d','d','d','n']],
+['O adversário invade a área pela linha de fundo.',['Proteger o primeiro pau','Sair para tentar cortar','Esperar no segundo pau','Abandonar o gol'],[.82,.63,.32,.10],['d','d','d','n']],
+['O zagueiro devolve a bola pressionado.',['Abrir para o lateral','Afastar para longe','Dominar e driblar','Forçar passe central'],[.83,.77,.24,.32],['n','n','n','n']],
+['Um escanteio fechado vem na sua direção.',['Socar a bola','Tentar encaixar no alto','Esperar pelo defensor','Sair sem visão'],[.80,.68,.45,.18],['d','d','d','n']]
+];
+function shuffled(xs){const a=xs.slice();for(let i=a.length-1;i>0;i--){let j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+const role=()=>s.pos==='Goleiro'?'keeper':/Zagueiro|Lateral|Volante/.test(s.pos)?'defense':'attack';
+const phaseName=()=>s.form==='good'?'Boa fase':s.form==='bad'?'Má fase':'Fase irregular';
+function migrate(){
+  if(!['good','bad','neutral'].includes(s.form))s.form='neutral';
+  if(!Number.isFinite(s.formLeft)||s.formLeft<1)s.formLeft=R(3,6);
+  if(!Number.isFinite(s.penMatch)||s.penMatch<=s.games)s.penMatch=Math.floor(s.games/10)*10+R(s.games%10+1,10);
+  if(!s.penalties)s.penalties={attempts:0,goals:0};
+  if(!Number.isFinite(s.noContribution))s.noContribution=0;
+}
+function rollForm(){
+  s.formLeft--;
+  if(s.formLeft<=0){
+    let p=Math.random(),condition=(s.conf+s.energy+s.trust)/3;
+    s.form=p<(condition<58?.48:.30)?'bad':p>(condition>75?.63:.78)?'good':'neutral';
+    s.formLeft=R(3,6);
+    log(s.form==='bad'?'Entrou em uma sequência difícil.':s.form==='good'?'Recuperou a boa fase.':'A fase ficou irregular.');
+  }
+}
+function poisson(lambda){let n=0,p=1;do{p*=Math.random();n++}while(p>Math.exp(-lambda)&&n<9);return n-1}
+function gameParams(){
+  let strength=R(-18,18),talent=(s.ov-(s.tier===3?80:s.tier===2?65:s.tier===1?53:39))/100;
+  let modifier=C(talent*.40+(s.energy-75)/260+(s.conf-65)/260+(s.health-90)/260+(s.form==='good'?.07:s.form==='bad'?-.12:0)-strength/180,-.37,.24);
+  return {strength,modifier};
+}
+function match(sim){
+  if(s.activeMatch)return resumeMatch();
+  migrate();
+  let type=role(),pool=type==='keeper'?[...keeper,...extraKeeper]:type==='defense'?[...defense,...extraDefense]:[...attack,...extraAttack];
+  const {strength,modifier}=gameParams(),goalBase=s.form==='bad'?.92:s.form==='good'?1.20:1.05;
+  let qs=shuffled(pool).slice(0,7).map(q=>{
+    let order=shuffled([0,1,2,3]);return [q[0],order.map(i=>q[1][i]),order.map(i=>q[2][i]),order.map(i=>q[3]?.[i]||(type==='keeper'||type==='defense'?'d':'n'))]
+  });
+  s.activeMatch={sim,qs,k:0,note:6.30+R(-5,5)/20,g:0,a:0,ours:0,theirs:0,teamGoals:Array.from({length:poisson(C(goalBase-strength/32,.4,1.9))},()=>R(0,6)),opponentGoals:Array.from({length:poisson(C(1.15+strength/31,.35,2))},()=>R(0,6)),last:'',modifier,strength,pen:s.games+1===s.penMatch,penStage:'none',timeline:[]};
+  save();resumeMatch();
+}
+function decide(m,q,i){
+  const quality=q[2][i],kind=q[3][i],type=role(),good=Math.random()<C(.17+quality*.60+m.modifier,.07,.90);
+  let text='';
+  if(good){
+    m.note+=kind==='d'?.24:.20;
+    let goalChance=(type==='attack'?(s.pos==='Centroavante'?.23:/Meia/.test(s.pos)?.10:.15):type==='defense'?.035:.012);
+    let assistChance=type==='attack'?(/Meia/.test(s.pos)?.19:s.pos==='Centroavante'?.10:.15):type==='defense'?.085:.035;
+    if(kind==='g'&&Math.random()<C(goalChance+m.modifier*.17,.005,.32)){m.g++;m.ours++;m.note+=.78;text='⚽ GOL! Sua finalização venceu o goleiro.'}
+    else if(kind==='a'&&Math.random()<C(assistChance+m.modifier*.15,.006,.29)){m.a++;m.ours++;m.note+=.57;text='🎯 Assistência! Seu companheiro aproveitou o passe.'}
+    else if(kind==='g'){text=P(['O goleiro defende sua finalização.','A bola passa perto da trave.','O defensor bloqueia o seu chute.']);m.note+=.03}
+    else if(kind==='a')text=P(['Bom passe, mas o companheiro desperdiçou.','Você criou espaço, mas a defesa cortou.','A jogada prossegue sem gol.']);
+    else if(kind==='d'){text=type==='keeper'?'Boa intervenção do goleiro!':'Você neutralizou o ataque.';if(Math.random()<.13&&m.theirs>0)m.theirs--}
+    else text=P(['Você manteve a posse de bola.','Boa movimentação, sem gol.','A equipe conseguiu progredir.','A jogada deu certo, mas não terminou em finalização.']);
+  }else{
+    m.note-=.18+(1-quality)*.13;
+    text=P(kind==='g'?['Você errou a finalização.','Chute sem direção.','O defensor tomou a bola.']:kind==='a'?['Passe interceptado.','O passe saiu forte demais.','O companheiro não conseguiu dominar.']:['A jogada falhou.','Você perdeu a disputa.','O adversário leu sua intenção.']);
+    if(Math.random()<((type==='attack'?.045:.10)+(1-quality)*.10)){m.theirs++;text+=' O adversário marcou no lance seguinte.';m.note-=.23}
+  }
+  let team=(m.teamGoals||[]).filter(i=>i===m.k).length,opp=(m.opponentGoals||[]).filter(i=>i===m.k).length;m.ours+=team;m.theirs+=opp;if(team)text+=' Seu time marcou '+(team===1?'um gol.':team+' gols.');if(opp)text+=' O adversário marcou '+(opp===1?'um gol.':opp+' gols.');m.last=text;m.timeline.push(text);m.k++;
+}
+function resumeMatch(){
+  const m=s.activeMatch;if(!m)return home();
+  if(m.k<m.qs.length){
+    if(m.sim){
+      while(m.k<m.qs.length){let q=m.qs[m.k],weights=q[2].map(v=>Math.max(.05,.20+v*.50+(s.form==='bad'?-v*.18:0)));let sum=weights.reduce((a,b)=>a+b,0),r=Math.random()*sum,ix=0;while(ix<3&&(r-=weights[ix])>0)ix++;decide(m,q,ix)}save();return resumeMatch();
+    }
+    let q=m.qs[m.k];
+    screen('⚽ '+[9,21,34,48,61,74,86][m.k]+' min · '+m.ours+' × '+m.theirs,`<div class="match-meta">Lance ${m.k+1} de ${m.qs.length} · ${phaseName()}</div>${m.last?'<p class="last-play">'+E(m.last)+'</p>':''}<p><b>${E(q[0])}</b></p>`,q[1].map((t,i)=>[t,()=>{if(s.activeMatch!==m)return;decide(m,q,i);save();resumeMatch()}]),true);return;
+  }
+  if(m.pen&&m.penStage!=='complete'){
+    if(m.penStage==='shot')return penaltyResult(m);
+    if(m.penStage==='aim'||m.penStage==='power')return penaltyScreen(m);
+    m.penStage='offer';save();
+    screen('⏱️ 90+3 min · '+m.ours+' × '+m.theirs,`<div class="pen-call"><span>ÚLTIMO LANCE</span><h2>PÊNALTI!</h2><p>O árbitro aponta para a marca da cal. O técnico chama ${E(s.name)} para cobrar. ${m.ours===m.theirs?'Um gol pode decidir a partida.':m.ours+1===m.theirs?'É a chance de buscar o empate.':'A responsabilidade é sua.'}</p></div>`,[['⚽ Bater pênalti',()=>{m.penStage='aim';save();penaltyScreen(m)},true]],true);return;
+  }
+  finishMatch(m);
+}
+function finishMatch(m){
+  if(s.activeMatch!==m)return;
+  const {ours,theirs,g,a}=m;
+  let note=C(m.note+(ours>theirs?.22:ours<theirs?-.18:0),3.5,10);
+  s.games++;s.goals+=g;s.assists+=a;s.ratings+=note;s.sg+=g;s.sa+=a;s.sn+=note;s.sm++;
+  if(!g&&!a)s.noContribution++;
+  if(m.pen)s.penMatch=Math.floor((s.games-1)/10)*10+10+R(1,10);
+  s.energy=C(s.energy-R(13,24));s.trust=C(s.trust+(note-6.3)*2.7);s.conf=C(s.conf+(note-6.3)*2.2);
+  s.rep=C(s.rep+(note>=7.5?1:note<5.7?-.7:.10));
+  s.ov=Math.min(s.potential,Math.max(20,s.ov+(age()<24?(note-6.1)*.105:.015)));s.peak=Math.max(s.peak,s.ov);
+  if(note>=7.7){post('Que atuação! Você foi destaque!');s.followers+=R(8,30)*(s.pro?100:4);s.conf=C(s.conf+2)}
+  else if(note<5.9){post('Atuação abaixo do esperado. Hora de reagir.',true);if(!s.offline)s.conf=C(s.conf-R(4,9));s.followers=Math.max(0,s.followers-5)}
+  else post('Atuação regular.');
+  log(`Partida ${ours} × ${theirs} · Nota ${note.toFixed(1)} · ${g} gols · ${a} assistências`);
+  let msg='';
+  if(s.stage===0&&s.scout){s.scout=false;let chance=C(.12+(note-5.6)*.25+(s.ov-34)/100,.05,.76);if(note>=6.1&&Math.random()<chance){s.stage=1;s.trial=P(clubs[0]);msg='Olheiro convidou você para peneira no '+s.trial}else msg='O olheiro não fez proposta desta vez.'}
+  else if(s.stage===1){if(note>=6.25&&Math.random()<C(.44+(note-6.25)*.22,.44,.85)){s.stage=2;s.club=s.trial;s.clubs.push(s.club);s.trust=45;msg='Você passou na peneira!'}else{s.stage=0;msg='Você não passou na peneira e voltou à várzea.'}}
+  s.afterMatch=true;s.lastResult={ours,theirs,g,a,note,msg,last:m.last,pen:m.pen?m.penOutcome:null};
+  s.activeMatch=null;rollForm();save();showMatchResult();
+}
+function showMatchResult(){
+  const r=s.lastResult;if(!r)return screen('🏁 Partida concluída','Continue para o próximo mês.',[['Avançar um mês',advance,true]],true);
+  screen('🏁 Fim de jogo',`<div class="result-score"><span>${r.ours>r.theirs?'VITÓRIA':r.ours<r.theirs?'DERROTA':'EMPATE'}</span><h1>${r.ours} × ${r.theirs}</h1></div><div class="grid match-stats"><div>Nota <b>${r.note.toFixed(1)}</b></div><div>⚽ ${r.g} gols · ${r.a} assistências</div></div><p>${!r.g&&!r.a?'Você terminou sem participação direta em gols. ':''}${E(r.msg)}</p>${r.pen?'<p>'+E(r.pen.text)+'</p>':''}`,[['Avançar um mês',advance,true]],true);
+}
+let penRAF=0;
+function stopPen(){if(penRAF)cancelAnimationFrame(penRAF);penRAF=0}
+function penaltyScreen(m){
+  stopPen();
+  if(m.penStage==='power')m.penStage='aim'; // reload does not lock the player in a moving meter
+  const W=560,H=380,ball={x:280,y:313},goal={x:114,y:66,w:332,h:122};
+  screen('⚽ Pênalti decisivo',`<div class="pen-wrap"><div class="pen-score">90+3' <b>${m.ours} × ${m.theirs}</b></div><canvas id="penCanvas" width="${W}" height="${H}" aria-label="Arraste a bola para o gol e depois toque no botão de força"></canvas><div id="penHint" class="pen-hint" aria-live="polite">Toque na bola e arraste para cima, na direção do gol.</div><div id="powerBox" hidden><div class="power-track"><div class="power-green"></div><i id="powerNeedle"></i></div><small class="muted">Pare a seta na faixa verde.</small></div><div class="grid" id="aimAlt"><button id="aimLeft">Esquerda</button><button id="aimRight">Direita</button></div></div>`,[['🎯 Mirar no centro',()=>chooseAim(280,135)],['💥 Chutar',()=>shoot(),true]],true);
+  const canvas=$('penCanvas'),ctx=canvas.getContext('2d'),kick=$('actions').lastElementChild,center=$('actions').firstElementChild;
+  let aim=null,drag=null,phase='aim',t0=0,power=.5,animation=null;
+  kick.disabled=true;
+  function pos(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+  function circle(x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}}
+  function line(x1,y1,x2,y2,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+  function jersey(x,y,color,skin,hair,num,scale=1,kicking=0){
+    ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+    // Rounded body, articulated limbs, and the same portrait, skin, hair and shirt as the career avatar.
+    ctx.fillStyle='#14242a';ctx.fillRect(-16,23,32,16);
+    line(-8,35,-14,57,skin,13);line(9,35,13+24*kicking,57-11*kicking,skin,13);
+    line(-14,51,-14,61,'#fff',10);line(13+24*kicking,51-11*kicking,13+24*kicking,61-11*kicking,'#fff',10);
+    line(-17,62,-9,62,'#181d23',8);line(9+24*kicking,62-11*kicking,18+24*kicking,62-11*kicking,'#181d23',8);
+    line(-15,3,-27,24,skin,10);line(15,3,26,23,skin,10);
+    ctx.beginPath();ctx.roundRect(-20,-5,40,40,10);ctx.fillStyle=color;ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText(num,0,24);
+    ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(0,-23,20,25,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=hair;ctx.beginPath();ctx.moveTo(-20,-29);ctx.quadraticCurveTo(-27,-54,0,-54);ctx.quadraticCurveTo(27,-54,20,-29);ctx.lineTo(12,-40);ctx.quadraticCurveTo(-2,-34,-12,-40);ctx.closePath();ctx.fill();
+    circle(-8,-24,2.4,'#181719');circle(8,-24,2.4,'#181719');ctx.beginPath();ctx.moveTo(-5,-11);ctx.quadraticCurveTo(0,-7,5,-11);ctx.strokeStyle='#704438';ctx.lineWidth=1.7;ctx.stroke();
+    if(age()>21&&num===s.number){ctx.beginPath();ctx.moveTo(-16,-11);ctx.quadraticCurveTo(0,10,16,-11);ctx.quadraticCurveTo(0,16,-16,-11);ctx.fillStyle=hair;ctx.globalAlpha=.6;ctx.fill();ctx.globalAlpha=1}
+    ctx.restore();
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='#173d39';ctx.fillRect(0,0,W,68);
+    for(let i=0;i<84;i++){ctx.fillStyle=['#415b55','#526a62','#647d73','#304941'][i%4];ctx.fillRect((i*47)%W,8+(i*17)%42,7,8)}
+    ctx.fillStyle='#347f4c';ctx.fillRect(0,66,W,H-66);for(let i=0;i<6;i++){if(i%2===0){ctx.fillStyle='#398c51';ctx.fillRect(0,66+i*54,W,54)}}
+    ctx.strokeStyle='#d9ebd9';ctx.lineWidth=2;ctx.strokeRect(68,184,424,130);ctx.strokeRect(146,184,268,49);
+    ctx.beginPath();ctx.ellipse(280,314,64,25,0,0,Math.PI);ctx.stroke();
+    ctx.fillStyle='#193c2c';ctx.fillRect(goal.x,goal.y,goal.w,goal.h);
+    ctx.strokeStyle='#92afa0';ctx.lineWidth=.7;for(let x=goal.x;x<=goal.x+goal.w;x+=18)line(x,goal.y,x,goal.y+goal.h,'#85a794',.7);for(let y=goal.y;y<=goal.y+goal.h;y+=15)line(goal.x,y,goal.x+goal.w,y,'#85a794',.7);
+    line(goal.x,goal.y,goal.x,goal.y+goal.h,'#f5f8f5',7);line(goal.x,goal.y,goal.x+goal.w,goal.y,'#f5f8f5',7);line(goal.x+goal.w,goal.y,goal.x+goal.w,goal.y+goal.h,'#f5f8f5',7);
+    const elapsed=animation?C((t-animation.start)/1000,0,1):0;
+    let gx=280+Math.sin(t/430)*72;
+    if(animation)gx=animation.keeperStart+(animation.keeperX-animation.keeperStart)*Math.min(1,elapsed*1.8);
+    jersey(gx,148,'#e4b832','#d0a27d','#403126','1',.68);
+    const approach=animation?Math.min(1,elapsed*3):0;
+    jersey(220+35*approach,290,shirt(),s.skin,s.hair,s.number,.88,animation?Math.sin(Math.min(1,elapsed*2.5)*Math.PI):0);
+    let bx=ball.x,by=ball.y,r=9;
+    if(animation){let f=C((elapsed-.26)/.62,0,1);bx=ball.x+(animation.x-ball.x)*f;by=ball.y+(animation.y-ball.y)*f-Math.sin(f*Math.PI)*24;r=9-4*f}
+    circle(bx,by,r,'#f4f5f0','#1e3330');circle(bx,by,r*.35,'#263331');for(let i=0;i<5;i++){let a=i*2*Math.PI/5;circle(bx+Math.cos(a)*r*.68,by+Math.sin(a)*r*.68,r*.18,'#253331')}
+    let target=drag?project(drag.end):aim;if(target&&phase!=='shot'){ctx.setLineDash([5,6]);line(ball.x,ball.y,target.x,target.y,'#f9df75',2);ctx.setLineDash([]);circle(target.x,target.y,9,'#efd575','#fff');line(target.x-13,target.y,target.x+13,target.y,'#fff',2);line(target.x,target.y-13,target.x,target.y+13,'#fff',2)}
+    if(phase==='power'){power=(Math.sin((t-t0)/190)+1)/2;$('powerNeedle').style.left=(power*100)+'%'}
+    if(animation&&elapsed>=1){stopPen();penaltyResult(m);return}
+    penRAF=requestAnimationFrame(draw);
+  }
+  function project(p){return {x:C(p.x,80,480),y:C(p.y,40,201)}}
+  function chooseAim(x,y){
+    if(phase!=='aim')return;aim={x,y};phase='power';m.penStage='power';save();t0=performance.now();
+    $('penHint').textContent='FORÇA: toque quando a seta estiver no VERDE!';
+    $('powerBox').hidden=false;$('aimAlt').hidden=true;kick.disabled=false;center.textContent='↺ Mirar novamente';center.disabled=false;center.onclick=()=>{phase='aim';aim=null;m.penStage='aim';save();$('penHint').textContent='Arraste a bola para cima, em direção ao gol.';$('powerBox').hidden=true;$('aimAlt').hidden=false;kick.disabled=true;center.textContent='🎯 Mirar no centro';center.onclick=()=>chooseAim(280,135)};
+  }
+  function shoot(){
+    if(phase!=='power'||m.penStage!=='power')return;phase='shot';kick.disabled=true;center.disabled=true;
+    // Green band rewards timing; bad timing, poor angles and a keeper reaction may still cause misses.
+    let quality=1-Math.min(1,Math.abs(power-.55)/.55),accurate=power>=.39&&power<=.71,spread=accurate?10:25+Math.abs(power-.55)*100;
+    let x=aim.x+(Math.random()-.5)*spread*2,y=aim.y+(Math.random()-.5)*spread*1.5;
+    if(power>.9)y-=45;if(power<.14)y+=36;
+    const keeperStart=280+Math.sin(performance.now()/430)*72,keeperX=C(keeperStart+(Math.random()<.56?(x-keeperStart)*.72:R(-125,125)),goal.x+18,goal.x+goal.w-18);
+    let outside=x<goal.x+5||x>goal.x+goal.w-5||y<goal.y+4||y>goal.y+goal.h;
+    let saved=!outside&&Math.abs(x-keeperX)<(accurate?34:63)&&Math.random()<C(.78-quality*.24,.3,.9);
+    let scored=!outside&&!saved,phrase=scored?'⚽ GOL DE PÊNALTI!':saved?'🧤 O goleiro defendeu o pênalti!':'❌ Pênalti perdido! A bola não entrou.';
+    m.penStage='shot';m.penOutcome={scored,text:phrase};s.penalties.attempts++;if(scored){m.g++;m.ours++;m.note+=.72;s.penalties.goals++}else m.note-=.75;
+    m.last=phrase;save();animation={start:performance.now(),x,y,keeperStart,keeperX};$('penHint').textContent=phrase;
+  }
+  canvas.addEventListener('pointerdown',e=>{if(phase==='power'){shoot();return}if(phase!=='aim')return;let p=pos(e);if(Math.hypot(p.x-ball.x,p.y-ball.y)>37){$('penHint').textContent='Comece o movimento tocando na bola.';return}drag={start:p,end:p};canvas.setPointerCapture(e.pointerId);e.preventDefault()});
+  canvas.addEventListener('pointermove',e=>{if(drag){drag.end=pos(e);e.preventDefault()}});
+  canvas.addEventListener('pointerup',e=>{if(!drag||phase!=='aim')return;let p=pos(e),dy=p.y-drag.start.y;drag=null;if(dy>-40){$('penHint').textContent='Arraste mais para cima, na direção do gol.';return}const target=project(p.y<205?p:{x:ball.x+(p.x-ball.x)*1.8,y:ball.y+(p.y-ball.y)*1.8});chooseAim(target.x,target.y)});
+  canvas.addEventListener('pointercancel',()=>{drag=null});
+  $('aimLeft').onclick=()=>chooseAim(155,125);$('aimRight').onclick=()=>chooseAim(405,125);
+  penRAF=requestAnimationFrame(draw);
+}
+function penaltyResult(m){
+  stopPen();if(m.penStage!=='shot')return;
+  screen(m.penOutcome.scored?'⚽ GOOOL!':'Pênalti perdido',`<div class="result-score"><span>PLACAR FINAL</span><h1>${m.ours} × ${m.theirs}</h1></div><p>${E(m.penOutcome.text)}</p>`,[['Encerrar partida',()=>{m.penStage='complete';save();finishMatch(m)},true]],true)
+}
+function award(name,ind=false){s.pending.push({name,ind,club:s.club,year:year(),lifted:false})}function ceremony(){const t=s.pending[0];if(t.lifted)return celebration(t);screen(t.ind?'🥇 Premiação individual':'🏆 CAMPEÕES!',`<div class="celebrate"><div style="font-size:65px">${t.ind?'🥇':'🏆'}</div><h2>${E(t.name)}</h2><p>${E(t.club)} · ${t.year}</p><p>${t.ind?'Seu nome foi anunciado! Suba ao palco.':'Seus companheiros esperam por você no pódio!'}</p></div>`,[[t.ind?'Receber '+(t.name==='Bola de Ouro'?'a Bola de Ouro':'o prêmio'):'🏆 Levantar a taça',()=>{t.lifted=true;s.titles.push({...t});s.conf=C(s.conf+12);s.happy=C(s.happy+18);s.rep=C(s.rep+5);s.followers+=R(500,3000);post('PARABÉNS! '+s.name+' conquistou '+t.name+'!');log('🏆 '+t.name);celebration(t)},true]],true)}function celebration(t){let people='';(t.ind?[172]:[48,110,172,234,296]).forEach((x,i)=>{const skin=x===172?s.skin:['#c58a61','#805033','#e3ae85','#ad7650','#edc39f'][i];people+=`<g><path d="M${x-20} 160 L${x-30} 99 M${x+20} 160 L${x+30} 99" stroke="${skin}" stroke-width="12" stroke-linecap="round"/><rect x="${x-23}" y="145" width="46" height="65" rx="12" fill="${shirt()}"/><circle cx="${x}" cy="125" r="20" fill="${skin}"/><path d="M${x-20} 122 Q${x} 85 ${x+20} 122" fill="${x===172?s.hair:'#30251d'}"/><text x="${x}" y="190" fill="white" text-anchor="middle">${x===172?s.number:i+4}</text></g>`});let confetti='';for(let i=0;i<65;i++)confetti+=`<rect x="${R(5,335)}" y="${R(5,210)}" width="4" height="7" fill="${P(['#f7d05c','#fff','#75d7a0','#f2a16b'])}"/>`;const trophy=t.name==='Bola de Ouro'?'<circle cx="172" cy="53" r="30" fill="#efc54d" stroke="#ffe6a0" stroke-width="4"/><path d="M155 40 L172 30 L190 42 L184 63 L161 63 Z" fill="#c89a29"/><rect x="150" y="85" width="44" height="10" fill="#b98a24"/>':'<path d="M146 22 H198 L194 51 Q190 69 172 74 Q154 69 150 51Z" fill="#f4cf62"/><path d="M148 28 H134 Q130 55 153 56 M196 28 H210 Q214 55 191 56" fill="none" stroke="#e6b847" stroke-width="7"/><rect x="167" y="72" width="10" height="19" fill="#e6b847"/><rect x="153" y="90" width="38" height="8" fill="#f4cf62"/>';screen('🎉 '+(t.ind?'PARABÉNS!':'É CAMPEÃO!'),`<div class="celebrate"><svg viewBox="0 0 344 245" width="100%" role="img" aria-label="Cerimônia de premiação">${confetti}<rect x="10" y="218" width="324" height="23" fill="#d8ad49"/>${people}<g class="lift">${trophy}</g></svg><h2>${E(t.name)}</h2>${E(t.ind?s.name:t.club)} · ${t.year}</div><p>Conquista registrada! Confiança +12 · Felicidade +18</p>`,[['Continuar carreira',()=>{s.pending.shift();home()},true]],true)}
+function advance(){s.afterMatch=false;let studied=s.used.life;s.m++;s.used={};if(s.offline)s.offline--;s.energy=C(s.energy+R(12,22));s.health=C(s.health+3);s.conf=C(s.conf+(58-s.conf)*.035);s.happy=C(s.happy+(s.form==='bad'?-2:s.form==='good'?1:0));if(age()<18&&!studied)s.school=C(s.school-1);if(s.injury)s.injury--;if(s.pro)s.cash+=s.salary;if(s.stage===2&&age()<20)s.ov=Math.min(s.potential,s.ov+.12);if(age()>=32)s.ov=Math.max(20,s.ov-.2-(age()-32)*.05);s.peak=Math.max(s.peak,s.ov);if(s.stage===0&&Math.random()<.3)s.scout=true;if(!s.injury&&Math.random()<(s.energy<55?.16:.035)){s.injury=R(1,3);s.injuries++;s.health=C(s.health-25);log('Lesão: '+s.injury+' meses')}if(s.m%12===11){const avg=s.sm?s.sn/s.sm:0;if(s.stage===2&&s.ov>=40&&Math.random()<(avg>7.2?.30:avg>6.3?.16:.07))award(!s.pro?'Campeonato estadual '+cat():s.tier===3?P(['Champions League','Liga nacional','Copa nacional']):s.tier===2?P(['Brasileirão','Libertadores','Copa do Brasil']):'Campeonato estadual');if(s.pro&&s.ov>=85&&avg>=7.2&&s.tier>=2){if(Math.random()<.25)award('Bola de Ouro',true);if(Math.random()<.28)award('The Best',true)}if(s.pro&&s.sg>=6&&avg>=7.1&&Math.random()<.50)award('Chuteira de Ouro',true);if(s.pro&&age()<21&&s.ov>=72&&avg>=7.3)award('Troféu Kopa',true);if(s.pro&&s.pos==='Goleiro'&&s.ov>=80&&avg>=7.4)award('Troféu Yashin',true);if(s.pro&&s.sg>=4&&Math.random()<.10)award('Prêmio Puskás',true);s.sg=s.sa=s.sn=s.sm=0}if(age()>=42){s.end=true;return home()}if(s.pending.length)return home();if(s.stage===2&&!s.pro&&age()>=16&&s.ov>=54&&s.trust>=52&&Math.random()<.3){const salary=R(1800,6500);return screen('🖊️ Contrato profissional','Salário R$ '+salary,[['Assinar',()=>{s.pro=true;s.salary=salary;log('Primeiro contrato profissional');home()},true],['Recusar',()=>home()]],true)}if(s.stage===2&&s.m-s.last>=7&&s.trust>=55&&Math.random()<(s.agent?.23:.14)){let next=s.tier;if(next===0&&s.ov>=44)next=1;else if(next===1&&s.ov>=57)next=2;else if(next===2&&s.pro&&age()>=18&&s.ov>=73)next=3;if(next>s.tier||Math.random()<.3){const club=P(clubs[next].filter(c=>c!==s.club));s.last=s.m;return screen('📨 Transferência','Proposta do '+club,[['Aceitar',()=>{s.club=club;s.tier=next;s.clubs.push(club);s.trust=45;if(s.pro)s.salary=Math.round(Math.max(s.salary*1.3,2000)*(next+1)/2);log('Transferência para '+club);home()},true],['Recusar',()=>home()]],true)}}if(!s.pro&&s.stage===2&&age()>=21){s.stage=0;s.club='Time do bairro';s.scout=true}if(Math.random()<.52){const ev=P([['Treino extra','Aceitar','Descansar',{trust:8,energy:-13},{energy:10}],['Festa antes do jogo','Ir','Dormir cedo',{happy:12,energy:-19},{energy:10,disc:4}],['Companheiro critica você','Conversar','Discutir',{conf:5},{conf:-8,trust:-8}],['Vídeo viralizou','Manter calma','Rebater críticos',{conf:5,rep:2},{conf:-10,rep:-4}],
+['O técnico avalia cortar você do time titular.','Pedir um plano de melhora','Acusar o técnico de injustiça',{trust:4,conf:2,energy:-4},{trust:-12,conf:-7}],
+['Você tem uma prova no dia seguinte ao treino.','Organizar o estudo e descansar','Ignorar os estudos',{school:6,energy:5,disc:3},{school:-12,disc:-5}],
+['Um colega perdeu o pênalti decisivo.','Apoiar o colega','Criticá-lo no vestiário',{happy:4,trust:3},{trust:-7,rep:-3}],
+['Você sente o desgaste dos últimos jogos.','Pedir redução de carga','Fazer treino pesado mesmo assim',{energy:12,health:5,trust:-1},{energy:-18,health:-9,trust:2}],
+['A torcida está impaciente com seu rendimento.','Concentrar-se no próximo jogo','Responder às críticas',{conf:4,disc:3},{conf:-10,happy:-5,rep:-4}],
+['Seu companheiro disputa a mesma posição.','Treinar em parceria','Entrar em conflito',{trust:3,disc:4,energy:-5},{happy:-6,trust:-8}],
+['O empresário promete uma transferência rápida.','Analisar a proposta com calma','Pressionar a diretoria',{disc:3,conf:2},{trust:-12,happy:-4}],
+['O técnico pede que você jogue fora de posição.','Aceitar e se adaptar','Recusar o pedido',{trust:6,energy:-5},{trust:-11,conf:-3}],
+['Sua sequência sem gols virou notícia.','Focar na equipe','Tentar provar tudo sozinho',{conf:4,disc:3},{conf:-7,trust:-4}],
+['Um amigo convida você para sair antes da decisão.','Descansar e se preparar','Sair até tarde',{energy:10,disc:4},{happy:10,energy:-20,disc:-5}],
+['Seu treinador aponta falhas na parte tática.','Aceitar o feedback','Ignorar a conversa',{trust:5,disc:4},{trust:-8,conf:-3}],
+['O treino de hoje foi ruim e você saiu frustrado.','Pedir ajuda e recuperar','Treinar até a exaustão',{conf:5,energy:6},{energy:-17,health:-5}],
+['O banco de reservas está incomodando você.','Manter a disciplina','Reclamar publicamente',{trust:4,disc:3},{trust:-9,rep:-5}]
+]);return screen('🔔 Evento inesperado',ev[0],[0,1].map(i=>[ev[i+1],()=>{Object.entries(ev[i+3]).forEach(([k,v])=>s[k]=C(s[k]+v));log(ev[0]+': '+ev[i+1]);home()}]),true)}home()}
+function finish(){screen('🏁 Carreira encerrada',`<h2>${E(s.name)}</h2>Jogos: ${s.games}<br>Gols: ${s.goals}<br>Assistências: ${s.assists}<br>Troféus: ${s.titles.length}<br>Patrimônio: R$ ${s.cash.toLocaleString('pt-BR')}<br>Clubes: ${E(s.clubs.join(' → '))}`,[['Nova carreira',()=>{$('game').hidden=true;$('start').hidden=false}],['Sala de troféus',gallery]],true)}function openGame(){migrate();$('start').hidden=true;$('game').hidden=false;home()}$('social').onclick=social;$('resume').disabled=!load();$('resume').onclick=()=>{s=load();if(s)openGame()};$('new').onclick=()=>{let name=$('name').value.trim();if(!name){$('name').focus();return}if(load()&&!confirm('Substituir a carreira salva?'))return;s={name,pos:$('pos').value,m:0,ov:R(30,39),potential:R(74,96),peak:39,energy:88,health:100,happy:74,conf:61,disc:65,trust:45,rep:0,school:70,stage:0,tier:0,pro:false,club:'Time do bairro',clubs:['Várzea'],scout:true,agent:false,salary:0,cash:0,games:0,goals:0,assists:0,ratings:0,injury:0,injuries:0,titles:[],pending:[],last:0,used:{},logs:[],end:false,skin:P(['#f0c6a1','#c98f65','#96603e','#75472f']),hair:P(['#30221b','#191919','#67452b']),number:$('pos').value==='Goleiro'?1:R(2,30),followers:R(15,60),feed:[],unread:0,offline:0,sg:0,sa:0,sn:0,sm:0,afterMatch:false};log('Começou na várzea aos 12 anos.');post('Boa sorte no próximo jogo!');openGame()};
+</script></html>
