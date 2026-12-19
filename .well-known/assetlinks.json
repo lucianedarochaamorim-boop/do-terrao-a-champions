@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.lucianedarochaamorim_boop.twa",
+      "sha256_cert_fingerprints": [
+        "D1:A0:32:F8:29:6B:22:18:7D:65:89:B4:E3:88:53:CD:66:3F:65:57:AA:E7:15:EE:9A:4C:69:BC:96:05:7D:DC"
+      ]
+    }
+  }
+]

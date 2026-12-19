@@ -1,7 +1,7 @@
 'use strict';
-const CACHE = 'terrao-pwa-v1.6-1';
+const CACHE = 'terrao-pwa-v1.7-2';
 const BASE = self.registration.scope;
-const SHELL = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'].map(p => new URL(p, BASE).href);
+const SHELL = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'privacidade.html'].map(p => new URL(p, BASE).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(url => new Request(url, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
@@ -19,7 +19,11 @@ self.addEventListener('fetch', event => {
         await cache.put(SHELL[0], response.clone());
       }
       return response;
-    }).catch(async () => (await caches.match(SHELL[0])) || Response.error()));
+    }).catch(async () => {
+      const path = new URL(req.url).pathname;
+      const target = path === new URL(BASE).pathname ? SHELL[0] : req;
+      return (await caches.match(target)) || Response.error();
+    }));
   } else if (SHELL.includes(req.url)) {
     event.respondWith(caches.match(req).then(cached => cached || fetch(req)));
   }
