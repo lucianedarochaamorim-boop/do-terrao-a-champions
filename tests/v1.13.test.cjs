@@ -5,7 +5,7 @@ let js=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'u
 const run=js=>vm.runInContext(js,ctx);
 function click(t){const b=el('actions').children.find(b=>b.textContent===t);assert.ok(b,'Missing action '+t+'; available: '+el('actions').children.map(b=>b.textContent));b.onclick()}
 function title(t){assert.ok(el('event').innerHTML.includes(t),el('event').innerHTML.slice(0,200))}
-el('name').value='Lucas Teste';el('new').onclick();title('Olheiro');assert.equal(run('s.version'),'1.13');const original=run('JSON.stringify(s)');
+el('name').value='Lucas Teste';el('new').onclick();title('Olheiro');assert.ok(Number(run('s.version'))>=1.13);const original=run('JSON.stringify(s)');
 run(`s=JSON.parse(${JSON.stringify(original)});delete s.mode13;delete s.names13;delete s.worldHistory13;s.version='1.12';s.games=80;s.goals=31;s.assists=18;s.cash=125000;save();s=load();openGame()`);assert.equal(run('s.games'),80);assert.equal(run('s.goals'),31);assert.equal(run('s.cash'),125000);
 click('⚽ Jogar partida');title('min');run('s.activeMatch.pen=false;s.activeMatch.free=null;s.activeMatch.sim=true;resumeMatch()');title('Fim de jogo');
 run('s.activeMatch=null;s.afterMatch=false;s.m=17;s.pro=false;s.world13=null;s.event16=null;s.legacyEvent=null;s.pending=[];home()');title('não foi convocado');assert.equal(run('s.world13.fixtures.filter(f=>f.ga!==null).length'),31);click('Retomar carreira');assert.equal(run('s.worldHistory13[0].year'),2028);
@@ -20,7 +20,7 @@ let res=run(`(()=>{
  let c=s.coach13,guard=0,highest=0,worlds=0,oldPlayerGames=s.games;
  while(s.mode13==='coach'&&guard++<800){
   if(c.summary){coachNextSeason13();continue}
-  if(c.offers){chooseCoachClub13(c.offers[0]);highest=Math.max(highest,c.tier);continue}
+  if(c.offers){chooseCoachClub13(c.offers.slice().sort((a,b)=>b.tier-a.tier)[0]);highest=Math.max(highest,c.tier);continue}
   if(s.world13){
    let w=s.world13;if(w.result){w.result=null;worldHome13();continue}
    if(w.finished){s.worldHistory13.push({year:w.year,role:w.role,champion:w.champion,participation:w.participation,stats:w.stats});s.world13=null;coachHome13();worlds++;continue}

@@ -6,7 +6,7 @@
 --><html lang="pt-BR"><meta charset="utf-8"><meta name="author" content="Lucas Amorim"><meta name="copyright" content="© 2026 Lucas Amorim. Todos os direitos reservados."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Do Terrão à Champions</title><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101b19"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Do Terrão à Champions"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style> *{box-sizing:border-box}body{margin:auto;max-width:760px;padding:14px;background:#101b19;color:#edf5ef;font:16px system-ui}header,section{background:#20332c;border-radius:14px;padding:16px;margin-bottom:12px}h1{font-size:24px;margin:0}h2{margin:0 0 12px}button,input,select{font:inherit;padding:12px;border-radius:9px;border:1px solid #587369}button{background:#305744;color:white;cursor:pointer;min-height:48px}button:hover{background:#40765a}button:disabled{opacity:.4}input,select{width:100%;background:#fff;color:#111;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.primary{background:#16874e;font-weight:bold}.bar{height:9px;background:#14251d;border-radius:8px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:100%;background:#60cf88}.row{display:flex;justify-content:space-between;gap:10px}.muted{color:#b9c9bf;font-size:13px}.entry{padding:9px 0;border-bottom:1px solid #40554b}.celebrate{text-align:center;background:#102d23;padding:15px;border-radius:12px}.lift{animation:lift .9s ease-out both}@keyframes lift{from{transform:translateY(60px)}to{transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.lift{animation:none}}[hidden]{display:none!important}.match-meta{font-size:.88rem;color:#c8d7cc;margin-bottom:8px}.last-play{border-left:3px solid #78c99a;padding:8px 12px;background:#132820;border-radius:5px}.result-score{text-align:center;background:#152b22;padding:15px;border-radius:10px}.result-score span{font-size:.83rem;letter-spacing:.06em;color:#b0c4b5}.result-score h1{font-size:42px;margin:6px 0 0}.match-stats{background:#2e4338;border-radius:8px;padding:10px;margin:10px 0}.pen-call{text-align:center;background:#172e22;padding:20px 14px;border:2px solid #caad58;border-radius:12px}.pen-call span{font-size:.85rem;color:#efcb75;font-weight:bold;letter-spacing:.08em}.pen-call h2{font-size:34px;margin:10px 0;color:#ffdb76}.pen-wrap{position:relative}.pen-score{display:flex;justify-content:space-between;background:#13291f;padding:9px 12px;border-radius:8px 8px 0 0}.pen-wrap canvas{display:block;width:100%;height:auto;touch-action:none;background:#347f4c;border-radius:0 0 10px 10px}.pen-hint{padding:10px 0;min-height:54px;font-weight:600}.power-track{position:relative;border:1px solid #849586;background:linear-gradient(90deg,#b74848 0%,#d9a345 39%,#6cce7c 39%,#6cce7c 71%,#d9a345 71%,#bd4545 100%);border-radius:8px;height:24px;margin:5px 6px 9px}.power-green{position:absolute;left:39%;width:32%;height:100%;border-left:2px solid white;border-right:2px solid white}.power-track i{position:absolute;left:0;top:-5px;height:32px;width:5px;background:#fff;box-shadow:0 0 4px #17261d;transform:translateX(-50%);border-radius:4px}.phase{font-weight:700}.phase.bad{color:#ff9999}.phase.good{color:#80dcaa}.phase.neutral{color:#f0d084}#actions button{line-height:1.35}#event p{line-height:1.5}button:focus-visible{outline:3px solid #e4cb7a;outline-offset:2px}@media(max-width:400px){body{padding:9px}section{padding:12px}h1{font-size:22px}button{padding:10px}} .update-note{background:#152b22;border-left:3px solid #81c78f;padding:10px 12px;color:#d9e8dc;font-size:14px}.skillrow{display:grid;grid-template-columns:1fr 112px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #40554b}.skillrow .bar{margin:6px 0}.skillrow button{font-size:14px;padding:8px}.skillrow button small{font-size:11px;color:#cbddcf}.interview{display:flex;align-items:center;gap:12px;background:#172c24;border-radius:12px;padding:12px}.interview svg{flex-shrink:0}.interview p{margin:6px 0}.museum-banner{background:#112b23;border:1px solid #8d7943;border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:12px}.museum-banner span{font-size:38px}.museum-banner small,.rivalgrid small{display:block;color:#b9c9bf}.trophygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.trophy{border:1px solid #7f8052;background:#243a2d;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:9px 5px;overflow-wrap:anywhere}.trophy span{font-size:30px}.trophy b{font-size:13px}.trophy small{font-size:11px}.trophy.unearned{border-color:#47574f;background:#162921;color:#afbeb1}.trophy-detail{background:#14291f;padding:12px;margin-bottom:8px;border-radius:9px}.trophy-detail h3{margin:0}.rivalgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rivalgrid>div{background:#152a22;border-radius:11px;padding:10px;display:flex;align-items:center;flex-direction:column;text-align:center}.rivalgrid b{margin:5px 0}.compare{margin:12px 0}.compare i{height:7px;border-radius:5px}.compare small{text-align:center;color:#b9c9bf}.fk-controls label{display:block;margin:9px 0;padding:4px 0}.fk-controls label b{float:right;color:#f0d084}.fk-controls input{padding:5px;margin:5px 0 0;accent-color:#73d294}.fk-controls input[type=range]{height:30px;cursor:pointer}#fkPitch svg{display:block;border-radius:0 0 10px 10px}.coachinfo{font-size:12px;color:#c4d8c8;margin:8px 0}.badge16{display:inline-block;background:#b99b49;color:#17261e;border-radius:5px;padding:3px 6px;font-weight:bold;font-size:11px}.pen-score{flex-wrap:wrap}#profile{min-width:0;overflow-wrap:anywhere}#profile h2{font-size:20px;margin-bottom:5px}#social{align-self:flex-start;flex-shrink:0;max-width:92px;padding:9px;font-size:14px}@media(max-width:340px){.trophygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.skillrow{grid-template-columns:1fr 94px}}
 
 .league-head{background:#132820;padding:12px;border-radius:10px;margin-bottom:12px}.league-head h3{font-size:19px;margin:4px 0}.league-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.league-tabs button{padding:9px 5px;font-size:13px;min-height:40px}.league-tabs .selected{background:#26794f;border-color:#8ad5a2;font-weight:700}.league-scroll{overflow-x:auto;max-width:100%;border-radius:8px;border:1px solid #466355}.league-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}.league-table th,.league-table td{padding:8px 5px;text-align:center;border-bottom:1px solid #40554b}.league-table th{color:#c1d4c6;background:#142a20;position:sticky;top:0}.league-table th:nth-child(2),.league-table td:nth-child(2){text-align:left;min-width:130px}.league-table tr:last-child td{border-bottom:0}.league-table .mine{background:#2a6345;font-weight:700}.league-table .pts{font-weight:800;color:#b0f1c2}.league-table .top td:first-child{border-left:3px solid #7ed9a1}.league-table .bottom td:first-child{border-left:3px solid #d9a26e}.clubbadge{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:23px;height:26px;flex:0 0 23px;clip-path:polygon(0 0,100% 0,100% 69%,50% 100%,0 69%);border:1px solid #ecf2db;font-size:10px;font-weight:900;line-height:1;margin-right:5px;color:white;text-shadow:0 1px 2px #171e18}.clubname{display:inline-flex;align-items:center;gap:2px;white-space:normal;min-width:0;line-height:1.2}.league-note{font-size:12px;color:#b9c9bf;margin:9px 0;line-height:1.5}.fixture17{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #40554b;font-size:13px}.fixture17>span:last-child{text-align:right}.fixture17 .score17{background:#152b22;border-radius:7px;padding:7px;font-weight:700;text-align:center;min-width:47px}.fixture17 .clubname{display:inline-flex}.league-section{margin:14px 0 5px;font-size:14px;color:#b4e7c3}.league-wrap{min-width:0}.league-table .rankname{white-space:normal}.league-table td small{display:block;font-weight:normal;color:#d1e2d7}.league-titleline{display:flex;align-items:center;gap:8px}.cup-result{padding:10px;background:#183627;border-radius:8px;text-align:center;margin:10px 0;color:#e3cf7c;font-weight:700}
-.coach-avatar13{width:76px;height:84px;display:grid;place-items:center;font-size:42px;border-radius:15px;background:#213f32;border:1px solid #466355}.coach-avatar13+div{min-width:0}</style><header><div class="muted">MODO CARREIRA • V1.13 — DO JOGADOR À LENDA</div><h1>⚽ Do Terrão à Champions</h1></header><section id="start"><h2>Nova carreira</h2><label>Nome<input id="name" maxlength="40"></label><label>Posição<select id="pos"></select></label><p class="muted">Brasil · 12 anos · dificuldade realista</p><p class="update-note">NOVO: Copa Mundial de Seleções e 20 temporadas como treinador.</p><div class="grid"><button id="new" class="primary">Começar carreira</button><button id="resume">Continuar carreira</button></div></section><main id="game" hidden><section><div class="row"><div id="avatar"></div><div id="profile" style="flex:1"></div><button id="social">📱 Social</button></div><div id="numbers" class="grid"></div></section><section id="bars" class="grid"></section><section id="event" aria-live="polite"></section><section id="actions" class="grid"></section><section><h2>📖 Diário</h2><div id="log"></div></section><p class="muted" id="saveStatus"></p></main><footer class="muted" style="text-align:center;margin:16px 0 4px">© 2026 Lucas Amorim · Criado por Lucas Amorim · Todos os direitos reservados · <a href="./privacidade.html" style="color:#80dcaa">Política de privacidade</a></footer><script>
+.coach-avatar13{width:76px;height:84px;display:grid;place-items:center;font-size:42px;border-radius:15px;background:#213f32;border:1px solid #466355}.coach-avatar13+div{min-width:0}.pitch14{position:relative;isolation:isolate;display:grid;gap:8px;padding:12px 7px;margin:10px 0 7px;border:2px solid #a4d3aa;border-radius:13px;background:repeating-linear-gradient(0deg,#206f4f 0,#206f4f 45px,#265f46 45px,#265f46 90px);overflow:hidden;min-height:365px}.pitch-row14{display:flex;justify-content:center;gap:5px;align-items:center;z-index:1}.pitch-player14{position:relative;flex:0 1 78px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid #87b39c;border-radius:9px;background:#12362bea;color:#f3fffa;padding:7px 3px!important;line-height:1;min-height:62px!important}.pitch-player14 small{font-size:10px;color:#b5dcca;letter-spacing:.5px}.pitch-player14 b{font-size:11px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.player-token14{font-size:19px;font-weight:800;color:#b9f3ac}.pitch-player14 i{position:absolute;right:4px;top:5px;font-style:normal;font-size:9px;background:#dbae55;color:#142719;padding:2px 3px;border-radius:3px}.pitch-player14.out14{border:2px solid #efb16a}.pitch-player14.out14:after{content:'!';position:absolute;left:3px;top:3px;color:#ffd89a;font-weight:bold}.pitch-mid14{position:absolute;top:50%;left:0;right:0;border-top:1px solid #b8dab59a;z-index:0}.pitch-mid14:before{content:'';position:absolute;width:68px;height:68px;border:1px solid #b8dab59a;border-radius:50%;left:50%;top:0;transform:translate(-50%,-50%)}.pitch-box14{position:absolute;width:52%;height:46px;border:1px solid #b8dab59a;left:24%;z-index:0}.top14{top:-1px}.bottom14{bottom:-1px}.roster14 td:nth-child(2){min-width:112px;white-space:normal}.roster14 td{padding:7px 4px}.roster14 small{font-size:10px;color:#b0d0bd}.coach-tag14{background:#dbae55;color:#213225;padding:2px 5px;border-radius:4px;font-size:10px;font-weight:700}.coach-tag14.warn14{background:#efb16a}.youth-card14{padding:11px;margin-bottom:8px;border-radius:10px;border:1px solid #486f56;background:#192f26}.youth-card14 button{width:100%}.youth-ratings14{display:flex;gap:12px;align-items:center;text-align:center}.youth-ratings14 small{display:block;font-size:10px;color:#b9d6c0}.youth-ratings14 strong{font-size:23px;color:#a2e4bd}.promotion14{padding:12px 10px;background:#184f35;border:1px solid #87dca4;border-radius:9px;color:#bbf7c9;font-weight:700;text-align:center;margin:12px 0}.promotion14.relegation14{border-color:#f0b3a1;color:#f8c2b3;background:#4c2928}.league-table .promotion-row14 td:first-child{color:#9fefbb;font-weight:700}.league-table .relegation-row14 td:first-child{color:#f0a898;font-weight:700}</style><header><div class="muted">MODO CARREIRA • V1.14 — CONSTRUA SEU CLUBE</div><h1>⚽ Do Terrão à Champions</h1></header><section id="start"><h2>Nova carreira</h2><label>Nome<input id="name" maxlength="40"></label><label>Posição<select id="pos"></select></label><p class="muted">Brasil · 12 anos · dificuldade realista</p><p class="update-note">NOVO: elenco editável, categorias de base e acesso entre divisões.</p><div class="grid"><button id="new" class="primary">Começar carreira</button><button id="resume">Continuar carreira</button></div></section><main id="game" hidden><section><div class="row"><div id="avatar"></div><div id="profile" style="flex:1"></div><button id="social">📱 Social</button></div><div id="numbers" class="grid"></div></section><section id="bars" class="grid"></section><section id="event" aria-live="polite"></section><section id="actions" class="grid"></section><section><h2>📖 Diário</h2><div id="log"></div></section><p class="muted" id="saveStatus"></p></main><footer class="muted" style="text-align:center;margin:16px 0 4px">© 2026 Lucas Amorim · Criado por Lucas Amorim · Todos os direitos reservados · <a href="./privacidade.html" style="color:#80dcaa">Política de privacidade</a></footer><script>
 'use strict';const $=id=>document.getElementById(id),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],C=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const positions=['Centroavante','Ponta direita','Ponta esquerda','Meia-atacante','Meia central','Volante','Lateral direito','Lateral esquerdo','Zagueiro','Goleiro'];positions.forEach(p=>$('pos').add(new Option(p,p)));const clubs=[["Manauz FC","AZA","Trese","Ferroviáryo","São Jozé-RS","Rio Neggru","Rio Brancu-AC","Goyás","Potyguar","Serrannu"],["Remmu","Paysandú","Amazonaz FC","Cearáh","Sportt","Vyla Nova","Avaý","Piauhy","Uniãu Capixaba","Oestte"],["Flammengu","Palmeirazz","Corinthyans","São Paulu","Santtos","Grêmiu","Botafogu","Internacionall","Fluminensse","Cruzeiru"],["Porttu","Benfyca","Ajjax","Brightton","Borussia Dortmünd","Atlétiko de Madryd","Liverpoll","Barcellona","Real Madryd","Manchesterr City"]];let s,locked=false;const key='terrao-career-v14',age=()=>12+Math.floor(s.m/12),year=()=>2027+Math.floor(s.m/12),date=()=>['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][s.m%12]+' '+year(),cat=()=>s.stage===0?'Várzea':s.stage===1?'Peneira':s.pro?'Profissional':age()<13?'Sub-13':age()<15?'Sub-15':age()<17?'Sub-17':'Sub-20',shirt=()=>kit(currentKitClub())[0];function save(){try{localStorage.setItem(key,JSON.stringify(s));$('saveStatus').textContent='✓ Carreira salva neste navegador'}catch(e){$('saveStatus').textContent='Não foi possível salvar neste navegador.'}}function load(){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}function log(t){s.logs.unshift(date()+' — '+t);s.logs=s.logs.slice(0,1500)}function post(t,bad=false){s.feed.unshift({t,bad,date:date()});s.feed=s.feed.slice(0,40);s.unread++}function avatar(club=currentKitClub()){return `<svg width="76" viewBox="0 0 100 110"><rect width="100" height="110" rx="15" fill="#dce9df"/>${jerseySvg(club,'M8 110 Q10 78 40 77 H60 Q90 78 92 110',s.number,50,104)}<ellipse cx="50" cy="47" rx="25" ry="32" fill="${s.skin}"/><path d="M25 39 Q17 9 50 9 Q84 9 75 39 L65 24 Q47 32 34 23Z" fill="${s.hair}"/><circle cx="40" cy="44" r="3"/><circle cx="60" cy="44" r="3"/><path d="M44 61 Q50 65 56 61" fill="none" stroke="#704438" stroke-width="2"/>${age()>21?`<path d="M30 61 Q50 79 70 61 L65 72 Q50 86 35 72" fill="${s.hair}" opacity=".6"/>`:''}</svg>`}function render(){if(s.mode13==='coach'||s.mode13==='finished')return coachProfile13(); syncAttrs();$('avatar').innerHTML=avatar();$('profile').innerHTML=`<h2>${E(s.name)}</h2>${age()} anos · ${date()}<br><b>${E(currentKitClub())}</b>${currentKitClub()===NATIONAL13?' <span class="badge16">CONVOCAÇÃO</span><br><small>Clube: '+E(s.club)+'</small>':''}<br><span class="muted">${cat()} · ${E(s.pos)}</span><br><span class="phase ${s.form}">${phaseName()}</span>`;$('social').disabled=locked||s.end;$('social').textContent='📱 Social '+(s.unread?'🔴'+s.unread:'');$('numbers').innerHTML=`<div>⭐ Overall ${overallDisplay111()}</div><div>💵 R$ ${s.cash.toLocaleString('pt-BR')}</div><div>⚽ ${s.goals} gols · ${s.assists} ass.</div><div>🏆 ${s.titles.length} conquistas</div>`;$('bars').innerHTML=[['Autoconfiança','conf'],['Energia','energy'],['Saúde','health'],['Felicidade','happy'],['Disciplina','disc'],['Confiança do técnico','trust'],['Reputação','rep'],['Estudos','school']].map(([n,k])=>`<div><div class="row muted"><span>${n}</span><b>${Math.round(s[k])}%</b></div><div class="bar"><i style="width:${C(s[k])}%;${k==='conf'?'background:#e9b64b':''}"></i></div></div>`).join('');$('log').innerHTML=s.logs.slice(0,10).map(t=>`<div class="entry">${E(t)}</div>`).join('');save()}
 function screen(title,body,opts,lock=false){locked=lock;render();$('event').innerHTML='<h2>'+title+'</h2>'+body;$('actions').replaceChildren();opts.forEach(([label,fn,main])=>{const b=document.createElement('button');b.textContent=label;if(main)b.className='primary';b.onclick=fn;$('actions').append(b)})}function home(msg=''){if(s.mode13==='coach')return coachHome13();if(s.mode13==='retired'||s.mode13==='finished')return final13();if(s.activeMatch)return resumeMatch();if(s.afterMatch)return showMatchResult();if(s.world13)return worldHome13();if(s.pending.length)return ceremony();if(s.end)return finish();if(worldDue13('player'))return worldHome13();if(s.event16)return event16();if(s.legacyEvent)return legacyEvent16();screen(s.scout&&s.stage===0?'👀 Olheiro na arquibancada':s.stage===1?'📋 Peneira':'📅 Novo mês',(s.selectionPending?'<p class="last-play">🌐 Você foi convocado para a Seleção Verde-Dourada.</p>':'')+nextMatchNote17()+E(msg|| (s.injury?'Você está lesionado.':s.stage===0&&s.scout?'Um olheiro observará sua próxima partida.':(s.form==='bad'?'Você atravessa uma má fase. Recupere a confiança e administre a energia.':s.form==='good'?'Você vive uma boa fase, mas nada está garantido.':'Prepare-se para a próxima partida. Nem sempre você será decisivo.'))),[...(s.injury?[['🩹 Recuperar',()=>{s.health=C(s.health+20);advance()},true]]:[['⚽ Jogar partida',()=>match(false),true],['⏩ Simular partida',()=>match(true)]]),['🏋️ Treinar atributos',()=>train16()],['👥 Vida pessoal',life],['💼 Carreira',career],['📊 Tabela do campeonato',()=>championship17()],['📊 Estatísticas',stats],['🏆 Museu de conquistas',museum16],['🌐 Histórico mundial',worldHistory13],['⚔️ Rivalidade',rivalScreen],['📱 Redes sociais',social],['Salvar e sair',()=>{save();$('game').hidden=true;$('start').hidden=false;$('resume').disabled=false} ]])}function action(group,t,ch,gain=0){if(s.used[group])return home('Você já fez uma atividade desta categoria neste mês.');s.used[group]=true;Object.entries(ch).forEach(([k,v])=>s[k]=C(s[k]+v));evolveAttributes110(gain*(age()<24?.53:.13));log(t);home(t)}function menu(title,group,items){screen(title,'Escolha uma atividade mensal.',[...items.map(([t,ch,g])=>[t,()=>action(group,t,ch,g)]),['Voltar',()=>home()]])}function train(){menu('🏋️ Treinamento','train',[['Finalização',{energy:-13,disc:3,conf:2},1],['Passe e visão',{energy:-9,disc:3},.95],['Velocidade e físico',{energy:-20,disc:3},1.1],['Marcação e reflexos',{energy:-12,disc:3},1],['Treino tático',{energy:-5,trust:5},.8],['Descansar',{energy:23,health:8},0]])}function life(){menu('👥 Vida pessoal','life',[['Estudar',{school:8,disc:6},0],['Amigos',{happy:14,energy:-9},0],['Família',{happy:10,conf:9,energy:6},0],['Dormir cedo',{energy:18,health:5},0],['Videogame até tarde',{happy:10,energy:-19,disc:-5},0],['Preparação mental',{conf:13,disc:3},0]])}function career(){screen('💼 Carreira','Salário: R$ '+s.salary.toLocaleString('pt-BR')+'/mês<br>Empresário: '+(s.agent?'Sim':'Não'),[['Conversar com técnico',()=>action('career','Conversou com técnico',{trust:6,conf:6})],['Buscar olheiros',()=>{if(s.stage===0)s.scout=true;action('career','Buscou oportunidades',{})}],['Contratar empresário',()=>{if(age()<16)return home('Ainda é cedo.');s.agent=true;home('Empresário contratado.')}],...(age()>=30?[['Aposentar-se',()=>screen('Encerrar carreira?','Confirme sua aposentadoria.',[['Confirmar',()=>{s.end=true;save();finish()}],['Cancelar',()=>home()]],true)]]:[]),['Voltar',()=>home()]])}function social(){if(locked)return;s.unread=0;screen('📱 Futebol Social',`<b>${s.followers.toLocaleString('pt-BR')} seguidores</b>`+s.feed.slice(0,10).map(p=>`<div class="entry">${p.bad?'👎 @corneta_fc':'❤️ @futebol_fans'}<br>${E(p.t)}<br><span class="muted">${p.date}</span></div>`).join(''),[['Ignorar críticas',()=>action('social','Ignorou críticas',{conf:3})],['Responder com respeito',()=>action('social','Respondeu com respeito',{conf:4,rep:3})],['Rebater haters',()=>action('social','Discutiu com haters',{conf:-8,rep:-4,happy:-5})],['Pausa nas redes',()=>{if(!s.used.social)s.offline=2;action('social','Pausa nas redes',{conf:10,happy:5})}],['Postar treino',()=>{if(!s.used.social)s.followers+=25;action('social','Publicou treino',{rep:1,conf:2})}],['Voltar',()=>home()]])}function stats(){screen('📊 Estatísticas',`Jogos: ${s.games}<br>Gols: ${s.goals}<br>Assistências: ${s.assists}<br>Nota média: ${s.games?(s.ratings/s.games).toFixed(2):'—'}<br>Jogos sem gol ou assistência: ${s.noContribution}<br>Pênaltis: ${s.penalties.goals}/${s.penalties.attempts}<br>Faltas: ${s.freekicks.goals}/${s.freekicks.attempts}<br>Seleção: ${s.caps} jogos · ${s.ntGoals} gols<br>Imprensa: ${Math.round(s.press)}% · Moral da equipe: ${Math.round(s.teamMorale)}%<br>Lesões: ${s.injuries}<br>Maior overall: ${Math.max(abilityDisplay110(s.peak),overallDisplay111())}<br>Clubes: ${E(s.clubs.join(' → '))}`,[['Voltar',()=>home()]])}function gallery(){return museum16();screen('🏆 Sala de troféus',s.titles.length?s.titles.map(t=>`<div class="entry">${t.ind?'🥇':'🏆'} <b>${E(t.name)}</b><br>${E(t.club)} · ${t.year}</div>`).join(''):'Nenhum troféu ainda.',[['Voltar',()=>home()]])}
 const attack=[['Cara a cara com o goleiro',['Finalizar colocado','Cavadinha','Esperar defensor','Chutar forte'],[.85,.48,.1,.7],['g','g','n','g']],['Companheiro livre na área',['Chutar de longe','Passar','Driblar dois','Proteger bola'],[.35,.88,.3,.65],['g','a','g','n']],['Pressão de dois adversários',['Forçar drible','Tocar rápido','Chutar de longe','Recuar'],[.3,.88,.08,.7],['n','n','g','n']],['Linha de fundo',['Cruzar para atacante','Chutar sem ângulo','Recuar','Driblar'],[.87,.2,.45,.55],['a','g','n','n']],['Contra-ataque',['Tocar na hora certa','Chutar do meio','Prender bola','Inverter jogo'],[.87,.08,.3,.78],['a','g','n','a']]];const defense=[['Atacante avança',['Carrinho arriscado','Fechar espaço','Abandonar marcação','Pedir cobertura'],[.32,.85,.08,.88]],['Bola recuperada',['Forçar passe','Tocar livre','Driblar na defesa','Afastar'],[.4,.88,.22,.72]],['Cruzamento',['Antecipar','Esperar cair','Sair da marcação','Acompanhar atacante'],[.88,.3,.1,.7]],['Adversário tabela',['Perseguir bola','Bloquear passe','Fazer falta','Cobertura'],[.3,.86,.15,.78]],['Iniciar ataque',['Passe seguro','Lançar sem olhar','Avançar com cobertura','Chutar de longe'],[.85,.3,.78,.1]]];const keeper=[['Atacante sozinho',['Fechar ângulo','Sair sem controle','Ficar parado','Esperar e reagir'],[.88,.25,.3,.7]],['Cruzamento alto',['Sair se livre','Sair sem olhar','Virar costas','Orientar defesa'],[.85,.3,.05,.75]],['Recuo sob pressão',['Driblar','Passar ao lateral','Pegar com mãos','Afastar'],[.2,.88,.05,.7]],['Chute forte',['Posicionar e defender','Uma mão','Sair do gol','Espalmar para lado'],[.85,.3,.08,.8]],['Escanteio',['Organizar marcação','Ignorar','Sair do gol','Observar trajetória'],[.88,.1,.1,.8]]];const extraAttack=[
@@ -54,6 +54,7 @@ function migrate(){
   migrateNames18();
   init16();
   init13();
+  init14();
   if(s.mode13==='player')ensureSeason17();
   if(!Number.isFinite(s.rivalStartGames)){s.rivalStartGames=s.games;s.rivalStartGoals=s.goals;s.rivalStartAssists=s.assists}
   if(s.activeMatch){s.activeMatch.team??=s.club;s.activeMatch.opponent??=opponentFor(false)}
@@ -314,7 +315,7 @@ function init16(){
  if(!Number.isFinite(s.rival.startMonth))s.rival.startMonth=s.m;
  if(!Number.isFinite(s.press))s.press=50;
  if(!Number.isFinite(s.teamMorale))s.teamMorale=65;
- s.version='1.13';
+ s.version='1.14';
 }
 // Attributes are the sole source of truth for the player's overall.
 function syncAttrs(){
@@ -679,7 +680,7 @@ function init13(){
   for(const t of [...s.titles,...s.pending])if(t.club==='Brasil')t.club=NATIONAL13;
   s.names13=true;
  }
- s.version='1.13';
+ s.version='1.14';
 }
 function hub13(){return s.mode13==='coach'?coachHome13():s.mode13==='finished'||s.mode13==='retired'?final13():home()}
 function exit13(){save();$('game').hidden=true;$('start').hidden=false;$('resume').disabled=false}
@@ -790,22 +791,22 @@ function startCoach13(){
  s.playerEnd13={year:year(),age:age(),club:s.club};s.mode13='coach';s.selectionPending=false;s.event16=null;s.legacyEvent=null;s.afterMatch=false;s.activeMatch=null;
  s.m=(Math.floor(s.m/12)+1)*12;
  s.coach13={completed:0,club:null,tier:0,rep:18,morale:65,squad:52,budget:150000,formation:FORMS13[0],tactic:TACTICS13[0],lineup:LINEUPS13[0],titles:[],clubs:[],history:[],games:0,w:0,d:0,l:0,gf:0,ga:0,sacked:0,international:{games:0,w:0,d:0,l:0},offers:shuffled(clubs[0]).slice(0,3).map(club=>({club,tier:0})),season:null};
- log('Iniciou a carreira como treinador.');save();coachHome13()
+ init14();log('Iniciou a carreira como treinador.');save();coachHome13()
 }
-const coachTier13=t=>['Local','Regional','Nacional','Internacional'][t];
+const coachTier13=t=>coachDivision14(t);
 function coachClubOptions13(){let c=s.coach13;return c.offers.map(o=>[o.club+' · '+coachTier13(o.tier),()=>chooseCoachClub13(o),true])}
 function chooseCoachClub13(o){
  const c=s.coach13;if(!c.offers?.some(x=>x.club===o.club&&x.tier===o.tier))return;
  if(c.club!==o.club){c.club=o.club;c.tier=o.tier;c.squad=R(48,58)+o.tier*9;c.morale=65;c.budget=150000*(o.tier+1)**2;c.clubs.push({club:o.club,year:year()});log('Técnico contratado pelo '+o.club)}
- c.offers=null;c.sackedNow=false;save();coachHome13()
+ c.offers=null;c.sackedNow=false;coachData14();save();coachHome13()
 }
 function coachSeason13(){
  let c=s.coach13;
- if(!c.season||c.season.year!==year()){c.season=seasonNew17(year());c.record={w:0,d:0,l:0,gf:0,ga:0,games:0};c.invested=false;c.seasonClub=c.club;c.seasonTier=c.tier;c.budget+=75000*(c.tier+1);c.objective=c.tier===0?6:c.tier===1?5:c.tier===2?4:3}
+ if(!c.season||c.season.year!==year()){c.season=coachSeasonNew14(year());c.record={w:0,d:0,l:0,gf:0,ga:0,games:0};c.invested=false;c.seasonClub=c.club;c.seasonTier=c.tier;c.budget+=75000*(c.tier+1);c.objective=c.tier===0?6:c.tier===1?5:c.tier===2?4:3}
  return c.season
 }
 function coachProfile13(){
- const c=s.coach13;
+ const c=s.coach13;if(c.club)coachData14();
  $('avatar').innerHTML='<div class="coach-avatar13">🎓</div>';
  $('profile').innerHTML='<h2>'+E(s.name)+'</h2>'+age()+' anos · '+date()+'<br><b>'+E(c.club||'Sem clube')+'</b><br><span class="muted">Treinador · '+coachTier13(c.tier)+'</span>';
  $('social').disabled=true;$('social').textContent='Treinador';
@@ -819,37 +820,34 @@ function coachHome13(){
  if(c.result)return coachResult13();
  if(c.summary)return coachSummary13();
  if(c.completed>=20){s.mode13='finished';return final13()}
- if(c.offers)return screen('📨 '+(c.sackedNow?'Busque um novo clube':'Propostas para treinador'),'<p>'+(c.sackedNow?'A diretoria encerrou seu contrato. Algumas equipes ainda acreditam no seu trabalho.':c.club?'Escolha seu próximo desafio ou permaneça no clube.':'Seu primeiro trabalho será em um pequeno clube local. Construa sua reputação para chegar aos grandes clubes.')+'</p>',[...coachClubOptions13(),...(c.club&&!c.sackedNow?[['Permanecer no '+c.club,()=>{c.offers=null;coachHome13()}]]:[]),['Salvar e sair',exit13]],true);
+ if(c.offers)return screen('📨 '+(c.sackedNow?'Busque um novo clube':'Propostas para treinador'),'<p>'+(c.sackedNow?'A diretoria encerrou seu contrato. Algumas equipes ainda acreditam no seu trabalho.':c.club?'Seu clube está na '+E(coachDivision14(c.tier))+'. Permaneça para continuar o projeto ou aceite um novo desafio.':'Seu primeiro trabalho será na Liga Estadual. Desenvolva a base, conquiste o acesso e leve o mesmo clube à Liga Brasileira.')+'</p>',[...coachClubOptions13(),...(c.club&&!c.sackedNow?[['Permanecer no '+c.club,()=>{c.offers=null;coachHome13()}]]:[]),['Salvar e sair',exit13]],true);
  if(worldDue13('coach'))return worldHome13();
  let season=coachSeason13(),l=season.leagues[c.tier+1],f=currentFixture17(l,c.tier+1,s.m%12,c.club),opp=f?(f.a===c.club?f.b:f.a):null,def=LEAGUES17[c.tier+1];
- screen('🎓 Temporada '+(c.completed+1)+' de 20','<div class="league-head"><div class="muted">'+year()+' · '+month17[s.m%12]+'</div><h3>'+E(c.club)+'</h3><p>Objetivo da diretoria: terminar entre os '+c.objective+' primeiros da '+E(def.label)+'.</p></div>'+(f?'<p class="last-play"><b>'+E(f.kind==='cup'?def.cup:def.label)+'</b><br>Próximo adversário: '+E(opp)+'</p>':'<p class="muted">Sem partida oficial neste mês.</p>')+'<p>Esquema: '+E(c.formation)+' · '+E(c.tactic)+' · '+E(c.lineup)+'</p>',[...(f?[['⚽ Preparar partida',()=>coachPrepare13(false),true]]:[['Avançar um mês',()=>coachAdvance13(null),true]]),['📋 Tática e escalação',()=>coachConfig13(coachHome13)],['💼 Mercado e elenco',coachMarket13],['📊 Tabela do campeonato',coachTable13],['🏆 Legado de treinador',coachMuseum13],['🌐 Histórico mundial',worldHistory13],['Salvar e sair',exit13]])
+ screen('🎓 Temporada '+(c.completed+1)+' de 20','<div class="league-head"><div class="muted">'+year()+' · '+month17[s.m%12]+'</div><h3>'+E(c.club)+'</h3><p>Objetivo da diretoria: terminar entre os '+c.objective+' primeiros da '+E(def.label)+'.</p>'+(c.tier<2?'<p class="muted">Os 2 primeiros sobem de divisão'+(c.tier===1?' · Os 2 últimos descem':'')+'.</p>':c.tier===2?'<p class="muted">Elite nacional · Os 2 últimos descem.</p>':'')+'</div>'+(f?'<p class="last-play"><b>'+E(f.kind==='cup'?def.cup:def.label)+'</b><br>Próximo adversário: '+E(opp)+'</p>':'<p class="muted">Sem partida oficial neste mês.</p>')+'<p>Esquema: '+E(c.formation)+' · '+E(c.tactic)+' · '+E(c.lineup)+'</p>',[...(f?[['⚽ Preparar partida',()=>coachPrepare13(false),true],['⏩ Simular partida',()=>coachKickoff13(false,f,true)]]:[['Avançar um mês',()=>coachAdvance13(null),true]]),['👥 Ver elenco',()=>coachRoster14(),true],['🌱 Ver base',()=>coachBase14(),true],['📋 Tática e escalação',()=>coachConfig13(coachHome13)],['💼 Mercado de transferências',coachMarket13],['📊 Tabela do campeonato',coachTable13],['🏆 Legado de treinador',coachMuseum13],['🌐 Histórico mundial',worldHistory13],['Salvar e sair',exit13]])
 }
 function coachConfig13(back){
  const c=s.coach13,opts=(xs,v)=>xs.map(x=>'<option '+(x===v?'selected':'')+'>'+E(x)+'</option>').join('');
- screen('📋 Tática e escalação','<label>Formação<select id="formation13">'+opts(FORMS13,c.formation)+'</select></label><label>Estilo de jogo<select id="tactic13">'+opts(TACTICS13,c.tactic)+'</select></label><label>Escalação<select id="lineup13">'+opts(LINEUPS13,c.lineup)+'</select></label><p class="muted">Atacar aumenta as chances de marcar, mas expõe a defesa. Defender reduz riscos. Rodízio recupera a moral, mas pode reduzir a força do time. A base desenvolve o elenco.</p>',[['Salvar estratégia',()=>{c.formation=$('formation13').value;c.tactic=$('tactic13').value;c.lineup=$('lineup13').value;save();back()},true],['Voltar',back]],true)
+ screen('📋 Tática e escalação','<label>Formação<select id="formation13">'+opts(FORMS13,c.formation)+'</select></label><label>Estilo de jogo<select id="tactic13">'+opts(TACTICS13,c.tactic)+'</select></label><label>Escalação<select id="lineup13">'+opts(LINEUPS13,c.lineup)+'</select></label><p class="muted">Atacar aumenta as chances de marcar, mas expõe a defesa. Defender reduz riscos. Rodízio recupera a moral, mas pode reduzir a força do time. A base desenvolve o elenco.</p>',[['Salvar estratégia',()=>{const form=$('formation13').value,style=$('lineup13').value;c.tactic=$('tactic13').value;if(FORM_ROWS14[form])changeFormation14(form,style!==c.lineup?style:null);c.lineup=style;save();back()},true],['Editar titulares no campo',()=>coachLineup14(back)],['Voltar',back]],true)
 }
-function coachMarket13(){
- const c=s.coach13,cost=85000*(c.tier+1)**2;
- screen('💼 Mercado e elenco','<p>Orçamento: R$ '+c.budget.toLocaleString('pt-BR')+'<br>Qualidade do elenco: '+Math.round(c.squad)+'%<br>Reforço: R$ '+cost.toLocaleString('pt-BR')+' (uma vez por temporada)</p>',[...(!c.invested&&c.budget>=cost?[['Contratar um reforço',()=>{c.budget-=cost;c.squad=C(c.squad+5,35,96);c.invested=true;log('Contratou reforço para '+c.club);coachMarket13()},true]]:[]),['Voltar',coachHome13]],true)
-}
+function coachMarket13(){return coachMarket14()}
 function coachPrepare13(world){
  const c=s.coach13,f=world?worldOwnFixture13():currentFixture17(coachSeason13().leagues[c.tier+1],c.tier+1,s.m%12,c.club);if(!f)return hub13();
  const team=world?NATIONAL13:c.club,opp=f.a===team?f.b:f.a,back=()=>coachPrepare13(world);
- screen('⚽ Preparação da partida','<div class="result-score"><h3>'+E(team)+'</h3>×<h3>'+E(opp)+'</h3></div><p>'+E(c.formation)+' · '+E(c.tactic)+' · '+E(c.lineup)+'</p>',[['Iniciar partida',()=>coachKickoff13(world,f),true],['Alterar tática / escalação',()=>coachConfig13(back)],['Voltar',world?worldHome13:coachHome13]],true)
+ screen('⚽ Preparação da partida','<div class="result-score"><h3>'+E(team)+'</h3>×<h3>'+E(opp)+'</h3></div><p>'+E(c.formation)+' · '+E(c.tactic)+' · '+E(c.lineup)+'</p>',[['Iniciar partida',()=>coachKickoff13(world,f),true],['Alterar tática / escalação',()=>coachConfig13(back)],...(!world?[['Editar titulares no campo',()=>coachLineup14(back)]]:[]),['Voltar',world?worldHome13:coachHome13]],true)
 }
 function coachPower13(world,opp){
- const c=s.coach13,base=world?s.world13.strength[NATIONAL13]:c.squad,enemy=world?s.world13.strength[opp]:coachSeason13().leagues[c.tier+1].strength[opp]+c.tier*9;
+ const c=s.coach13,d14=world?null:coachData14(),base=world?s.world13.strength[NATIONAL13]:lineupStrength14(d14,c.formation),enemy=world?s.world13.strength[opp]:coachSeason13().leagues[c.tier+1].strength[opp]+c.tier*9;
  const d=(base-enemy)/39+(c.morale-65)/130;
  const t={Equilibrado:[0,0],Ofensivo:[.3,.22],Defensivo:[-.22,-.28],'Contra-ataque':[.12,-.05]}[c.tactic];
  const f={'4-3-3':[.11,.04],'4-2-3-1':[.04,-.04],'4-4-2':[0,-.04],'3-5-2':[.16,.12]}[c.formation];
- const lineup=c.lineup==='Rodízio'?-.13:c.lineup==='Dar chance à base'?-.22:0;
+ const lineup=world?(c.lineup==='Rodízio'?-.13:c.lineup==='Dar chance à base'?-.22:0):0;
  return [C(1.28+d+t[0]+f[0]+lineup,.25,3),C(1.2-d+t[1]+f[1]-lineup,.25,3)]
 }
-function coachKickoff13(world,f){
+function coachKickoff13(world,f,sim=false){
  const c=s.coach13;if(c.match)return;
  const team=world?NATIONAL13:c.club,opp=f.a===team?f.b:f.a;
  let [att,def]=coachPower13(world,opp);
- c.match={world,team,opp,kind:f.kind||'world',ours:poisson(att*.48),theirs:poisson(def*.48),att,def};save();coachMatchScreen13()
+ c.match={world,team,opp,xi14:world?null:coachData14().xi.slice(),kind:f.kind||'world',ours:poisson(att*.48),theirs:poisson(def*.48),att,def};save();if(sim)return coachEndMatch13(c.match.ours<c.match.theirs?'attack':c.match.ours>c.match.theirs?'defend':'maintain');coachMatchScreen13()
 }
 function coachMatchScreen13(){
  const c=s.coach13,m=c.match;if(!m)return hub13();
@@ -861,8 +859,8 @@ function coachEndMatch13(choice){
  const mod={maintain:[0,0],attack:[.34,.20],defend:[-.20,-.34],fresh:[.10,-.08]}[choice];
  m.ours+=poisson(C(m.att*.52+mod[0],.08,3));m.theirs+=poisson(C(m.def*.52+mod[1],.08,3));c.match=null;
  if(m.world){worldResolveRound13(s.world13,{ours:m.ours,theirs:m.theirs});c.morale=C(c.morale+(m.ours>m.theirs?2:m.ours<m.theirs?-2:0));save();return worldHome13()}
- c.games++;c.gf+=m.ours;c.ga+=m.theirs;c.record.games++;c.record.gf+=m.ours;c.record.ga+=m.theirs;
- const key=m.ours>m.theirs?'w':m.ours===m.theirs?'d':'l';c[key]++;c.record[key]++;c.morale=C(c.morale+(key==='w'?4:key==='l'?-5:1)+(c.lineup==='Rodízio'?2:0));if(c.lineup==='Dar chance à base'&&Math.random()<.50)c.squad=C(c.squad+1,30,96);
+ recordCoachPlayers14(m);c.games++;c.gf+=m.ours;c.ga+=m.theirs;c.record.games++;c.record.gf+=m.ours;c.record.ga+=m.theirs;
+ const key=m.ours>m.theirs?'w':m.ours===m.theirs?'d':'l';c[key]++;c.record[key]++;c.morale=C(c.morale+(key==='w'?4:key==='l'?-5:1)+(c.lineup==='Rodízio'?2:0));
  const match={team:m.team,opponent:m.opp,ours:m.ours,theirs:m.theirs,g:0,a:0,national:false,competition:m.kind};
  runMonth17(coachSeason13(),s.m%12,match,false);
  c.result={...m,cupInfo:match.cupInfo||''};log('Técnico: '+m.team+' '+m.ours+' × '+m.theirs+' '+m.opp);save();coachResult13()
@@ -874,49 +872,252 @@ function coachResult13(){
 function coachAdvance13(){
  const c=s.coach13,season=coachSeason13(),mo=s.m%12;
  runMonth17(season,mo,null,false);
+ const d14=coachData14();if(d14)d14.roster.forEach(p=>p.fitness=C(p.fitness+8,48,100));
  if(mo===11){
   let l=season.leagues[c.tier+1],def=LEAGUES17[c.tier+1],pos=sorted17(l).findIndex(([n])=>n===c.club)+1,success=pos<=c.objective,wins=[];
   if(l.champion===c.club&&l.playedClubs.includes(c.club))wins.push(def.label);
   if(l.cupChampion===c.club&&l.cupPlayedClubs.includes(c.club))wins.push(def.cup);
   wins.forEach(name=>c.titles.push({name,club:c.club,year:year()}));
   c.rep=C(c.rep+(success?8:-4)+(pos===1?5:0)+(wins.length*4));c.completed++;s.cash+=120000*(c.tier+1)+wins.length*40000;
-  c.summary={year:year(),club:c.club,pos,objective:c.objective,success,wins,record:{...c.record},rep:c.rep};c.history.push({...c.summary});
+  c.summary={year:year(),club:c.club,pos,objective:c.objective,success,wins,record:{...c.record},rep:c.rep,division14:c.tier,moves14:coachMoves14(c)};const movement=c.summary.moves14;const entry={...c.summary,moves14:movement?{from:movement.from,to:movement.to,direction:movement.direction}:null};c.history.push(entry);
   c.sackedNow=!success&&(pos>=9&&c.morale<43||c.rep<12);if(c.sackedNow)c.sacked++;
   log('Temporada de técnico '+c.completed+' · '+pos+'º lugar'+(wins.length?' · '+wins.join(', '):''));save();return coachSummary13()
  }
  s.m++;save();coachHome13()
 }
 function coachSummary13(){
- const c=s.coach13,r=c.summary;
- screen('🏁 Temporada '+c.completed+' / 20','<div class="celebrate"><h2>'+E(r.club)+' · '+r.year+'</h2><p>'+r.pos+'º lugar · '+(r.success?'Objetivo alcançado':'Objetivo não alcançado')+'</p></div><p>'+r.record.games+' jogos · '+r.record.w+' vitórias · '+r.record.d+' empates · '+r.record.l+' derrotas</p><p>'+(r.wins.length?'🏆 '+E(r.wins.join(' · ')):'Nenhum título nesta temporada.')+'</p><p>Reputação: '+Math.round(r.rep)+'%</p>'+(c.sackedNow?'<p>A diretoria decidiu encerrar seu contrato.</p>':''),[[c.completed===20?'🏆 Ver legado final':'Iniciar próxima temporada',()=>coachNextSeason13(),true],['Ver conquistas',coachMuseum13],['Salvar e sair',exit13]],true)
+ const c=s.coach13,r=c.summary;if(!r.moves14)r.moves14=coachMoves14(c);
+ screen('🏁 Temporada '+c.completed+' / 20','<div class="celebrate"><h2>'+E(r.club)+' · '+r.year+'</h2><p>'+r.pos+'º lugar · '+(r.success?'Objetivo alcançado':'Objetivo não alcançado')+'</p></div><p>'+r.record.games+' jogos · '+r.record.w+' vitórias · '+r.record.d+' empates · '+r.record.l+' derrotas</p><p>'+(r.wins.length?'🏆 '+E(r.wins.join(' · ')):'Nenhum título nesta temporada.')+'</p><p>Reputação: '+Math.round(r.rep)+'%</p>'+coachPromotionNote14(r)+(c.sackedNow?'<p>A diretoria decidiu encerrar seu contrato.</p>':''),[[c.completed===20?'🏆 Ver legado final':'Iniciar próxima temporada',()=>coachNextSeason13(),true],['Ver conquistas',coachMuseum13],['Salvar e sair',exit13]],true)
 }
 function coachNextSeason13(){
- const c=s.coach13;if(!c.summary)return;c.summary=null;
+ const c=s.coach13;if(!c.summary)return;
+ const movement=c.summary.moves14||coachMoves14(c);endClubYear14();
+ if(movement){
+  c.divisions14=movement.next;
+  if(movement.to>=0){c.tier=movement.to;if(movement.direction>0){c.promotions14++;c.rep=C(c.rep+6);c.budget+=90000*(c.tier+1);log('⬆ '+c.club+' conquistou acesso à '+coachDivision14(c.tier))}else if(movement.direction<0){c.relegations14++;log('⬇ '+c.club+' caiu para '+coachDivision14(c.tier))}}
+ }
+ c.summary=null;
  if(c.completed>=20){s.mode13='finished';log('🏆 Jogo zerado após 20 temporadas como treinador.');save();return final13()}
  s.m++;c.season=null;
  const next=c.tier+1,threshold=[0,34,54,76],minYears=[0,2,4,7];
- if(c.sackedNow){c.club=null;c.tier=Math.max(0,c.tier-1);c.offers=shuffled(clubs[c.tier]).slice(0,3).map(club=>({club,tier:c.tier}))}
+ if(c.sackedNow){c.club=null;c.tier=Math.max(0,c.tier-1);c.offers=shuffled(c.divisions14[c.tier]).slice(0,3).map(club=>({club,tier:c.tier}))}
  else{
-  c.offers=shuffled(clubs[c.tier].filter(n=>n!==c.club)).slice(0,2).map(club=>({club,tier:c.tier}));
-  if(next<=3&&c.rep>=threshold[next]&&c.completed>=minYears[next]&&c.history.at(-1).success)c.offers.unshift(...shuffled(clubs[next]).slice(0,2).map(club=>({club,tier:next})));
+  c.offers=shuffled(c.divisions14[c.tier].filter(n=>n!==c.club)).slice(0,2).map(club=>({club,tier:c.tier}));
+  if(next<=3&&c.rep>=threshold[next]&&c.completed>=minYears[next]&&c.history.at(-1).success)c.offers.push(...shuffled(c.divisions14[next]).slice(0,2).map(club=>({club,tier:next})));
  }
  save();coachHome13()
 }
 function coachTable13(back=coachHome13){
  const c=s.coach13,l=coachSeason13().leagues[c.tier+1],def=LEAGUES17[c.tier+1];
- const html='<h3>'+E(def.label)+'</h3><div class="league-scroll"><table class="league-table"><thead><tr><th>Pos</th><th>Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Pts</th></tr></thead><tbody>'+sorted17(l).map(([n,r],i)=>'<tr class="'+(n===c.club?'mine':'')+'"><td>'+(i+1)+'</td><td>'+clubLabel17(n)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga)+'</td><td>'+ (r.w*3+r.d)+'</td></tr>').join('')+'</tbody></table></div><h3>'+E(def.cup)+'</h3>'+l.cup.map(fixtureHTML17).join('');
+ const html='<h3>'+E(def.label)+'</h3><p class="muted">'+(c.tier<2?'⬆ 2 primeiros promovidos':c.tier===2?'Elite nacional · sem acesso para a Europa':'Competição europeia · sem acesso ou descenso nacional')+(c.tier===1||c.tier===2?' · ⬇ 2 últimos rebaixados':'')+'</p><div class="league-scroll"><table class="league-table"><thead><tr><th>Pos</th><th>Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Pts</th></tr></thead><tbody>'+sorted17(l).map(([n,r],i)=>'<tr class="'+(n===c.club?'mine ':'')+(c.tier<2&&i<2?'promotion-row14':(c.tier===1||c.tier===2)&&i>=8?'relegation-row14':'')+'"><td>'+(i+1)+(c.tier<2&&i<2?' ↑':(c.tier===1||c.tier===2)&&i>=8?' ↓':'')+'</td><td>'+clubLabel17(n)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga)+'</td><td>'+ (r.w*3+r.d)+'</td></tr>').join('')+'</tbody></table></div><h3>'+E(def.cup)+'</h3>'+l.cup.map(fixtureHTML17).join('');
  screen('📊 Campeonato do treinador',html,[['Voltar',back]],true)
 }
 function coachMuseum13(){
- const c=s.coach13,html='<div class="museum-banner"><span>🏆</span><div><b>'+c.titles.length+' títulos</b><small>Carreira de treinador</small></div></div>'+c.titles.slice().reverse().map(t=>'<div class="entry">🏆 <b>'+E(t.name)+'</b><br>'+E(t.club)+' · '+t.year+'</div>').join('')+'<h3>Histórico de temporadas</h3>'+c.history.slice().reverse().map(r=>'<div class="entry">'+r.year+' · '+E(r.club)+' · '+r.pos+'º lugar<br>'+r.record.w+' V · '+r.record.d+' E · '+r.record.l+' D '+(r.wins.length?' · 🏆 '+E(r.wins.join(' / ')):'')+'</div>').join('');
+ const c=s.coach13,html='<div class="museum-banner"><span>🏆</span><div><b>'+c.titles.length+' títulos</b><small>Carreira de treinador · '+(c.promotions14||0)+' acessos</small></div></div>'+c.titles.slice().reverse().map(t=>'<div class="entry">🏆 <b>'+E(t.name)+'</b><br>'+E(t.club)+' · '+t.year+'</div>').join('')+'<h3>Histórico de temporadas</h3>'+c.history.slice().reverse().map(r=>'<div class="entry">'+r.year+' · '+E(r.club)+' · '+r.pos+'º lugar '+(r.moves14?.direction>0?'· ⬆ Acesso':r.moves14?.direction<0?'· ⬇ Rebaixamento':'')+'<br>'+r.record.w+' V · '+r.record.d+' E · '+r.record.l+' D '+(r.wins.length?' · 🏆 '+E(r.wins.join(' / ')):'')+'</div>').join('');
  screen('🏆 Museu do treinador',html,[['Voltar',hub13]],true)
 }
 function final13(){
  const c=s.coach13,done=s.mode13==='finished',playerEnd=s.playerEnd13;
  let html='<div class="celebrate"><div style="font-size:60px">'+(done?'🏆':'👏')+'</div><h2>'+E(s.name)+'</h2><p>'+(done?'20 temporadas como treinador · carreira completa':'Carreira de jogador encerrada')+'</p></div><h3>Legado como jogador'+(playerEnd?' · '+playerEnd.age+' anos':'')+'</h3>'+playerSummary13();
- if(c)html+='<h3>Legado como treinador</h3><div class="grid match-stats"><div>'+c.completed+' temporadas</div><div>'+c.games+' jogos de clube</div><div>'+c.w+' V · '+c.d+' E · '+c.l+' D</div><div>'+ (c.games?Math.round((c.w*3+c.d)/(c.games*3)*100):0)+'% aproveitamento</div><div>🏆 '+c.titles.length+' títulos</div><div>🌐 '+c.international.games+' jogos pela seleção</div></div><p><b>Clubes:</b> '+E(c.clubs.map(x=>x.club).join(' → '))+'</p>';
+ if(c)html+='<h3>Legado como treinador</h3><div class="grid match-stats"><div>'+c.completed+' temporadas</div><div>'+c.games+' jogos de clube</div><div>'+c.w+' V · '+c.d+' E · '+c.l+' D</div><div>'+ (c.games?Math.round((c.w*3+c.d)/(c.games*3)*100):0)+'% aproveitamento</div><div>🏆 '+c.titles.length+' títulos</div><div>⬆ '+(c.promotions14||0)+' acessos</div><div>🌐 '+c.international.games+' jogos pela seleção</div></div><p><b>Clubes:</b> '+E(c.clubs.map(x=>x.club).join(' → '))+'</p>';
  html+='<p>Patrimônio final: R$ '+s.cash.toLocaleString('pt-BR')+'</p>';
  screen(done?'🏆 JOGO ZERADO!':'🏁 Aposentadoria definitiva',html,[['Museu do jogador',museum16],...(c?[['Museu do treinador',coachMuseum13]]:[]),['Histórico mundial',worldHistory13],['Nova carreira',exit13]],true)
+}
+
+// Version 1.14: persistent fictional squads, youth academy, editable starting XI,
+// and promotion/relegation in the coach's independent league pyramid.
+const FORM_ROWS14={
+ '4-3-3':[['PE','ATA','PD'],['MC','VOL','MC'],['LE','ZAG','ZAG','LD'],['GOL']],
+ '4-2-3-1':[['ATA'],['PE','MEI','PD'],['VOL','VOL'],['LE','ZAG','ZAG','LD'],['GOL']],
+ '4-4-2':[['ATA','ATA'],['PE','MC','MC','PD'],['LE','ZAG','ZAG','LD'],['GOL']],
+ '3-5-2':[['ATA','ATA'],['PE','MC','VOL','MC','PD'],['ZAG','ZAG','ZAG'],['GOL']]
+};
+const POS_GROUP14={GOL:'GOL',LE:'DEF',LD:'DEF',ZAG:'DEF',VOL:'MEI',MC:'MEI',MEI:'MEI',PE:'ATA',PD:'ATA',ATA:'ATA'};
+const FIRST14=['Adriel','Afonso','Alano','André','Ari','Breno','Cael','Caio','César','Dante','Davi','Dênis','Elian','Elias','Enzo','Fábio','Felipe','Gian','Hugo','Ian','Ícaro','Iuri','João','Jonas','Júlio','Kaique','Léo','Luan','Lúcio','Mateus','Milo','Murilo','Natan','Nilo','Noah','Otávio','Pietro','Rafael','Raul','Renan','Ruan','Samuel','Theo','Tomás','Vítor','Yago'];
+const LAST14=['Alencar','Amaro','Arantes','Avelar','Barros','Bessa','Braga','Campos','Canto','Castelo','Couto','Diniz','Duarte','Esteves','Farias','Félix','Ferraz','Fontes','Gama','Garcez','Lago','Leite','Lemos','Lima','Lopes','Luz','Macedo','Matos','Melo','Moraes','Neves','Nobre','Nunes','Paiva','Peixoto','Pires','Prado','Queiroz','Ramos','Reis','Ribeiro','Rocha','Salles','Serrano','Tavares','Torres','Vale','Viana','Vidal'];
+const SENIOR_POS14=['GOL','GOL','LE','LE','LD','LD','ZAG','ZAG','ZAG','ZAG','VOL','VOL','MC','MC','MC','MEI','MEI','PE','PE','PD','PD','ATA','ATA'];
+const YOUTH_POS14=['GOL','ZAG','LE','LD','VOL','MC','MEI','PE','PD','ATA'];
+const coachDivision14=t=>LEAGUES17[C(t,0,3)+1].label;
+function init14(){
+ s.version='1.14';
+ if(!s.coach13)return;
+ const c=s.coach13;
+ if(!Array.isArray(c.divisions14)){
+  c.divisions14=clubs.map((group,i)=>{
+   const rows=c.season?.leagues?.[i+1]?.rows,old=rows?Object.keys(rows):[];
+   return old.length===group.length?old:group.slice()
+  })
+ }
+ c.clubData14??={};c.nextPlayer14??=0;c.namesUsed14??=[];c.promotions14??=0;c.relegations14??=0;
+ if(!FORM_ROWS14[c.formation])c.formation=FORMS13[0];
+ if(c.club)coachData14();
+}
+function makePlayer14(c,pos,avg,youth=false){
+ let name='',tries=0;
+ do{name=P(FIRST14)+' '+P(LAST14);if(++tries>30)name=P(FIRST14)+' '+P(LAST14)+' '+(c.nextPlayer14+1)}while(c.namesUsed14.includes(name));
+ c.namesUsed14.push(name);
+ const age=youth?R(15,19):R(19,33),ov=C(Math.round(avg+R(-6,6)),25,91);
+ return {id:'p'+(++c.nextPlayer14),name,pos,age,ov,pot:C(ov+R(youth?10:0,youth?24:age<23?12:5),ov,96),fitness:100,apps:0,goals:0,seasonApps:0,fromBase:youth};
+}
+function slots14(form){return FORM_ROWS14[form].flat()}
+function fit14(p,pos){
+ if(!p)return 0;
+ if(p.pos===pos)return p.ov;
+ if(p.pos==='GOL'||pos==='GOL')return Math.max(10,p.ov-32);
+ return Math.max(20,p.ov-(POS_GROUP14[p.pos]===POS_GROUP14[pos]?5:15))
+}
+function lineupStrength14(d,form){
+ const slots=slots14(form);
+ if(!d?.xi||!slots.length)return 50;
+ return Math.round(slots.reduce((sum,pos,i)=>{const p=d.roster.find(p=>p.id===d.xi[i]);return sum+fit14(p,pos)*(p?(.80+.20*p.fitness/100):1)},0)/11)
+}
+function autoXI14(d,form,style='Melhores disponíveis',keep=[]){
+ const used=new Set(),out=[];
+ for(const pos of slots14(form)){
+  const score=p=>fit14(p,pos)+(style==='Rodízio'?(p.fitness-80)/3:style==='Dar chance à base'&&p.age<=21?5:0)+(keep.includes(p.id)?1.5:0);
+  const cand=d.roster.filter(p=>!used.has(p.id)).sort((a,b)=>score(b)-score(a));
+  if(cand[0]){used.add(cand[0].id);out.push(cand[0].id)}else out.push(null)
+ }
+ return out
+}
+function newCoachClub14(c){
+ const base=C(Math.round(c.squad||52+c.tier*9),38,87);
+ let d={roster:SENIOR_POS14.map(pos=>makePlayer14(c,pos,base)),youth:YOUTH_POS14.map(pos=>makePlayer14(c,pos,Math.max(30,base-12),true)),formation:c.formation,xi:[],captain:null,baseTrainedYear:null,marketYear:null,market:[]};
+ d.xi=autoXI14(d,c.formation);d.captain=d.xi.find(id=>d.roster.find(p=>p.id===id)?.age>=27)||d.xi[0];return d
+}
+function coachData14(){
+ const c=s.coach13;if(!c?.club)return null;
+ c.clubData14??={};c.nextPlayer14??=0;c.namesUsed14??=[];
+ const d=(c.clubData14[c.club]??=newCoachClub14(c));
+ if(!FORM_ROWS14[d.formation])d.formation=c.formation;
+ c.formation=d.formation;
+ const valid=d.xi?.length===11&&new Set(d.xi).size===11&&d.xi.every(id=>d.roster.some(p=>p.id===id));
+ if(!valid)d.xi=autoXI14(d,c.formation,c.lineup);
+ if(!d.xi.includes(d.captain))d.captain=d.xi[0];
+ c.squad=lineupStrength14(d,c.formation);
+ return d
+}
+function changeFormation14(form,style=null){
+ const c=s.coach13,d=coachData14();if(!d||!FORM_ROWS14[form])return;
+ if(d.formation!==form||style!==null){d.xi=autoXI14(d,form,style||c.lineup,d.xi);d.formation=form;c.formation=form}
+ if(!d.xi.includes(d.captain))d.captain=d.xi[0];
+ c.squad=lineupStrength14(d,form);save()
+}
+function autoCoachXI14(style){const c=s.coach13,d=coachData14();if(!d)return;c.lineup=style;d.xi=autoXI14(d,c.formation,style);if(!d.xi.includes(d.captain))d.captain=d.xi[0];c.squad=lineupStrength14(d,c.formation);save()}
+function setCoachSlot14(i,id){
+ const c=s.coach13,d=coachData14();if(!d||!Number.isInteger(i)||i<0||i>=11||!d.roster.some(p=>p.id===id))return false;
+ const old=d.xi[i],other=d.xi.indexOf(id);
+ if(other>=0&&other!==i)d.xi[other]=old;
+ d.xi[i]=id;if(!d.xi.includes(d.captain))d.captain=id;
+ c.squad=lineupStrength14(d,c.formation);save();return true
+}
+function rosterRow14(p,d){
+ const starter=d.xi.includes(p.id);return '<tr class="'+(starter?'mine':'')+'"><td>'+E(p.pos)+'</td><td><b>'+E(p.name)+'</b>'+(p.id===d.captain?' <span class="coach-tag14">C</span>':'')+(p.fromBase?' <small>BASE</small>':'')+'<br><small>'+(starter?'Titular':'Reserva')+' · '+p.apps+' J · '+p.goals+' G</small></td><td>'+p.age+'</td><td class="pts">'+p.ov+'</td><td>'+Math.round(p.fitness)+'%</td></tr>'
+}
+function coachRoster14(back=coachHome13){
+ const c=s.coach13,d=coachData14();if(!d)return back();
+ const players=d.roster.slice().sort((a,b)=>Number(d.xi.includes(b.id))-Number(d.xi.includes(a.id))||b.ov-a.ov);
+ let html='<div class="league-head"><div class="muted">'+E(coachDivision14(c.tier))+' · '+d.roster.length+' atletas</div><h3>'+E(c.club)+'</h3><p>Overall do time titular: <b>'+lineupStrength14(d,c.formation)+'</b> · '+E(c.formation)+'</p></div><div class="league-scroll"><table class="league-table roster14"><thead><tr><th>Pos.</th><th>Jogador</th><th>Idade</th><th>OVR</th><th>☀ Físico</th></tr></thead><tbody>'+players.map(p=>rosterRow14(p,d)).join('')+'</tbody></table></div><p class="muted">11 titulares e '+(d.roster.length-11)+' reservas. Jogadores fora de posição rendem menos.</p>';
+ screen('👥 Ver elenco',html,[['📋 Editar formação e titulares',()=>coachLineup14(()=>coachRoster14(back)),true],['🎖️ Escolher capitão',()=>coachCaptain14(()=>coachRoster14(back))],['📇 Ficha de jogador',()=>coachPlayerDetail14(()=>coachRoster14(back))],['🌱 Ver base',()=>coachBase14(()=>coachRoster14(back))],['Voltar',back]],true)
+}
+function coachPlayerDetail14(back,id=null){
+ const c=s.coach13,d=coachData14();if(!d)return back();
+ const p=d.roster.find(q=>q.id===id)||d.roster[0];
+ const options=d.roster.slice().sort((a,b)=>b.ov-a.ov).map(q=>'<option value="'+q.id+'" '+(q.id===p.id?'selected':'')+'>'+E(q.name)+' · '+q.pos+' · '+q.ov+'</option>').join('');
+ const body='<label>Jogador<select id="detailPlayer14">'+options+'</select></label><div class="league-head"><div class="muted">'+E(p.pos)+' · '+p.age+' anos '+(p.fromBase?' · Formado na base':'')+'</div><h3>'+E(p.name)+'</h3><div class="grid match-stats"><div>OVR <b>'+p.ov+'</b></div><div>Potencial <b>'+p.pot+'</b></div><div>'+p.apps+' jogos</div><div>'+p.goals+' gols</div><div>Físico '+p.fitness+'%</div><div>'+(d.xi.includes(p.id)?'Titular':'Reserva')+'</div></div></div>';
+ const canRelease=d.roster.length>19&&!d.xi.includes(p.id)&&d.roster.filter(q=>POS_GROUP14[q.pos]===POS_GROUP14[p.pos]).length>(POS_GROUP14[p.pos]==='GOL'?2:3);
+ screen('📇 Ficha do jogador',body,[...(canRelease?[['Liberar jogador',()=>screen('Liberar '+E(p.name)+'?','<p>O jogador deixará o elenco. Esta ação abre espaço para novas promessas e reforços.</p>',[['Confirmar liberação',()=>{d.roster=d.roster.filter(q=>q.id!==p.id);log(p.name+' deixou '+c.club);save();coachPlayerDetail14(back)},true],['Cancelar',()=>coachPlayerDetail14(back,p.id)]],true)]]:[]),['Voltar',back]],true);
+ $('detailPlayer14').onchange=e=>coachPlayerDetail14(back,e.target.value)
+}
+function coachCaptain14(back){
+ const d=coachData14();
+ const html='<label>Capitão<select id="captain14">'+d.xi.map(id=>d.roster.find(p=>p.id===id)).map(p=>'<option value="'+E(p.id)+'" '+(p.id===d.captain?'selected':'')+'>'+E(p.name)+' · '+p.pos+'</option>').join('')+'</select></label>';
+ screen('🎖️ Capitão do time',html,[['Confirmar',()=>{const id=$('captain14').value;if(d.xi.includes(id))d.captain=id;save();back()},true],['Cancelar',back]],true)
+}
+function coachLineup14(back=coachHome13){
+ const c=s.coach13,d=coachData14();if(!d)return back();
+ let idx=0,rows=FORM_ROWS14[c.formation].map(row=>'<div class="pitch-row14">'+row.map(pos=>{
+  const i=idx++,p=d.roster.find(p=>p.id===d.xi[i]);const short=p.name.split(' ').slice(-1)[0],off=p.pos!==pos;
+  return '<button class="pitch-player14'+(off?' out14':'')+'" data-slot14="'+i+'" aria-label="'+E(pos+' '+p.name+' '+p.ov)+'"><small>'+pos+'</small><span class="player-token14">'+p.ov+'</span><b>'+E(short)+'</b>'+(p.id===d.captain?'<i>C</i>':'')+'</button>'
+ }).join('')+'</div>').join('');
+ const options=FORMS13.map(f=>'<option value="'+f+'" '+(f===c.formation?'selected':'')+'>'+f+'</option>').join('');
+ const body='<div class="row"><label style="flex:1">Formação<select id="pitchForm14">'+options+'</select></label><div><small class="muted">OVR do XI</small><h2>'+lineupStrength14(d,c.formation)+'</h2></div></div><div class="pitch14"><div class="pitch-mid14"></div><div class="pitch-box14 top14"></div><div class="pitch-box14 bottom14"></div>'+rows+'</div><p class="muted">Toque em um titular para substituí-lo ou trocar dois jogadores de posição.</p><p><span class="coach-tag14">C</span> Capitão · <span class="coach-tag14 warn14">!</span> Fora de posição</p>';
+ screen('📋 Formação e titulares',body,[['⚡ Escalar melhores disponíveis',()=>{autoCoachXI14('Melhores disponíveis');coachLineup14(back)}],['🔄 Rodízio',()=>{autoCoachXI14('Rodízio');coachLineup14(back)}],['🌱 Priorizar jovens',()=>{autoCoachXI14('Dar chance à base');coachLineup14(back)}],['Concluir escalação',back,true]],true);
+ $('pitchForm14').onchange=e=>{changeFormation14(e.target.value);coachLineup14(back)};
+ document.querySelectorAll('[data-slot14]').forEach(b=>b.onclick=()=>coachSlot14(Number(b.dataset.slot14),back));
+}
+function coachSlot14(i,back){
+ const c=s.coach13,d=coachData14(),pos=slots14(c.formation)[i],current=d.roster.find(p=>p.id===d.xi[i]),players=d.roster.slice().sort((a,b)=>fit14(b,pos)-fit14(a,pos));
+ const html='<p><b>'+E(pos)+' · '+E(current.name)+'</b> · OVR '+current.ov+'</p><label>Escolha outro jogador<select id="slotPlayer14">'+players.map(p=>'<option value="'+p.id+'" '+(p.id===current.id?'selected':'')+'>'+E(p.name)+' · '+p.pos+' · '+p.ov+(d.xi.includes(p.id)?' · Titular':' · Reserva')+'</option>').join('')+'</select></label><p class="muted">Se escolher outro titular, os dois trocarão de posição. A escalação nunca repete um jogador.</p>';
+ screen('🔄 Editar posição',html,[['Confirmar troca',()=>{setCoachSlot14(i,$('slotPlayer14').value);coachLineup14(back)},true],['Cancelar',()=>coachLineup14(back)]],true)
+}
+function promoteYouth14(id){
+ const c=s.coach13,d=coachData14(),p=d.youth.find(p=>p.id===id);
+ if(!p||d.roster.length>=32)return false;
+ d.youth=d.youth.filter(q=>q.id!==id);d.roster.push(p);log('🌱 '+p.name+' promovido da base de '+c.club);save();return true
+}
+function coachBase14(back=coachHome13){
+ const c=s.coach13,d=coachData14();if(!d)return back();
+ let html='<div class="league-head"><div class="muted">ACADEMIA · CATEGORIA SUB-20</div><h3>'+E(c.club)+'</h3><p>'+d.youth.length+' promessas · '+d.roster.length+'/32 vagas profissionais</p></div>'+d.youth.slice().sort((a,b)=>b.pot-a.pot).map(p=>'<article class="youth-card14"><div class="row"><div><small class="muted">'+p.pos+' · '+p.age+' anos</small><br><b>'+E(p.name)+'</b></div><div class="youth-ratings14"><div><small>OVR</small><strong>'+p.ov+'</strong></div><div><small>POT</small><strong>'+p.pot+'</strong></div></div></div><div class="bar" style="margin:8px 0"><i style="width:'+p.ov+'%;background:#83c19b"></i></div><button data-youth14="'+p.id+'" '+(d.roster.length>=32?'disabled':'')+'>Promover ao elenco</button></article>').join('')+(d.youth.length===0?'<p>Nenhum atleta disponível. Novos jovens chegam na próxima temporada.</p>':'');
+ const cost=20000*(c.tier+1);
+ screen('🌱 Ver base',html,[...((d.baseTrainedYear!==year()&&c.budget>=cost&&d.youth.length)?[['Investir na base · R$ '+cost.toLocaleString('pt-BR'),()=>{if(d.baseTrainedYear===year()||c.budget<cost)return;c.budget-=cost;d.baseTrainedYear=year();d.youth.forEach(p=>p.ov=Math.min(p.pot,p.ov+R(1,3)));log('Investimento nas categorias de base de '+c.club);coachBase14(back)},true]]:[]),['Ver elenco',()=>coachRoster14(back)],['Voltar',back]],true);
+ document.querySelectorAll('[data-youth14]').forEach(b=>b.onclick=()=>{const p=d.youth.find(p=>p.id===b.dataset.youth14);if(!p)return;screen('Promover '+E(p.name)+'?','<p>'+p.pos+' · '+p.age+' anos · OVR '+p.ov+' · potencial '+p.pot+'</p><p>Ele passará a fazer parte do elenco profissional.</p>',[['Promover jogador',()=>{promoteYouth14(p.id);coachBase14(back)},true],['Cancelar',()=>coachBase14(back)]],true)})
+}
+function coachMarket14(){
+ const c=s.coach13,d=coachData14();if(!d)return coachHome13();
+ const cost=85000*(c.tier+1)**2;
+ if(d.marketYear!==year()){d.marketYear=year();d.market=['ZAG','MC','ATA'].map(pos=>({...makePlayer14(c,pos,Math.min(90,c.squad+6)),cost}));}
+ const html='<p>Orçamento: R$ '+c.budget.toLocaleString('pt-BR')+' · Elenco '+d.roster.length+'/32</p>'+d.market.map(p=>'<div class="entry"><b>'+E(p.name)+'</b><br>'+p.pos+' · '+p.age+' anos · OVR '+p.ov+'<br>R$ '+p.cost.toLocaleString('pt-BR')+'</div>').join('');
+ const opts=!c.invested&&d.roster.length<32?d.market.filter(p=>c.budget>=p.cost).map(p=>['Contratar '+p.name,()=>{if(c.invested||c.budget<p.cost||d.roster.length>=32)return;c.budget-=p.cost;c.invested=true;d.roster.push(p);d.market=d.market.filter(q=>q.id!==p.id);log('Contratou '+p.name+' para '+c.club);coachRoster14()},true]):[];
+ screen('💼 Mercado de transferências',html,[...opts,['Ver elenco',()=>coachRoster14()],['Voltar',coachHome13]],true)
+}
+function releaseOld14(c,d){
+ d.roster=d.roster.filter(p=>p.age<39);
+ const need={GOL:2,DEF:6,MEI:6,ATA:5};
+ for(const [group,n] of Object.entries(need))while(d.roster.filter(p=>POS_GROUP14[p.pos]===group).length<n){
+  const pos=P(SENIOR_POS14.filter(p=>POS_GROUP14[p]===group));d.roster.push(makePlayer14(c,pos,Math.max(35,c.squad-6)));
+ }
+}
+function endClubYear14(){
+ const c=s.coach13,d=coachData14();if(!d||d.agedYear===year())return;
+ d.agedYear=year();
+ for(const p of d.roster){p.age++;if(p.age<=24&&p.seasonApps>1)p.ov=Math.min(p.pot,p.ov+R(1,Math.min(3,1+Math.floor(p.seasonApps/4))));else if(p.age>=33)p.ov=Math.max(25,p.ov-R(1,3));p.seasonApps=0;p.fitness=100}
+ releaseOld14(c,d);
+ for(const p of d.youth){p.age++;p.ov=Math.min(p.pot,p.ov+R(1,3));if(p.age>=20&&d.roster.length<32)d.roster.push(p)}
+ d.youth=d.youth.filter(p=>p.age<20);while(d.youth.length<10)d.youth.push(makePlayer14(c,P(YOUTH_POS14),Math.max(30,c.squad-12),true));
+ // Old starters remain where appropriate; fill vacancies after retirements.
+ const valid=d.xi.filter(id=>d.roster.some(p=>p.id===id));
+ if(valid.length<11)d.xi=autoXI14(d,c.formation,c.lineup,valid);
+ if(!d.xi.includes(d.captain))d.captain=d.xi[0];
+ c.squad=lineupStrength14(d,c.formation)
+}
+function recordCoachPlayers14(m){
+ if(m.world)return;
+ const c=s.coach13,d=coachData14();if(!d)return;
+ const selected=m.xi14||d.xi,starters=d.roster.filter(p=>selected.includes(p.id));const scorers=starters.filter(p=>p.pos!=='GOL');
+ for(const p of d.roster){
+  if(selected.includes(p.id)){p.apps++;p.seasonApps++;p.fitness=C(p.fitness-R(8,15)+(c.lineup==='Rodízio'?4:0),48,100)}
+  else p.fitness=C(p.fitness+10,48,100)
+ }
+ for(let i=0;i<m.ours&&scorers.length;i++){const attack=scorers.filter(p=>POS_GROUP14[p.pos]==='ATA');P(attack.length&&Math.random()<.7?attack:scorers).goals++}
+}
+function coachSeasonNew14(y){
+ const c=s.coach13,defs=LEAGUES17.map((def,i)=>i===0?def:{...def,teams:c.divisions14[i-1]});
+ return {year:y,done:-1,leagues:defs.map(newLeague17),dynamic14:true}
+}
+function coachMoves14(c){
+ if(!c?.season||c.season.done<11)return null;
+ const old=c.season.leagues.slice(1).map(l=>Object.keys(l.rows)),rank=c.season.leagues.slice(1).map(l=>sorted17(l).map(([name])=>name));
+ const up=[rank[0].slice(0,2),rank[1].slice(0,2),[],[]],down=[[],rank[1].slice(-2),rank[2].slice(-2),[]];
+ const next=old.map((a,i)=>a.filter(n=>!up[i].includes(n)&&!down[i].includes(n)).concat(i>0&&i<3?up[i-1]:[],i<2?down[i+1]:[]));
+ // All four divisions must keep their unique ten clubs. Europe is not linked to the Brazilian pyramid.
+ if(next.some((a,i)=>a.length!==old[i].length)||new Set(next.flat()).size!==next.flat().length)return null;
+ const from=old.findIndex(a=>a.includes(c.club)),to=next.findIndex(a=>a.includes(c.club));
+ return {from,to,next,up,down,direction:from<0||to<0?0:to-from}
+}
+function coachPromotionNote14(summary){
+ const move=summary?.moves14;if(!move)return '';
+ return move.direction>0?'<div class="promotion14">⬆ ACESSO CONQUISTADO!<br>'+E(coachDivision14(move.from))+' → '+E(coachDivision14(move.to))+'</div>':move.direction<0?'<div class="promotion14 relegation14">⬇ REBAIXAMENTO<br>'+E(coachDivision14(move.from))+' → '+E(coachDivision14(move.to))+'</div>':'<p class="muted">Clube permanece na '+E(coachDivision14(move.from))+'</p>'
 }
 
 function finish(){return retirement13()}function openGame(){migrate();$('start').hidden=true;$('game').hidden=false;home()}$('social').onclick=social;$('resume').disabled=!load();$('resume').onclick=()=>{s=load();if(s)openGame()};$('new').onclick=()=>{let name=$('name').value.trim();if(!name){$('name').focus();return}if(load()&&!confirm('Substituir a carreira salva?'))return;s={name,pos:$('pos').value,m:0,ov:R(30,39),potential:R(74,96),peak:39,energy:88,health:100,happy:74,conf:61,disc:65,trust:45,rep:0,school:70,stage:0,tier:0,pro:false,club:'Time do bairro',clubs:['Várzea'],scout:true,agent:false,salary:0,cash:0,games:0,goals:0,assists:0,ratings:0,injury:0,injuries:0,titles:[],pending:[],last:0,used:{},logs:[],end:false,skin:P(['#f0c6a1','#c98f65','#96603e','#75472f']),hair:P(['#30221b','#191919','#67452b']),number:$('pos').value==='Goleiro'?1:R(2,30),followers:R(15,60),feed:[],unread:0,offline:0,sg:0,sa:0,sn:0,sm:0,afterMatch:false};log('Começou na várzea aos 12 anos.');post('Boa sorte no próximo jogo!');openGame()};
