@@ -5,7 +5,7 @@ let js=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'u
 const run=js=>vm.runInContext(js,ctx);
 function click(t){const b=el('actions').children.find(b=>b.textContent===t);assert.ok(b,'Missing action '+t+'; available: '+el('actions').children.map(b=>b.textContent));b.onclick()}
 function title(t){assert.ok(el('event').innerHTML.includes(t),el('event').innerHTML.slice(0,200))}
-el('name').value='Lucas Teste';el('new').onclick();title('Olheiro');assert.equal(run('s.version'),'1.16');const original=run('JSON.stringify(s)');
+el('name').value='Lucas Teste';el('new').onclick();title('Olheiro');assert.equal(run('s.version'),'1.17');const original=run('JSON.stringify(s)');
 run(`s=JSON.parse(${JSON.stringify(original)});delete s.mode13;delete s.names13;delete s.worldHistory13;s.version='1.12';s.games=80;s.goals=31;s.assists=18;s.cash=125000;save();s=readSlots15()[activeSlot15].data;openGame()`);assert.equal(run('s.games'),80);assert.equal(run('s.goals'),31);assert.equal(run('s.cash'),125000);
 click('⚽ Jogar partida');title('min');run('s.activeMatch.pen=false;s.activeMatch.free=null;s.activeMatch.sim=true;resumeMatch()');title('Fim de jogo');
 run('s.activeMatch=null;s.afterMatch=false;s.m=17;s.pro=false;s.world13=null;s.event16=null;s.legacyEvent=null;s.pending=[];home()');title('não foi convocado');assert.equal(run('s.world13.fixtures.filter(f=>f.ga!==null).length'),31);click('Retomar carreira');assert.equal(run('s.worldHistory13[0].year'),2028);
@@ -34,7 +34,7 @@ run('save();s=readSlots15()[activeSlot15].data;openGame()');title('Temporada 1 d
 assert.equal(run('coachData14().roster.some(p=>p.id==="'+youth+'")'),true);
 // Inject old v1.13 coach save without new fields; original stats / club / finances persist.
 run("delete s.coach13.divisions14;delete s.coach13.clubData14;delete s.coach13.nextPlayer14;delete s.coach13.namesUsed14;s.version='1.13';save();s=readSlots15()[activeSlot15].data;openGame()");
-assert.equal(run('s.coach13.club'),firstClub);assert.equal(run('s.version'),'1.16');assert.equal(run('coachData14().roster.length'),23);
+assert.equal(run('s.coach13.club'),firstClub);assert.equal(run('s.version'),'1.17');assert.equal(run('coachData14().roster.length'),23);
 click('📋 Tática e escalação');el('formation13').value='4-4-2';el('tactic13').value='Defensivo';el('lineup13').value='Melhores disponíveis';click('Salvar estratégia');title('4-4-2 · Defensivo');click('⚽ Preparar partida');click('Iniciar partida');title('Intervalo');run('s=readSlots15()[activeSlot15].data;openGame()');title('Intervalo');click('Reforçar defesa');title('Fim de jogo');click('Avançar um mês');
 let res=run(`(()=>{
  let c=s.coach13,guard=0,highest=0,worlds=0,oldPlayerGames=s.games,initialClub=c.club,initialPlayer=coachData14().roster[0].id,gotSameClubNational=false;
