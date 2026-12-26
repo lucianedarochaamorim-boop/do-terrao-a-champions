@@ -53,7 +53,20 @@
 .spMeterTrack20 i{position:absolute;height:100%;background:#63c98d;border-left:2px solid #b6ee9b;border-right:2px solid #b6ee9b}
 .spMeterTrack20 span{position:absolute;height:100%;width:4px;left:0;background:#fff;box-shadow:0 0 6px #0b2225;transform:translateX(-2px)}
 .spResult20{text-align:center}.spResult20 b{font-size:21px;color:#f7e8a7}.spResult20 p{font-size:20px;margin:6px 0 0}
-</style><header><div class="muted">MODO CARREIRA • V1.20.3 — PASSES, DESARMES E BICICLETAS</div><h1>⚽ Do Terrão à Champions</h1><button id="musicMenu17" type="button" aria-pressed="true">🔊 Música</button></header><section id="start"><h2>Nova carreira</h2><label>Nome<input id="name" maxlength="40"></label><label>Posição<select id="pos"></select></label><p class="muted">Brasil · 12 anos · dificuldade realista</p><p class="update-note">NOVO: pênaltis e faltas com mira, força, efeito e animações realistas.</p><button id="new" class="primary" style="width:100%">Começar carreira</button><button id="shopStart16" style="width:100%;margin-top:8px">🛒 Loja (teste)</button><div id="shopSlots16" class="grid" hidden></div><div class="saved-careers15"><div class="row saved-heading15"><h2>Carreiras salvas</h2><span id="savedCount15" class="muted"></span></div><p class="muted" id="savedHint15" aria-live="polite"></p><div id="savedList15"></div></div></section><main id="game" hidden><section><div class="row"><div id="avatar"></div><div id="profile" style="flex:1"></div><button id="social">📱 Social</button></div><div id="numbers" class="grid"></div></section><section id="bars" class="grid"></section><section id="event" aria-live="polite"></section><section id="actions" class="grid"></section><section><h2>📖 Diário</h2><div id="log"></div></section><p class="muted" id="saveStatus"></p></main><footer class="muted" style="text-align:center;margin:16px 0 4px">© 2026 Lucas Amorim · Criado por Lucas Amorim · Todos os direitos reservados · <a href="./privacidade.html" style="color:#80dcaa">Política de privacidade</a></footer><script>
+
+.barberHero24{display:flex;align-items:center;gap:20px;padding:16px;background:linear-gradient(135deg,#142e25,#355345);border:1px solid #52745d;border-radius:14px;margin-bottom:16px}
+.barberMirror24{flex:0 0 auto;padding:8px;background:#a7b9ac;border-radius:48% 48% 12px 12px;box-shadow:inset 0 0 0 3px #e7d49e}
+.barberMirror24 svg{display:block;max-width:100%;height:auto;border-radius:40% 40% 8px 8px}
+.barberServices24{display:grid;gap:10px;grid-template-columns:1fr 1fr;align-items:start}
+.barberServices24 fieldset{min-width:0;border:1px solid #557264;border-radius:12px;padding:12px;margin:0;background:#182d24}
+.barberServices24 legend{color:#ebd294;font-weight:700;padding:0 5px}
+.barberServices24 label{display:block;font-size:14px;color:#e1eee5}
+.barberServices24 select{margin:4px 0 10px;background:#263f33;color:#f3faf4;border-color:#587369;padding:10px;font-size:15px}
+.barberTotal24{margin-top:14px;border-radius:12px;padding:14px;background:#142821}
+.barberTotal24 button{width:100%;margin-top:12px}
+.barberTotal24 p{margin-bottom:0;font-size:12px}
+@media(max-width:460px){.barberServices24{grid-template-columns:1fr}.barberHero24{gap:12px;padding:12px}.barberMirror24 svg{width:112px}}
+</style><header><div class="muted">MODO CARREIRA • V1.21 — COMEMORAÇÕES E BARBEARIA</div><h1>⚽ Do Terrão à Champions</h1><button id="musicMenu17" type="button" aria-pressed="true">🔊 Música</button></header><section id="start"><h2>Nova carreira</h2><label>Nome<input id="name" maxlength="40"></label><label>Posição<select id="pos"></select></label><p class="muted">Brasil · 12 anos · dificuldade realista</p><p class="update-note">NOVO: comemore os gols em campo e personalize seu jogador na barbearia.</p><button id="new" class="primary" style="width:100%">Começar carreira</button><button id="shopStart16" style="width:100%;margin-top:8px">🛒 Loja (teste)</button><div id="shopSlots16" class="grid" hidden></div><div class="saved-careers15"><div class="row saved-heading15"><h2>Carreiras salvas</h2><span id="savedCount15" class="muted"></span></div><p class="muted" id="savedHint15" aria-live="polite"></p><div id="savedList15"></div></div></section><main id="game" hidden><section><div class="row"><div id="avatar"></div><div id="profile" style="flex:1"></div><button id="social">📱 Social</button></div><div id="numbers" class="grid"></div></section><section id="bars" class="grid"></section><section id="event" aria-live="polite"></section><section id="actions" class="grid"></section><section><h2>📖 Diário</h2><div id="log"></div></section><p class="muted" id="saveStatus"></p></main><footer class="muted" style="text-align:center;margin:16px 0 4px">© 2026 Lucas Amorim · Criado por Lucas Amorim · Todos os direitos reservados · <a href="./privacidade.html" style="color:#80dcaa">Política de privacidade</a></footer><script>
 'use strict';const $=id=>document.getElementById(id),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],C=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const positions=['Centroavante','Ponta direita','Ponta esquerda','Meia-atacante','Meia central','Volante','Lateral direito','Lateral esquerdo','Zagueiro','Goleiro'];positions.forEach(p=>$('pos').add(new Option(p,p)));const clubs=[["Manauz FC","AZA","Trese","Ferroviáryo","São Jozé-RS","Rio Neggru","Rio Brancu-AC","Goyás","Potyguar","Serrannu"],["Remmu","Paysandú","Amazonaz FC","Cearáh","Sportt","Vyla Nova","Avaý","Piauhy","Uniãu Capixaba","Oestte"],["Flammengu","Palmeirazz","Corinthyans","São Paulu","Santtos","Grêmiu","Botafogu","Internacionall","Fluminensse","Cruzeiru"],["Porttu","Benfyca","Ajjax","Brightton","Borussia Dortmünd","Atlétiko de Madryd","Liverpoll","Barcellona","Real Madryd","Manchesterr City"]];let s,locked=false,activeSlot15=0;const key='terrao-career-v14',age=()=>12+Math.floor(s.m/12),year=()=>2027+Math.floor(s.m/12),date=()=>['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][s.m%12]+' '+year(),cat=()=>s.stage===0?'Várzea':s.stage===1?'Peneira':s.pro?'Profissional':age()<13?'Sub-13':age()<15?'Sub-15':age()<17?'Sub-17':'Sub-20',shirt=()=>kit(currentKitClub())[0];const SLOT_LIMIT15=5;
 function slotKey15(i){return i===0?key:key+'-slot-'+(i+1)}
 function readSlots15(){
@@ -106,8 +119,8 @@ function renderSlots15(){
 function exitToStart15(){
   if(!save()){alert('Não foi possível salvar. Sua carreira continua aberta para você tentar novamente.');return}
   stopPen();matchView17(false);$('game').hidden=true;$('start').hidden=false;renderSlots15();window.scrollTo(0,0);
-}function log(t){s.logs.unshift(date()+' — '+t);s.logs=s.logs.slice(0,1500)}function post(t,bad=false){s.feed.unshift({t,bad,date:date()});s.feed=s.feed.slice(0,40);s.unread++}function avatar(club=currentKitClub()){return `<svg width="76" viewBox="0 0 100 110"><rect width="100" height="110" rx="15" fill="#dce9df"/>${jerseySvg(club,'M8 110 Q10 78 40 77 H60 Q90 78 92 110',s.number,50,104)}<ellipse cx="50" cy="47" rx="25" ry="32" fill="${s.skin}"/><path d="M25 39 Q17 9 50 9 Q84 9 75 39 L65 24 Q47 32 34 23Z" fill="${s.hair}"/><circle cx="40" cy="44" r="3"/><circle cx="60" cy="44" r="3"/><path d="M44 61 Q50 65 56 61" fill="none" stroke="#704438" stroke-width="2"/>${age()>21?`<path d="M30 61 Q50 79 70 61 L65 72 Q50 86 35 72" fill="${s.hair}" opacity=".6"/>`:''}</svg>`}function render(){if(s.mode13==='coach'||s.mode13==='finished'||(s.mode13==='retired'&&s.coach13))return coachProfile13(); syncAttrs();$('avatar').innerHTML=avatar();$('profile').innerHTML=`<h2>${E(s.name)}</h2>${s.shop16?.boots?'<small>👟 Chuteira exclusiva de teste</small><br>':''}${age()} anos · ${date()}<br><b>${E(currentKitClub())}</b>${currentKitClub()===NATIONAL13?' <span class="badge16">CONVOCAÇÃO</span><br><small>Clube: '+E(s.club)+'</small>':''}<br><span class="muted">${cat()} · ${E(s.pos)}</span><br><span class="phase ${s.form}">${phaseName()}</span>`;$('social').disabled=locked||s.end;$('social').textContent='📱 Social '+(s.unread?'🔴'+s.unread:'');$('numbers').innerHTML=`<div>⭐ Overall ${overallDisplay111()}</div><div>💵 R$ ${s.cash.toLocaleString('pt-BR')}</div><div>⚽ ${s.goals} gols · ${s.assists} ass.</div><div>🏆 ${s.titles.length} conquistas</div>`;$('bars').innerHTML=[['Autoconfiança','conf'],['Energia','energy'],['Saúde','health'],['Felicidade','happy'],['Disciplina','disc'],['Confiança do técnico','trust'],['Reputação','rep'],['Estudos','school']].map(([n,k])=>`<div><div class="row muted"><span>${n}</span><b>${Math.round(s[k])}%</b></div><div class="bar"><i style="width:${C(s[k])}%;${k==='conf'?'background:#e9b64b':''}"></i></div></div>`).join('');$('log').innerHTML=s.logs.slice(0,10).map(t=>`<div class="entry">${E(t)}</div>`).join('');save()}
-function screen(title,body,opts,lock=false,matchMode=false){locked=lock;const full=matchMode||!!(s.activeMatch&&!s.activeMatch.sim);matchView17(full);render();const controls=full&&!body.includes('id="pitch17"')?'<div class="stadiumTools17"><button id="musicMatch17">🔊 Música</button><button id="fullMatch17" type="button" title="Tela cheia" aria-label="Alternar tela cheia">⛶</button><button id="exitMatch17">Salvar e sair</button></div>':'';$('event').innerHTML='<h2>'+title+'</h2>'+controls+body;if(controls)stadiumControls17(s.activeMatch);$('actions').replaceChildren();opts.forEach(([label,fn,main])=>{const b=document.createElement('button');b.textContent=label;if(main)b.className='primary';b.onclick=fn;$('actions').append(b)})}function home(msg=''){if(s.mode13==='coach')return coachHome13();if(s.mode13==='retired'||s.mode13==='finished')return final13();if(s.activeMatch)return resumeMatch();if(s.afterMatch)return showMatchResult();if(s.world13)return worldHome13();if(s.pending.length)return ceremony();if(s.end)return finish();if(worldDue13('player'))return worldHome13();if(s.event16)return event16();if(s.legacyEvent)return legacyEvent16();screen(s.scout&&s.stage===0?'👀 Olheiro na arquibancada':s.stage===1?'📋 Peneira':'📅 Novo mês',(s.selectionPending?'<p class="last-play">🌐 Você foi convocado para a Seleção Verde-Dourada.</p>':'')+nextMatchNote17()+E(msg|| (s.injury?'Você está lesionado.':s.stage===0&&s.scout?'Um olheiro observará sua próxima partida.':(s.form==='bad'?'Você atravessa uma má fase. Recupere a confiança e administre a energia.':s.form==='good'?'Você vive uma boa fase, mas nada está garantido.':'Prepare-se para a próxima partida. Nem sempre você será decisivo.'))),[...(s.injury?[['🩹 Recuperar',()=>{s.health=C(s.health+20);advance()},true]]:[['⚽ Jogar partida',()=>match(false),true],['⏩ Simular partida',()=>match(true)]]),['🏋️ Treinar atributos',()=>train16()],['🛒 Loja (teste)',()=>shopScreen16()],...(s.shop16?.europe?.status==='pending'&&age()>=18?[['🌍 Proposta europeia',shopEurope16]]:[]),['👥 Vida pessoal',life],['💼 Carreira',career],['📊 Tabela do campeonato',()=>championship17()],['📊 Estatísticas',stats],['🏆 Museu de conquistas',museum16],['🌐 Histórico mundial',worldHistory13],['⚔️ Rivalidade',rivalScreen],['📱 Redes sociais',social],['Salvar e sair',exitToStart15]])}function action(group,t,ch,gain=0){if(s.used[group])return home('Você já fez uma atividade desta categoria neste mês.');s.used[group]=true;Object.entries(ch).forEach(([k,v])=>s[k]=C(s[k]+v));evolveAttributes110(gain*(age()<24?.53:.13));log(t);home(t)}function menu(title,group,items){screen(title,'Escolha uma atividade mensal.',[...items.map(([t,ch,g])=>[t,()=>action(group,t,ch,g)]),['Voltar',()=>home()]])}function train(){menu('🏋️ Treinamento','train',[['Finalização',{energy:-13,disc:3,conf:2},1],['Passe e visão',{energy:-9,disc:3},.95],['Velocidade e físico',{energy:-20,disc:3},1.1],['Marcação e reflexos',{energy:-12,disc:3},1],['Treino tático',{energy:-5,trust:5},.8],['Descansar',{energy:23,health:8},0]])}function life(){menu('👥 Vida pessoal','life',[['Estudar',{school:8,disc:6},0],['Amigos',{happy:14,energy:-9},0],['Família',{happy:10,conf:9,energy:6},0],['Dormir cedo',{energy:18,health:5},0],['Videogame até tarde',{happy:10,energy:-19,disc:-5},0],['Preparação mental',{conf:13,disc:3},0]])}function career(){screen('💼 Carreira','Salário: R$ '+s.salary.toLocaleString('pt-BR')+'/mês<br>Empresário: '+(s.agent?'Sim':'Não'),[['Conversar com técnico',()=>action('career','Conversou com técnico',{trust:6,conf:6})],['Buscar olheiros',()=>{if(s.stage===0)s.scout=true;action('career','Buscou oportunidades',{})}],['Contratar empresário',()=>{if(age()<16)return home('Ainda é cedo.');s.agent=true;home('Empresário contratado.')}],...(age()>=30?[['Aposentar-se',()=>screen('Encerrar carreira?','Confirme sua aposentadoria.',[['Confirmar',()=>{s.end=true;save();finish()}],['Cancelar',()=>home()]],true)]]:[]),['Voltar',()=>home()]])}function social(){if(locked)return;s.unread=0;screen('📱 Futebol Social',`<b>${s.followers.toLocaleString('pt-BR')} seguidores</b>`+s.feed.slice(0,10).map(p=>`<div class="entry">${p.bad?'👎 @corneta_fc':'❤️ @futebol_fans'}<br>${E(p.t)}<br><span class="muted">${p.date}</span></div>`).join(''),[['Ignorar críticas',()=>action('social','Ignorou críticas',{conf:3})],['Responder com respeito',()=>action('social','Respondeu com respeito',{conf:4,rep:3})],['Rebater haters',()=>action('social','Discutiu com haters',{conf:-8,rep:-4,happy:-5})],['Pausa nas redes',()=>{if(!s.used.social)s.offline=2;action('social','Pausa nas redes',{conf:10,happy:5})}],['Postar treino',()=>{if(!s.used.social)s.followers+=25;action('social','Publicou treino',{rep:1,conf:2})}],['Voltar',()=>home()]])}function stats(){screen('📊 Estatísticas',`Jogos: ${s.games}<br>Gols: ${s.goals}<br>Assistências: ${s.assists}<br>Nota média: ${s.games?(s.ratings/s.games).toFixed(2):'—'}<br>Jogos sem gol ou assistência: ${s.noContribution}<br>Pênaltis: ${s.penalties.goals}/${s.penalties.attempts}<br>Faltas: ${s.freekicks.goals}/${s.freekicks.attempts}<br>Seleção: ${s.caps} jogos · ${s.ntGoals} gols<br>Imprensa: ${Math.round(s.press)}% · Moral da equipe: ${Math.round(s.teamMorale)}%<br>Lesões: ${s.injuries}<br>Maior overall: ${Math.max(abilityDisplay110(s.peak),overallDisplay111())}<br>Clubes: ${E(s.clubs.join(' → '))}`,[['Voltar',()=>home()]])}function gallery(){return museum16();screen('🏆 Sala de troféus',s.titles.length?s.titles.map(t=>`<div class="entry">${t.ind?'🥇':'🏆'} <b>${E(t.name)}</b><br>${E(t.club)} · ${t.year}</div>`).join(''):'Nenhum troféu ainda.',[['Voltar',()=>home()]])}
+}function log(t){s.logs.unshift(date()+' — '+t);s.logs=s.logs.slice(0,1500)}function post(t,bad=false){s.feed.unshift({t,bad,date:date()});s.feed=s.feed.slice(0,40);s.unread++}function render(){if(s.mode13==='coach'||s.mode13==='finished'||(s.mode13==='retired'&&s.coach13))return coachProfile13(); syncAttrs();$('avatar').innerHTML=avatar();$('profile').innerHTML=`<h2>${E(s.name)}</h2>${s.shop16?.boots?'<small>👟 Chuteira exclusiva de teste</small><br>':''}${age()} anos · ${date()}<br><b>${E(currentKitClub())}</b>${currentKitClub()===NATIONAL13?' <span class="badge16">CONVOCAÇÃO</span><br><small>Clube: '+E(s.club)+'</small>':''}<br><span class="muted">${cat()} · ${E(s.pos)}</span><br><span class="phase ${s.form}">${phaseName()}</span>`;$('social').disabled=locked||s.end;$('social').textContent='📱 Social '+(s.unread?'🔴'+s.unread:'');$('numbers').innerHTML=`<div>⭐ Overall ${overallDisplay111()}</div><div>💵 R$ ${s.cash.toLocaleString('pt-BR')}</div><div>⚽ ${s.goals} gols · ${s.assists} ass.</div><div>🏆 ${s.titles.length} conquistas</div>`;$('bars').innerHTML=[['Autoconfiança','conf'],['Energia','energy'],['Saúde','health'],['Felicidade','happy'],['Disciplina','disc'],['Confiança do técnico','trust'],['Reputação','rep'],['Estudos','school']].map(([n,k])=>`<div><div class="row muted"><span>${n}</span><b>${Math.round(s[k])}%</b></div><div class="bar"><i style="width:${C(s[k])}%;${k==='conf'?'background:#e9b64b':''}"></i></div></div>`).join('');$('log').innerHTML=s.logs.slice(0,10).map(t=>`<div class="entry">${E(t)}</div>`).join('');save()}
+function screen(title,body,opts,lock=false,matchMode=false){locked=lock;const full=matchMode||!!(s.activeMatch&&!s.activeMatch.sim);matchView17(full);render();const controls=full&&!body.includes('id="pitch17"')?'<div class="stadiumTools17"><button id="musicMatch17">🔊 Música</button><button id="fullMatch17" type="button" title="Tela cheia" aria-label="Alternar tela cheia">⛶</button><button id="exitMatch17">Salvar e sair</button></div>':'';$('event').innerHTML='<h2>'+title+'</h2>'+controls+body;if(controls)stadiumControls17(s.activeMatch);$('actions').replaceChildren();opts.forEach(([label,fn,main])=>{const b=document.createElement('button');b.textContent=label;if(main)b.className='primary';b.onclick=fn;$('actions').append(b)})}function home(msg=''){if(s.mode13==='coach')return coachHome13();if(s.mode13==='retired'||s.mode13==='finished')return final13();if(s.activeMatch)return resumeMatch();if(s.afterMatch)return showMatchResult();if(s.world13)return worldHome13();if(s.pending.length)return ceremony();if(s.end)return finish();if(worldDue13('player'))return worldHome13();if(s.event16)return event16();if(s.legacyEvent)return legacyEvent16();screen(s.scout&&s.stage===0?'👀 Olheiro na arquibancada':s.stage===1?'📋 Peneira':'📅 Novo mês',(s.selectionPending?'<p class="last-play">🌐 Você foi convocado para a Seleção Verde-Dourada.</p>':'')+nextMatchNote17()+E(msg|| (s.injury?'Você está lesionado.':s.stage===0&&s.scout?'Um olheiro observará sua próxima partida.':(s.form==='bad'?'Você atravessa uma má fase. Recupere a confiança e administre a energia.':s.form==='good'?'Você vive uma boa fase, mas nada está garantido.':'Prepare-se para a próxima partida. Nem sempre você será decisivo.'))),[...(s.injury?[['🩹 Recuperar',()=>{s.health=C(s.health+20);advance()},true]]:[['⚽ Jogar partida',()=>match(false),true],['⏩ Simular partida',()=>match(true)]]),['🏋️ Treinar atributos',()=>train16()],['🛒 Loja (teste)',()=>shopScreen16()],...(s.shop16?.europe?.status==='pending'&&age()>=18?[['🌍 Proposta europeia',shopEurope16]]:[]),['👥 Vida pessoal',life],['✂️ Barbearia',barber24],['💼 Carreira',career],['📊 Tabela do campeonato',()=>championship17()],['📊 Estatísticas',stats],['🏆 Museu de conquistas',museum16],['🌐 Histórico mundial',worldHistory13],['⚔️ Rivalidade',rivalScreen],['📱 Redes sociais',social],['Salvar e sair',exitToStart15]])}function action(group,t,ch,gain=0){if(s.used[group])return home('Você já fez uma atividade desta categoria neste mês.');s.used[group]=true;Object.entries(ch).forEach(([k,v])=>s[k]=C(s[k]+v));evolveAttributes110(gain*(age()<24?.53:.13));log(t);home(t)}function menu(title,group,items){screen(title,'Escolha uma atividade mensal.',[...items.map(([t,ch,g])=>[t,()=>action(group,t,ch,g)]),['Voltar',()=>home()]])}function train(){menu('🏋️ Treinamento','train',[['Finalização',{energy:-13,disc:3,conf:2},1],['Passe e visão',{energy:-9,disc:3},.95],['Velocidade e físico',{energy:-20,disc:3},1.1],['Marcação e reflexos',{energy:-12,disc:3},1],['Treino tático',{energy:-5,trust:5},.8],['Descansar',{energy:23,health:8},0]])}function life(){menu('👥 Vida pessoal','life',[['Estudar',{school:8,disc:6},0],['Amigos',{happy:14,energy:-9},0],['Família',{happy:10,conf:9,energy:6},0],['Dormir cedo',{energy:18,health:5},0],['Videogame até tarde',{happy:10,energy:-19,disc:-5},0],['Preparação mental',{conf:13,disc:3},0]])}function career(){screen('💼 Carreira','Salário: R$ '+s.salary.toLocaleString('pt-BR')+'/mês<br>Empresário: '+(s.agent?'Sim':'Não'),[['Conversar com técnico',()=>action('career','Conversou com técnico',{trust:6,conf:6})],['Buscar olheiros',()=>{if(s.stage===0)s.scout=true;action('career','Buscou oportunidades',{})}],['Contratar empresário',()=>{if(age()<16)return home('Ainda é cedo.');s.agent=true;home('Empresário contratado.')}],...(age()>=30?[['Aposentar-se',()=>screen('Encerrar carreira?','Confirme sua aposentadoria.',[['Confirmar',()=>{s.end=true;save();finish()}],['Cancelar',()=>home()]],true)]]:[]),['Voltar',()=>home()]])}function social(){if(locked)return;s.unread=0;screen('📱 Futebol Social',`<b>${s.followers.toLocaleString('pt-BR')} seguidores</b>`+s.feed.slice(0,10).map(p=>`<div class="entry">${p.bad?'👎 @corneta_fc':'❤️ @futebol_fans'}<br>${E(p.t)}<br><span class="muted">${p.date}</span></div>`).join(''),[['Ignorar críticas',()=>action('social','Ignorou críticas',{conf:3})],['Responder com respeito',()=>action('social','Respondeu com respeito',{conf:4,rep:3})],['Rebater haters',()=>action('social','Discutiu com haters',{conf:-8,rep:-4,happy:-5})],['Pausa nas redes',()=>{if(!s.used.social)s.offline=2;action('social','Pausa nas redes',{conf:10,happy:5})}],['Postar treino',()=>{if(!s.used.social)s.followers+=25;action('social','Publicou treino',{rep:1,conf:2})}],['Voltar',()=>home()]])}function stats(){screen('📊 Estatísticas',`Jogos: ${s.games}<br>Gols: ${s.goals}<br>Assistências: ${s.assists}<br>Nota média: ${s.games?(s.ratings/s.games).toFixed(2):'—'}<br>Jogos sem gol ou assistência: ${s.noContribution}<br>Pênaltis: ${s.penalties.goals}/${s.penalties.attempts}<br>Faltas: ${s.freekicks.goals}/${s.freekicks.attempts}<br>Seleção: ${s.caps} jogos · ${s.ntGoals} gols<br>Imprensa: ${Math.round(s.press)}% · Moral da equipe: ${Math.round(s.teamMorale)}%<br>Lesões: ${s.injuries}<br>Maior overall: ${Math.max(abilityDisplay110(s.peak),overallDisplay111())}<br>Clubes: ${E(s.clubs.join(' → '))}`,[['Voltar',()=>home()]])}function gallery(){return museum16();screen('🏆 Sala de troféus',s.titles.length?s.titles.map(t=>`<div class="entry">${t.ind?'🥇':'🏆'} <b>${E(t.name)}</b><br>${E(t.club)} · ${t.year}</div>`).join(''):'Nenhum troféu ainda.',[['Voltar',()=>home()]])}
 const attack=[['Cara a cara com o goleiro',['Finalizar colocado','Cavadinha','Esperar defensor','Chutar forte'],[.85,.48,.1,.7],['g','g','n','g']],['Companheiro livre na área',['Chutar de longe','Passar','Driblar dois','Proteger bola'],[.35,.88,.3,.65],['g','a','g','n']],['Pressão de dois adversários',['Forçar drible','Tocar rápido','Chutar de longe','Recuar'],[.3,.88,.08,.7],['n','n','g','n']],['Linha de fundo',['Cruzar para atacante','Chutar sem ângulo','Recuar','Driblar'],[.87,.2,.45,.55],['a','g','n','n']],['Contra-ataque',['Tocar na hora certa','Chutar do meio','Prender bola','Inverter jogo'],[.87,.08,.3,.78],['a','g','n','a']]];const defense=[['Atacante avança',['Carrinho arriscado','Fechar espaço','Abandonar marcação','Pedir cobertura'],[.32,.85,.08,.88]],['Bola recuperada',['Forçar passe','Tocar livre','Driblar na defesa','Afastar'],[.4,.88,.22,.72]],['Cruzamento',['Antecipar','Esperar cair','Sair da marcação','Acompanhar atacante'],[.88,.3,.1,.7]],['Adversário tabela',['Perseguir bola','Bloquear passe','Fazer falta','Cobertura'],[.3,.86,.15,.78]],['Iniciar ataque',['Passe seguro','Lançar sem olhar','Avançar com cobertura','Chutar de longe'],[.85,.3,.78,.1]]];const keeper=[['Atacante sozinho',['Fechar ângulo','Sair sem controle','Ficar parado','Esperar e reagir'],[.88,.25,.3,.7]],['Cruzamento alto',['Sair se livre','Sair sem olhar','Virar costas','Orientar defesa'],[.85,.3,.05,.75]],['Recuo sob pressão',['Driblar','Passar ao lateral','Pegar com mãos','Afastar'],[.2,.88,.05,.7]],['Chute forte',['Posicionar e defender','Uma mão','Sair do gol','Espalmar para lado'],[.85,.3,.08,.8]],['Escanteio',['Organizar marcação','Ignorar','Sair do gol','Observar trajetória'],[.88,.1,.1,.8]]];const extraAttack=[
 ['Você recebe de costas, vigiado por um zagueiro.',['Girar e finalizar','Fazer o pivô para o meia','Arriscar uma bicicleta','Devolver e se movimentar'],[.45,.72,.12,.83],['g','a','g','n']],
 ['A bola sobra na entrada da área. O chão está molhado.',['Chutar de primeira','Dominar antes de chutar','Tocar para o lado','Tentar encobrir o goleiro'],[.48,.65,.77,.25],['g','g','n','g']],
@@ -347,8 +360,8 @@ function showMatchResult(){
 }
 let penRAF=0;
 function stopPen(){if(penRAF)cancelAnimationFrame(penRAF);penRAF=0}
-function award(name,ind=false){s.pending.push({name,ind,club:s.club,year:year(),lifted:false,snapshot:{games:s.sm,goals:s.sg,assists:s.sa,avg:s.sm?s.sn/s.sm:0}})}function ceremony(){const t=s.pending[0];if(t.lifted)return celebration(t);screen(t.ind?'🥇 Premiação individual':'🏆 CAMPEÕES!',`<div class="celebrate"><div style="font-size:65px">${t.ind?'🥇':'🏆'}</div><h2>${E(t.name)}</h2><p>${E(t.club)} · ${t.year}</p><p>${t.ind?'Seu nome foi anunciado! Suba ao palco.':'Seus companheiros esperam por você no pódio!'}</p></div>`,[[t.ind?'Receber '+(t.name==='Troféu Jogador de Ouro'?'a Troféu Jogador de Ouro':'o prêmio'):'🏆 Levantar a taça',()=>{t.lifted=true;s.titles.push({...t});s.conf=C(s.conf+12);s.happy=C(s.happy+18);s.rep=C(s.rep+5);s.followers+=R(500,3000);post('PARABÉNS! '+s.name+' conquistou '+t.name+'!');log('🏆 '+t.name);celebration(t)},true]],true)}function celebration(t){let people='';(t.ind?[172]:[48,110,172,234,296]).forEach((x,i)=>{const skin=x===172?s.skin:['#c58a61','#805033','#e3ae85','#ad7650','#edc39f'][i];people+=`<g><path d="M${x-20} 160 L${x-30} 99 M${x+20} 160 L${x+30} 99" stroke="${skin}" stroke-width="12" stroke-linecap="round"/>${jerseySvg(t.club,'M'+(x-23)+' 145 H'+(x+23)+' V210 H'+(x-23)+'Z',x===172?s.number:i+4,x,190)}<circle cx="${x}" cy="125" r="20" fill="${skin}"/><path d="M${x-20} 122 Q${x} 85 ${x+20} 122" fill="${x===172?s.hair:'#30251d'}"/></g>`});let confetti='';for(let i=0;i<65;i++)confetti+=`<rect x="${R(5,335)}" y="${R(5,210)}" width="4" height="7" fill="${P(['#f7d05c','#fff','#75d7a0','#f2a16b'])}"/>`;const trophy=t.name==='Troféu Jogador de Ouro'?'<circle cx="172" cy="53" r="30" fill="#efc54d" stroke="#ffe6a0" stroke-width="4"/><path d="M155 40 L172 30 L190 42 L184 63 L161 63 Z" fill="#c89a29"/><rect x="150" y="85" width="44" height="10" fill="#b98a24"/>':'<path d="M146 22 H198 L194 51 Q190 69 172 74 Q154 69 150 51Z" fill="#f4cf62"/><path d="M148 28 H134 Q130 55 153 56 M196 28 H210 Q214 55 191 56" fill="none" stroke="#e6b847" stroke-width="7"/><rect x="167" y="72" width="10" height="19" fill="#e6b847"/><rect x="153" y="90" width="38" height="8" fill="#f4cf62"/>';screen('🎉 '+(t.ind?'PARABÉNS!':'É CAMPEÃO!'),`<div class="celebrate"><svg viewBox="0 0 344 245" width="100%" role="img" aria-label="Cerimônia de premiação">${confetti}<rect x="10" y="218" width="324" height="23" fill="#d8ad49"/>${people}<g class="lift">${trophy}</g></svg><h2>${E(t.name)}</h2>${E(t.ind?s.name:t.club)} · ${t.year}</div><p>Conquista registrada! Confiança +12 · Felicidade +18</p>`,[['Continuar carreira',()=>{s.pending.shift();home()},true]],true)}
-function advance(){completeMonth17(null);if(!s.afterMatch)rivalTick(null);s.afterMatch=false;s.selectionPending=false;s.trainCount=0;let studied=s.used.life;s.m++;s.used={};rivalMonth();if(s.offline)s.offline--;s.energy=C(s.energy+R(12,22));s.health=C(s.health+3);s.conf=C(s.conf+(58-s.conf)*.035);s.happy=C(s.happy+(s.form==='bad'?-2:s.form==='good'?1:0));if(age()<18&&!studied)s.school=C(s.school-1);if(s.injury)s.injury--;if(s.pro)s.cash+=s.salary;if(s.stage===2&&age()<20)evolveAttributes110(.12);if(age()>=32)evolveAttributes110(-.2-(age()-32)*.05,20);if(s.stage===0&&Math.random()<.60)s.scout=true;if(!s.injury&&Math.random()<(s.energy<55?.16:.035)){s.injury=R(1,3);s.injuries++;s.health=C(s.health-25);log('Lesão: '+s.injury+' meses')}if(s.m%12===11){const avg=s.sm?s.sn/s.sm:0;if(s.pro&&s.ov>=85&&avg>=7.2&&s.tier>=2){if(s.rival.ballYear!==year()&&Math.random()<.25)award('Troféu Jogador de Ouro',true);if(Math.random()<.28)award('Prêmio Craque Mundial',true)}if(s.pro&&s.sg>=6&&avg>=7.1&&Math.random()<.50)award('Prêmio Artilheiro de Ouro',true);if(s.pro&&age()<21&&s.ov>=72&&avg>=7.3)award('Prêmio Jovem Talento',true);if(s.pro&&s.pos==='Goleiro'&&s.ov>=80&&avg>=7.4)award('Prêmio Muralha',true);if(s.pro&&s.sg>=4&&Math.random()<.10)award('Prêmio Gol do Ano',true);s.sg=s.sa=s.sn=s.sm=0}if(age()>=42){s.end=true;return home()}if(s.pending.length)return home();if(year()%4===0&&s.m%12===5)return home();if(s.pro&&age()>=18&&s.ov>=72&&s.rep>=12&&s.m%4===0&&Math.random()<.35){s.event16={invite:true};return home()}if(s.stage===2&&!s.pro&&age()>=16&&s.ov>=54&&s.trust>=52&&Math.random()<.3){const salary=R(1800,6500);return screen('🖊️ Contrato profissional','Salário R$ '+salary,[['Assinar',()=>{s.pro=true;s.salary=salary;log('Primeiro contrato profissional');home()},true],['Recusar',()=>home()]],true)}if(s.stage===2&&s.m-s.last>=7&&s.trust>=55&&Math.random()<(s.agent?.23:.14)){let next=s.tier;if(next===0&&s.ov>=44)next=1;else if(next===1&&s.ov>=57)next=2;else if(next===2&&s.pro&&age()>=18&&s.ov>=73)next=3;if(next>s.tier||Math.random()<.3){const club=P(clubs[next].filter(c=>c!==s.club));s.last=s.m;return screen('📨 Transferência','Proposta do '+club,[['Aceitar',()=>{s.club=club;s.tier=next;s.clubs.push(club);s.trust=45;if(s.pro)s.salary=Math.round(Math.max(s.salary*1.3,2000)*(next+1)/2);log('Transferência para '+club);home()},true],['Recusar',()=>home()]],true)}}if(!s.pro&&s.stage===2&&age()>=21){s.stage=0;s.club='Time do bairro';s.scout=true}if(Math.random()<.26){s.event16={id:R(0,EVENTS16.length-1)};return home()}if(Math.random()<.40){const ev=P([['Treino extra','Aceitar','Descansar',{trust:8,energy:-13},{energy:10}],['Festa antes do jogo','Ir','Dormir cedo',{happy:12,energy:-19},{energy:10,disc:4}],['Companheiro critica você','Conversar','Discutir',{conf:5},{conf:-8,trust:-8}],['Vídeo viralizou','Manter calma','Rebater críticos',{conf:5,rep:2},{conf:-10,rep:-4}],
+function award(name,ind=false){s.pending.push({name,ind,club:s.club,year:year(),lifted:false,snapshot:{games:s.sm,goals:s.sg,assists:s.sa,avg:s.sm?s.sn/s.sm:0}})}function ceremony(){const t=s.pending[0];if(t.lifted)return celebration(t);screen(t.ind?'🥇 Premiação individual':'🏆 CAMPEÕES!',`<div class="celebrate"><div style="font-size:65px">${t.ind?'🥇':'🏆'}</div><h2>${E(t.name)}</h2><p>${E(t.club)} · ${t.year}</p><p>${t.ind?'Seu nome foi anunciado! Suba ao palco.':'Seus companheiros esperam por você no pódio!'}</p></div>`,[[t.ind?'Receber '+(t.name==='Troféu Jogador de Ouro'?'a Troféu Jogador de Ouro':'o prêmio'):'🏆 Levantar a taça',()=>{t.lifted=true;s.titles.push({...t});s.conf=C(s.conf+12);s.happy=C(s.happy+18);s.rep=C(s.rep+5);s.followers+=R(500,3000);post('PARABÉNS! '+s.name+' conquistou '+t.name+'!');log('🏆 '+t.name);celebration(t)},true]],true)}function celebration(t){let people='';(t.ind?[172]:[48,110,172,234,296]).forEach((x,i)=>{const skin=x===172?s.skin:['#c58a61','#805033','#e3ae85','#ad7650','#edc39f'][i];people+=`<g><path d="M${x-20} 160 L${x-30} 99 M${x+20} 160 L${x+30} 99" stroke="${skin}" stroke-width="12" stroke-linecap="round"/>${jerseySvg(t.club,'M'+(x-23)+' 145 H'+(x+23)+' V210 H'+(x-23)+'Z',x===172?s.number:i+4,x,190)}${x===172?'<g transform="translate('+x+' 125) scale(.72) translate(-50 -47)">'+appearanceParts24(playerLook24()).map(p=>'<path d="'+p.path+'" fill="'+(p.fill||'none')+'"'+(p.stroke?' stroke="'+p.stroke+'" stroke-width="'+p.width+'" stroke-linecap="round"':'')+(p.opacity?' opacity="'+p.opacity+'"':'')+'/>').join('')+'</g>':'<circle cx="'+x+'" cy="125" r="20" fill="'+skin+'"/><path d="M'+(x-20)+' 122 Q'+x+' 85 '+(x+20)+' 122" fill="#30251d"/>'}</g>`});let confetti='';for(let i=0;i<65;i++)confetti+=`<rect x="${R(5,335)}" y="${R(5,210)}" width="4" height="7" fill="${P(['#f7d05c','#fff','#75d7a0','#f2a16b'])}"/>`;const trophy=t.name==='Troféu Jogador de Ouro'?'<circle cx="172" cy="53" r="30" fill="#efc54d" stroke="#ffe6a0" stroke-width="4"/><path d="M155 40 L172 30 L190 42 L184 63 L161 63 Z" fill="#c89a29"/><rect x="150" y="85" width="44" height="10" fill="#b98a24"/>':'<path d="M146 22 H198 L194 51 Q190 69 172 74 Q154 69 150 51Z" fill="#f4cf62"/><path d="M148 28 H134 Q130 55 153 56 M196 28 H210 Q214 55 191 56" fill="none" stroke="#e6b847" stroke-width="7"/><rect x="167" y="72" width="10" height="19" fill="#e6b847"/><rect x="153" y="90" width="38" height="8" fill="#f4cf62"/>';screen('🎉 '+(t.ind?'PARABÉNS!':'É CAMPEÃO!'),`<div class="celebrate"><svg viewBox="0 0 344 245" width="100%" role="img" aria-label="Cerimônia de premiação">${confetti}<rect x="10" y="218" width="324" height="23" fill="#d8ad49"/>${people}<g class="lift">${trophy}</g></svg><h2>${E(t.name)}</h2>${E(t.ind?s.name:t.club)} · ${t.year}</div><p>Conquista registrada! Confiança +12 · Felicidade +18</p>`,[['Continuar carreira',()=>{s.pending.shift();home()},true]],true)}
+function advance(){completeMonth17(null);if(!s.afterMatch)rivalTick(null);s.afterMatch=false;s.selectionPending=false;s.trainCount=0;let studied=s.used.life;s.m++;s.used={};rivalMonth();if(s.offline)s.offline--;s.energy=C(s.energy+R(12,22));s.health=C(s.health+3);s.conf=C(s.conf+(58-s.conf)*.035);s.happy=C(s.happy+(s.form==='bad'?-2:s.form==='good'?1:0));if(age()<18&&!studied)s.school=C(s.school-1);if(s.injury)s.injury--;if(s.pro)s.cash+=s.salary;else s.cash+=30;if(s.stage===2&&age()<20)evolveAttributes110(.12);if(age()>=32)evolveAttributes110(-.2-(age()-32)*.05,20);if(s.stage===0&&Math.random()<.60)s.scout=true;if(!s.injury&&Math.random()<(s.energy<55?.16:.035)){s.injury=R(1,3);s.injuries++;s.health=C(s.health-25);log('Lesão: '+s.injury+' meses')}if(s.m%12===11){const avg=s.sm?s.sn/s.sm:0;if(s.pro&&s.ov>=85&&avg>=7.2&&s.tier>=2){if(s.rival.ballYear!==year()&&Math.random()<.25)award('Troféu Jogador de Ouro',true);if(Math.random()<.28)award('Prêmio Craque Mundial',true)}if(s.pro&&s.sg>=6&&avg>=7.1&&Math.random()<.50)award('Prêmio Artilheiro de Ouro',true);if(s.pro&&age()<21&&s.ov>=72&&avg>=7.3)award('Prêmio Jovem Talento',true);if(s.pro&&s.pos==='Goleiro'&&s.ov>=80&&avg>=7.4)award('Prêmio Muralha',true);if(s.pro&&s.sg>=4&&Math.random()<.10)award('Prêmio Gol do Ano',true);s.sg=s.sa=s.sn=s.sm=0}if(age()>=42){s.end=true;return home()}if(s.pending.length)return home();if(year()%4===0&&s.m%12===5)return home();if(s.pro&&age()>=18&&s.ov>=72&&s.rep>=12&&s.m%4===0&&Math.random()<.35){s.event16={invite:true};return home()}if(s.stage===2&&!s.pro&&age()>=16&&s.ov>=54&&s.trust>=52&&Math.random()<.3){const salary=R(1800,6500);return screen('🖊️ Contrato profissional','Salário R$ '+salary,[['Assinar',()=>{s.pro=true;s.salary=salary;log('Primeiro contrato profissional');home()},true],['Recusar',()=>home()]],true)}if(s.stage===2&&s.m-s.last>=7&&s.trust>=55&&Math.random()<(s.agent?.23:.14)){let next=s.tier;if(next===0&&s.ov>=44)next=1;else if(next===1&&s.ov>=57)next=2;else if(next===2&&s.pro&&age()>=18&&s.ov>=73)next=3;if(next>s.tier||Math.random()<.3){const club=P(clubs[next].filter(c=>c!==s.club));s.last=s.m;return screen('📨 Transferência','Proposta do '+club,[['Aceitar',()=>{s.club=club;s.tier=next;s.clubs.push(club);s.trust=45;if(s.pro)s.salary=Math.round(Math.max(s.salary*1.3,2000)*(next+1)/2);log('Transferência para '+club);home()},true],['Recusar',()=>home()]],true)}}if(!s.pro&&s.stage===2&&age()>=21){s.stage=0;s.club='Time do bairro';s.scout=true}if(Math.random()<.26){s.event16={id:R(0,EVENTS16.length-1)};return home()}if(Math.random()<.40){const ev=P([['Treino extra','Aceitar','Descansar',{trust:8,energy:-13},{energy:10}],['Festa antes do jogo','Ir','Dormir cedo',{happy:12,energy:-19},{energy:10,disc:4}],['Companheiro critica você','Conversar','Discutir',{conf:5},{conf:-8,trust:-8}],['Vídeo viralizou','Manter calma','Rebater críticos',{conf:5,rep:2},{conf:-10,rep:-4}],
 ['O técnico avalia cortar você do time titular.','Pedir um plano de melhora','Acusar o técnico de injustiça',{trust:4,conf:2,energy:-4},{trust:-12,conf:-7}],
 ['Você tem uma prova no dia seguinte ao treino.','Organizar o estudo e descansar','Ignorar os estudos',{school:6,energy:5,disc:3},{school:-12,disc:-5}],
 ['Um colega perdeu o pênalti decisivo.','Apoiar o colega','Criticá-lo no vestiário',{happy:4,trust:3},{trust:-7,rep:-3}],
@@ -407,7 +420,7 @@ function init16(){
  if(!Number.isFinite(s.rival.startMonth))s.rival.startMonth=s.m;
  if(!Number.isFinite(s.press))s.press=50;
  if(!Number.isFinite(s.teamMorale))s.teamMorale=65;
- s.version='1.20';
+ s.version='1.21';
 }
 // Attributes are the sole source of truth for the player's overall.
 function syncAttrs(){
@@ -749,7 +762,7 @@ function init13(){
   for(const t of [...s.titles,...s.pending])if(t.club==='Brasil')t.club=NATIONAL13;
   s.names13=true;
  }
- s.version='1.20';
+ s.version='1.21';
 }
 function hub13(){return s.mode13==='coach'?coachHome13():s.mode13==='finished'||s.mode13==='retired'?final13():home()}
 function exit13(){exitToStart15()}
@@ -1017,7 +1030,7 @@ const SENIOR_POS14=['GOL','GOL','LE','LE','LD','LD','ZAG','ZAG','ZAG','ZAG','VOL
 const YOUTH_POS14=['GOL','ZAG','LE','LD','VOL','MC','MEI','PE','PD','ATA'];
 const coachDivision14=t=>LEAGUES17[C(t,0,3)+1].label;
 function init14(){
- s.version='1.20';
+ s.version='1.21';
  if(!s.coach13)return;
  const c=s.coach13;
  if(!Array.isArray(c.divisions14)){
@@ -1361,7 +1374,7 @@ function stadiumKind17(kind,skill,good,text,scored,assisted){
 }
 // V1.18: perspective cameras and distinct tactical situations. Presentation only.
 const CAMERAS18=['auto','broadcast','tactical','touchline','goal'];
-const CAMERA_NAMES18={auto:'Automática',broadcast:'Transmissão',tactical:'Tática',touchline:'Lateral',goal:'Atrás do gol',detail:'Detalhe do chute'};
+const CAMERA_NAMES18={auto:'Automática',broadcast:'Transmissão',tactical:'Tática',touchline:'Lateral',goal:'Atrás do gol',detail:'Detalhe do chute',celebration24:'Comemoração'};
 let cameraMode18='auto',cameraRedraw18=null;
 const point18=(x,y,z=0)=>({x,y,z});
 const tween18=(a,b,p)=>point18(a.x+(b.x-a.x)*p,a.y+(b.y-a.y)*p,(a.z||0)+((b.z||0)-(a.z||0))*p);
@@ -1537,8 +1550,10 @@ function rig19(p,pose){
  return {hip,shoulder:at(.46),head,face,front,heading,neck:at(.57),waistL:at(.01,-.18),waistR:at(.01,.18),
   shoulderL:at(.45,-.25),shoulderR:at(.45,.25),hipL:at(0,-.12),hipR:at(0,.12),
   knee1:rel(pose.knee1,-.13),foot1:rel(pose.foot1,-.13),knee2:rel(pose.knee2,.13),foot2:rel(pose.foot2,.13),
-  elbow1:rel([.06- .18*pose.arms,.35],-.32-.22*pose.arms),hand1:rel([-.17-.12*pose.arms,.15],-.40-.30*pose.arms),
-  elbow2:rel([.14+.13*pose.arms,.35],.32+.22*pose.arms),hand2:rel([.24+.13*pose.arms,.14],.42+.30*pose.arms)};
+  elbow1:tween18(rel([.06-.18*pose.arms,.35],-.32-.22*pose.arms),rel([.05,.77],-.46),pose.raise24||0),
+  hand1:tween18(rel([-.17-.12*pose.arms,.15],-.40-.30*pose.arms),rel([.13,1.02],-.50),pose.raise24||0),
+  elbow2:tween18(rel([.14+.13*pose.arms,.35],.32+.22*pose.arms),rel([.05,.77],.46),pose.raise24||0),
+  hand2:tween18(rel([.24+.13*pose.arms,.14],.42+.30*pose.arms),rel([.13,1.02],.50),pose.raise24||0)};
 }
 function shooterPosition19(zone,style,p){
  const a={...zone.main},c=SHOT_STYLES19[style].contact;
@@ -1861,9 +1876,13 @@ function stadiumScene17(m,q,outcome=null){
  const ctx=canvas.getContext('2d');if(!ctx||typeof requestAnimationFrame!=='function')return false;
  if(pitchFrame17)cancelAnimationFrame(pitchFrame17);
  const epoch=++pitchEpoch17,W=960,H=530,colors=stadiumColors17(m),playerRole=s.mode13==='coach'?'attack':role(),zone=context18(q,playerRole,m.team||s.club,s.pos);
- const type=outcome?.kind||'idle',duration=eventDuration18(outcome),reduced=!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+ const type=outcome?.kind||'idle',playDuration=outcome?.celebrationOnly24?0:eventDuration18(outcome),duration=visualDuration24(outcome),reduced=!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
  const label=$('camMode18');if(label){label.textContent='🎥 '+CAMERA_NAMES18[cameraMode18];label.onclick=toggleCamera18;label.setAttribute?.('aria-label','Câmera: '+CAMERA_NAMES18[cameraMode18]+'. Toque para alternar.')}
- const jerseyAccents=[kit(m.team||s.club)[1],kit(m.opponent||m.opp||'Adversário')[1]],skinColors=['#bf855d','#8b543b','#e5b58d','#a86e4d'];
+ if(outcome?.celebrationOnly24){
+  const a=outcome.celebrationOnly24.a;
+  Object.assign(zone,{main:a,mate:point18(a.x-5,a.y-zone.side*4),enemy:point18(a.x+4,a.y+zone.side*5),keeper:outcome.celebrationOnly24.g,zone:'Comemoração',defensive:false});
+ }
+ const look24=playerLook24(),jerseyAccents=[kit(m.team||s.club)[1],kit(m.opponent||m.opp||'Adversário')[1]],skinColors=['#bf855d','#8b543b','#e5b58d','#a86e4d'];
  const fieldRows=[[-42,-30],[-30,-18],[18,30],[30,42]];
  const crowdColors=['#d7dde0','#c1a64f','#426a8c','#a64f56','#587d6b','#d2cbb6','#536474','#283c50'];
  const crowdRows=[];
@@ -1880,10 +1899,17 @@ function stadiumScene17(m,q,outcome=null){
  }
  const homeBase=[[17,-24],[15,-8],[15,8],[17,24],[37,-19],[34,0],[37,19],[64,-24],[68,0],[64,24]];
  const awayBase=[[86,-24],[90,-8],[90,8],[86,24],[68,-18],[71,0],[68,18],[45,-25],[40,0],[45,25]];
- let project=null;
+ let project=null,clipDepth24=null;
  function path(points,color,width=1.6){let open=false;ctx.beginPath();for(const p of points){const v=project(p);if(!v){open=false;continue}if(!open){ctx.moveTo(v.x,v.y);open=true}else ctx.lineTo(v.x,v.y)}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
  function poly(points,fill,stroke=null,width=1){
-  const pp=points.map(project);if(pp.some(p=>!p))return;
+  let pp=points.map(project);
+  if(pp.some(p=>!p)&&clipDepth24){
+   const clean=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],da=clipDepth24(a),db=clipDepth24(b);
+    if(da>=1.45)clean.push(a);
+    if((da>=1.45)!==(db>=1.45))clean.push(tween18(a,b,(1.45-da)/(db-da)));
+   }pp=clean.map(project);
+  }
+  if(pp.length<3||pp.some(p=>!p))return;
   ctx.beginPath();ctx.moveTo(pp[0].x,pp[0].y);for(let i=1;i<pp.length;i++)ctx.lineTo(pp[i].x,pp[i].y);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
  }
  const quad=(x1,x2,y1,y2,z=0,fill)=>poly([point18(x1,y1,z),point18(x2,y1,z),point18(x2,y2,z),point18(x1,y2,z)],fill);
@@ -1947,7 +1973,7 @@ function stadiumScene17(m,q,outcome=null){
  function drawRig19(person){
   const r=rig19(person.p,person.pose),foot=project(person.p),hip=project(r.hip),head=project(r.head);
   if(!foot||!hip||!head)return;
-  const h=C(hip.scale*1.65,14,80),sc=h/40,skin=person.selected?(s.skin||'#bf855d'):skinColors[person.num%skinColors.length],shirt=person.keeper?'#f0b349':person.color;
+  const h=C(hip.scale*1.65,14,person.pose?.celebrate24?220:80),sc=h/40,skin=person.selected?(s.skin||'#bf855d'):skinColors[person.num%skinColors.length],shirt=person.keeper?'#f0b349':person.color;
   function limb(points,color,w){const a=points.map(project);if(a.some(p=>!p))return;for(let i=1;i<a.length;i++)screenLine(a[i-1].x,a[i-1].y,a[i].x,a[i].y,color,Math.max(1.3,w*sc))}
   const sockEnd=(k,f)=>tween18(k,f,.53);
   ellipse(foot.x+3*sc,foot.y+2*sc,12*sc,4*sc,'#0b2d225c');
@@ -1964,9 +1990,10 @@ function stadiumScene17(m,q,outcome=null){
   const chestPoint=tween18(r.hip,r.shoulder,.61),frontChest=project(point18(chestPoint.x+r.front.x*.16,chestPoint.y+r.front.y*.16,chestPoint.z+r.front.z*.16)),chest=project(chestPoint);
   if(chest&&sc>.46&&(!frontChest||frontChest.d>=chest.d)){ctx.font='bold '+Math.max(8,9*sc)+'px system-ui';ctx.textAlign='center';ctx.strokeStyle='#16292d';ctx.lineWidth=2*sc;ctx.strokeText(person.num,chest.x,chest.y+3*sc);ctx.fillStyle='#fff';ctx.fillText(person.num,chest.x,chest.y+3*sc)}
   limb([r.shoulder,r.neck],skin,4);
-  ellipse(head.x,head.y,5.1*sc,5.7*sc,skin);ellipse(head.x,head.y-2.9*sc,4.8*sc,2.5*sc,person.selected?(s.hair||'#30241f'):'#30241f');
-  const face=project(r.face);
-  if(face&&sc>.48&&face.d<=head.d+.08){
+  const face=project(r.face),front=face&&face.d<=head.d+.025;
+  if(person.selected)drawAvatarHead24(ctx,head.x,head.y,sc,look24,!!front);
+  else {ellipse(head.x,head.y,5.1*sc,5.7*sc,skin);ellipse(head.x,head.y-2.9*sc,4.8*sc,2.5*sc,'#30241f')}
+  if(!person.selected&&face&&sc>.48&&front){
    const vx=face.x-head.x,vy=face.y-head.y,l=Math.hypot(vx,vy)||1;
    ellipse(head.x+vx*.74,head.y+vy*.74,1.05*sc,1.1*sc,'#2b241e');
    ellipse(head.x+vx*.95,head.y+vy*.95+.9*sc,1.15*sc,.85*sc,skin);
@@ -1995,18 +2022,27 @@ function stadiumScene17(m,q,outcome=null){
   ctx.beginPath();ctx.roundRect(sx-9.6*sc,y-32*sc,19.2*sc,15*sc,3.8*sc);ctx.fillStyle=shirt;ctx.fill();ctx.strokeStyle='#172a29';ctx.lineWidth=.8*sc;ctx.stroke();
   ctx.fillStyle=person.accent;ctx.fillRect(sx-8.2*sc,y-30*sc,3*sc,10*sc);ctx.fillRect(sx+5.2*sc,y-30*sc,3*sc,10*sc);
   if(sc>.45){ctx.font='bold '+Math.max(7,9*sc)+'px system-ui';ctx.textAlign='center';ctx.lineWidth=2*sc;ctx.strokeStyle='#1a2730';ctx.strokeText(person.num,sx,y-21*sc);ctx.fillStyle='#fff';ctx.fillText(person.num,sx,y-21*sc)}
-  ellipse(sx,y-36*sc,5*sc,5.9*sc,skin);ellipse(sx,y-39*sc,4.8*sc,2.5*sc,person.selected?(s.hair||'#30241f'):'#30241f');
+  if(person.selected)drawAvatarHead24(ctx,sx,y-36*sc,sc,look24);else{ellipse(sx,y-36*sc,5*sc,5.9*sc,skin);ellipse(sx,y-39*sc,4.8*sc,2.5*sc,'#30241f')}
  }
  let lastPaint=-Infinity;
  function renderFrame(time,start,forceP){
   if(epoch!==pitchEpoch17)return;
   if(forceP===undefined&&!reduced&&time-lastPaint<30&&(!outcome||time-start<duration)){pitchFrame17=requestAnimationFrame(next=>renderFrame(next,start));return}
   if(forceP===undefined)lastPaint=time;
-  const p=forceP??(outcome?C((time-start)/duration,0,1):0);
-  const isKeeper=playerRole==='keeper';
-  const state=actionMotion18(zone,type,p,time,isKeeper,outcome?.action||'',outcome?.route),shot=cameraForFrame18(cameraMode18,zone,state,type,p,reduced),cam=shot.cam;
-  project=cameraProjection18(cam,W,H);stadium(cam);
-  if(label&&cameraMode18==='auto'){const text='🎥 Auto · '+CAMERA_NAMES18[shot.name];if(label.textContent!==text)label.textContent=text}
+  const progress=forceP??(outcome?C((time-start)/duration,0,1):0),elapsed=progress*duration;
+  const p=outcome?playDuration?C(elapsed/playDuration,0,1):1:0;
+  const celebrating=goalCelebrates24(outcome)&&elapsed>=playDuration;
+  const isKeeper=playerRole==='keeper'&&!outcome?.celebrationOnly24;
+  let state=actionMotion18(zone,type,p,time,isKeeper,outcome?.action||'',outcome?.route);
+  if(outcome?.celebrationOnly24)Object.assign(state,{a:zone.main,b:zone.mate,d:zone.enemy,g:zone.keeper,ball:outcome.celebrationOnly24.ball});
+  if(celebrating)state=celebrationMotion24(state,zone,C((elapsed-playDuration)/GOAL_CELEBRATION24));
+  const shot=celebrating?{cam:celebrationCamera24(state.a,state.pose),name:'celebration24'}:cameraForFrame18(cameraMode18,zone,state,type,p,reduced),cam=shot.cam;
+  if(celebrating){const score=$('score17'),badge=$('playBadge17');if(score)score.textContent=m.ours+' : '+m.theirs;if(badge){badge.textContent='⚽ COMEMORAÇÃO';badge.className='resolved17'}}
+  project=cameraProjection18(cam,W,H);
+  const forward24=norm18(point18(cam.target.x-cam.pos.x,cam.target.y-cam.pos.y,cam.target.z-cam.pos.z));
+  clipDepth24=celebrating?pt=>dot18(point18(pt.x-cam.pos.x,pt.y-cam.pos.y,(pt.z||0)-cam.pos.z),forward24):null;
+  stadium(cam);
+  if(label&&celebrating){label.textContent='🎥 Comemoração';label.disabled=true}else if(label&&cameraMode18==='auto'){const text='🎥 Auto · '+CAMERA_NAMES18[shot.name];if(label.textContent!==text)label.textContent=text}
   const shift=C((zone.main.x-52.5)*.48,-16,20),persons=[];
   const add=(p,team,num,selected=false,keeper=false,moving=false,kick=0,dive=0,pose=null,low=0)=>persons.push({p,team,num,selected,keeper,moving,kick,dive,pose,low,color:colors[team],accent:jerseyAccents[team]});
   const controlledNum=isKeeper?1:s.number||10,teammateNum=controlledNum===8?11:8,controlled=s.mode13!=='coach';
@@ -2034,12 +2070,13 @@ function stadiumScene17(m,q,outcome=null){
   layers.sort((a,b)=>b.d-a.d).forEach(l=>l.draw());
   // Compact broadcast information; the zone is not a decorative label.
   ctx.fillStyle='#122733d9';ctx.beginPath();ctx.roundRect(14,14,Math.min(W-28,zone.zone.length*8+28),31,6);ctx.fill();ctx.fillStyle='#eff8ef';ctx.textAlign='left';ctx.font='bold 14px system-ui';ctx.fillText(zone.zone.toUpperCase(),25,34);
-  if(state.style&&p<.8){const technique=SHOT_STYLES19[state.style].label,w=technique.length*8+24;ctx.fillStyle='#122733e6';ctx.beginPath();ctx.roundRect(W-w-14,14,w,31,6);ctx.fill();ctx.fillStyle='#f7dc83';ctx.font='bold 14px system-ui';ctx.textAlign='right';ctx.fillText(technique,W-25,34)}
-  if(outcome&&p>=.8&&['goal','assist','foul','slide_foul'].includes(type)){
+  if(!celebrating&&state.style&&p<.8){const technique=SHOT_STYLES19[state.style].label,w=technique.length*8+24;ctx.fillStyle='#122733e6';ctx.beginPath();ctx.roundRect(W-w-14,14,w,31,6);ctx.fill();ctx.fillStyle='#f7dc83';ctx.font='bold 14px system-ui';ctx.textAlign='right';ctx.fillText(technique,W-25,34)}
+  if(outcome&&!celebrating&&p>=(['goal','assist'].includes(type)?.85:.8)&&['goal','assist','foul','slide_foul'].includes(type)){
    ctx.fillStyle='#10382eec';ctx.beginPath();ctx.roundRect(326,88,308,60,10);ctx.fill();ctx.fillStyle='#ffdf60';ctx.font='900 35px system-ui';ctx.textAlign='center';ctx.fillText(type==='goal'?'GOOOOL!':type==='assist'?'ASSISTÊNCIA!':'FALTA!',480,128)
   }
-  cameraRedraw18=()=>{if(epoch===pitchEpoch17)renderFrame(time,start,p)};
-  if(forceP===undefined&&(!outcome||p<1)&&!reduced)pitchFrame17=requestAnimationFrame(next=>renderFrame(next,start));else if(forceP===undefined)pitchFrame17=0;
+  if(celebrating){ctx.fillStyle='#10382eec';ctx.beginPath();ctx.roundRect(246,427,468,78,13);ctx.fill();ctx.textAlign='center';ctx.fillStyle='#ffdf60';ctx.font='900 31px system-ui';ctx.fillText('GOOOOL!',480,462);ctx.fillStyle='#eff8ef';ctx.font='bold 17px system-ui';ctx.fillText(type==='assist'?'Assistência de '+s.name:s.name+' · Camisa '+controlledNum,480,490,440)}
+  cameraRedraw18=()=>{if(epoch===pitchEpoch17)renderFrame(time,start,progress)};
+  if(forceP===undefined&&(!outcome||progress<1)&&!reduced)pitchFrame17=requestAnimationFrame(next=>renderFrame(next,start));else if(forceP===undefined)pitchFrame17=0;
  }
  if(reduced)renderFrame(duration,0,outcome?1:0);else pitchFrame17=requestAnimationFrame(t=>renderFrame(t,t));
  return true
@@ -2075,7 +2112,7 @@ function stadiumDecision17(m,q,i){
   if(badge){badge.textContent=result.kind==='goal'?'⚽ GOL':result.kind==='assist'?'🎯 ASSISTÊNCIA':['foul','slide_foul'].includes(result.kind)?'● FALTA':'● LANCE CONCLUÍDO';badge.className='resolved17'}
   if(prompt)prompt.innerHTML='<span class="decisionLabel17">RESULTADO DO LANCE · '+minute+'′</span><p>'+E(result.text)+'</p>';
   next.disabled=false;
- },ok&&!short?eventDuration18(result):0);
+ },ok&&!short?visualDuration24(result):0);
 }
 
 // v1.20 — physical set-piece preview/outcome. The plan is generated once and saved.
@@ -2245,7 +2282,7 @@ function setRenderer20(canvas,m,scene){
   if(opts.keeper){const lh=project(rig.hand1),rh=project(rig.hand2);if(lh)ellipse(lh.x,lh.y,3.5*sc,3.3*sc,'#f4f8eb');if(rh)ellipse(rh.x,rh.y,3.5*sc,3.3*sc,'#f4f8eb')}
   limb([rig.hip,rig.shoulder],color,18.5);limb([rig.waistL,rig.waistR],'#26333a',8.5);limb([rig.waistL,rig.shoulderL],a,3.6);limb([rig.waistR,rig.shoulderR],a,3.6);
   const chest=project(tween18(rig.hip,rig.shoulder,.55));if(chest){ctx.font='bold '+C(10*sc,9,36)+'px system-ui';ctx.textAlign='center';ctx.strokeStyle='#172631';ctx.lineWidth=1.6*sc;ctx.strokeText(num,chest.x,chest.y+3*sc);ctx.fillStyle='#fff';ctx.fillText(num,chest.x,chest.y+3*sc)}
-  limb([rig.shoulder,rig.neck],skin,4);ellipse(head.x,head.y,5.2*sc,6*sc,skin);ellipse(head.x,head.y-2.4*sc,5.0*sc,3.0*sc,opts.selected?s.hair||'#28221d':'#362920');
+  limb([rig.shoulder,rig.neck],skin,4);if(opts.selected)drawAvatarHead24(ctx,head.x,head.y,sc,playerLook24(),false);else{ellipse(head.x,head.y,5.2*sc,6*sc,skin);ellipse(head.x,head.y-2.4*sc,5.0*sc,3.0*sc,'#362920')}
  }
  function ball(p){
   const v=project(p),ground=project(point18(p.x,p.y,0));if(!v)return;const r=C(v.scale*.115,3.5,15);
@@ -2335,10 +2372,131 @@ function setPieceResult20(m,free){
  const plan=f.plan20,scene=spScene20(m,free),back=()=>{if(free){if(m.free.stage!=='result')return;m.free.stage='done';save();resumeMatch()}else{if(m.penStage!=='shot')return;m.penStage='complete';save();finishMatch(m)}};
  const score='<div class="spResult20"><b>'+E(f.text)+'</b><p>'+m.ours+' × '+m.theirs+'</p></div>';
  screen(f.scored?'⚽ GOOOL!':free?'Cobrança de falta':'Pênalti perdido',plan?spMarkup20(m,scene)+score:score,[[free?'Continuar partida':'Encerrar partida',back,true]],true,true);
- if(plan){stadiumControls17(m);$('playBadge17').textContent=plan.scored?'⚽ GOL':'● CONCLUÍDO';const c=$('pitch17');if(c?.getContext)setRenderer20(c,m,scene).draw(0,plan,plan,1)}
+ if(plan){
+  stadiumControls17(m);$('playBadge17').textContent=plan.scored?'⚽ GOL':'● CONCLUÍDO';const c=$('pitch17');
+  if(c?.getContext){
+   if(plan.scored){
+    c.setAttribute('aria-label','Comemoração do jogador depois do gol');
+    const kicker=point18(scene.ball.x-(shotPose19('ground',SHOT_STYLES19.ground.contact).foot1[0]+.13),.13);
+    const done=$('actions').querySelector('button');
+    const ok=stadiumScene17(m,['Cara a cara com o goleiro'],{kind:'goal',action:'Finalização',celebrationOnly24:{a:kicker,ball:spBallFrame20(plan,1),g:point18(104.1,plan.keeperEnd)}});
+    if(ok&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches&&done){done.disabled=true;const epoch=pitchEpoch17;setTimeout(()=>{if(epoch===pitchEpoch17&&s.activeMatch===m)done.disabled=false},GOAL_CELEBRATION24)}
+   }else setRenderer20(c,m,scene).draw(0,plan,plan,1)
+  }
+ }
 }
 function penaltyResult(m){if(m.penStage==='shot')setPieceResult20(m,false)}
 function freeResult(m){if(m.free?.stage==='result')setPieceResult20(m,true)}
+
+// v1.21 — cosmetic customization belongs to the current career, not the global shop.
+const BARBER24={
+ cut:[['classic','Clássico'],['fade','Degradê'],['buzz','Raspado'],['curly','Cacheado'],['mohawk','Moicano'],['long','Comprido'],['bald','Careca']],
+ hair:[['#30221b','Castanho escuro'],['#191919','Preto'],['#67452b','Castanho'],['#c28c42','Loiro'],['#a3482f','Ruivo'],['#e5e4df','Platinado'],['#3f78cb','Azul']],
+ skin:[['#f0c6a1','Claro'],['#e0ab7c','Dourado'],['#c98f65','Médio'],['#96603e','Moreno'],['#75472f','Escuro'],['#543321','Retinto']],
+ face:[['oval','Oval'],['round','Redondo'],['square','Quadrado'],['long','Alongado']],
+ eyes:[['#30241f','Castanhos'],['#56794c','Verdes'],['#487eac','Azuis'],['#ad8549','Mel']],
+ brows:[['natural','Naturais'],['thick','Grossas'],['thin','Finas']],
+ beard:[['auto','Natural com a idade'],['none','Sem barba'],['stubble','Barba curta'],['goatee','Cavanhaque'],['full','Barba cheia']]
+};
+const facePaths24={
+ oval:'M25 39 Q25 15 50 15 Q75 15 75 39 L75 51 Q73 73 50 79 Q27 73 25 51Z',
+ round:'M22 40 Q22 15 50 15 Q78 15 78 40 Q80 72 50 77 Q20 72 22 40Z',
+ square:'M24 37 Q24 15 50 15 Q76 15 76 37 L75 62 Q74 72 63 77 H37 Q26 72 25 62Z',
+ long:'M28 35 Q28 12 50 12 Q72 12 72 35 L72 54 Q69 78 50 82 Q31 78 28 54Z'
+};
+const hairPaths24={
+ classic:'M25 39 Q17 9 50 9 Q84 9 75 39 L65 24 Q47 32 34 23Z',
+ fade:'M24 39 Q20 25 26 17 Q34 5 60 9 Q79 12 76 38 L69 27 Q61 20 43 23 L31 29Z',
+ buzz:'M25 34 Q25 13 50 13 Q75 13 75 34 Q63 22 50 22 Q37 22 25 34Z',
+ curly:'M23 41 Q15 26 23 20 Q17 9 31 9 Q33 0 45 7 Q55 -1 63 8 Q78 3 78 16 Q87 19 78 39 L68 30 Q61 38 54 28 Q48 36 41 28 Q35 35 29 30Z',
+ mohawk:'M25 36 Q24 20 36 16 L38 9 L44 2 L47 10 L53 1 L58 10 L63 5 L65 15 Q76 22 75 36 L66 27 H34Z',
+ long:'M24 62 Q12 40 22 22 Q22 3 50 6 Q78 3 78 22 Q89 44 76 65 L69 50 L69 28 Q49 34 40 22 Q35 39 30 43 L30 60Z',
+ bald:''
+};
+function validLookColor24(v,fallback){return typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():fallback}
+function playerLook24(data=s){
+ const old=data.look24||{},pick=(key,fallback)=>BARBER24[key].some(([v])=>v===old[key])?old[key]:fallback;
+ return {cut:pick('cut','classic'),hair:validLookColor24(data.hair,'#30221b'),skin:validLookColor24(data.skin,'#c98f65'),face:pick('face','oval'),eyes:pick('eyes','#30241f'),brows:pick('brows','natural'),beard:pick('beard','auto')};
+}
+function appearanceParts24(look,front=true){
+ const parts=[{path:facePaths24[look.face]||facePaths24.oval,fill:look.skin}];
+ if(hairPaths24[look.cut])parts.push({path:hairPaths24[look.cut],fill:look.hair});
+ if(!front)return parts;
+ const thick=look.brows==='thick'?3.8:look.brows==='thin'?1.4:2.4;
+ parts.push({path:'M33 39 Q40 35 46 39 M54 39 Q60 35 67 39',stroke:look.hair,width:thick});
+ for(const x of [40,60]){parts.push({path:'M'+(x-4)+' 45 Q'+x+' 40 '+(x+4)+' 45 Q'+x+' 49 '+(x-4)+' 45Z',fill:'#fff7e8'},{path:'M'+x+' 42 a2.8 3.1 0 1 0 0 6.2 a2.8 3.1 0 1 0 0 -6.2',fill:look.eyes})}
+ parts.push({path:'M50 46 L47 55 Q50 57 53 55',stroke:'#754630',width:1.5},{path:'M43 62 Q50 66 57 62',stroke:'#753d30',width:2});
+ const beard=look.beard==='auto'?(age()>21?'stubble':'none'):look.beard;
+ if(beard==='stubble')parts.push({path:'M29 59 Q35 68 50 70 Q65 68 71 59 L67 71 Q50 84 33 71Z',fill:look.hair,opacity:.65});
+ if(beard==='goatee')parts.push({path:'M41 66 Q50 70 59 66 L56 76 Q50 82 44 76Z',fill:look.hair});
+ if(beard==='full')parts.push({path:'M27 49 L35 59 Q39 57 43 60 L43 65 Q50 70 57 65 L57 60 Q61 57 65 59 L73 49 L70 71 Q50 88 30 71Z',fill:look.hair});
+ return parts;
+}
+function avatar(club=currentKitClub(),look=playerLook24(),width=76){
+ const face=appearanceParts24(look).map(p=>'<path d="'+p.path+'" fill="'+(p.fill||'none')+'"'+(p.stroke?' stroke="'+p.stroke+'" stroke-width="'+p.width+'" stroke-linecap="round"':'')+(p.opacity?' opacity="'+p.opacity+'"':'')+'/>').join('');
+ return '<svg width="'+width+'" viewBox="0 0 100 110" role="img" aria-label="Visual do personagem"><rect width="100" height="110" rx="15" fill="#dce9df"/>'+jerseySvg(club,'M8 110 Q10 78 40 77 H60 Q90 78 92 110',s.number,50,104)+'<path d="M40 68 H60 V82 Q50 88 40 82Z" fill="'+look.skin+'"/>'+face+'</svg>';
+}
+function drawAvatarHead24(ctx,x,y,scale,look,front=true){
+ ctx.save();ctx.translate(x,y);ctx.scale(.2*scale,.2*scale);ctx.translate(-50,-47);
+ for(const part of appearanceParts24(look,front)){
+  const path=new Path2D(part.path);ctx.globalAlpha=part.opacity??1;
+  if(part.fill){ctx.fillStyle=part.fill;ctx.fill(path)}
+  if(part.stroke){ctx.strokeStyle=part.stroke;ctx.lineWidth=part.width;ctx.lineCap='round';ctx.stroke(path)}
+ }
+ ctx.restore();
+}
+const barberPrice24=(before,after)=>(before.cut!==after.cut?25:0)+(before.hair!==after.hair?15:0)+(['skin','face','eyes','brows','beard'].some(k=>before[k]!==after[k])?20:0);
+const money24=n=>'R$ '+Number(n).toLocaleString('pt-BR');
+function barber24(){
+ if(s.mode13!=='player'||s.activeMatch||s.afterMatch||s.end)return home();
+ const owner=s,slot=activeSlot15,before=playerLook24(),draft={...before};let committed=false;
+ const select=(key,label)=>{
+  const choices=BARBER24[key].slice();if(!choices.some(([v])=>v===draft[key]))choices.unshift([draft[key],'Atual']);
+  return '<label>'+label+'<select id="barber-'+key+'">'+choices.map(([v,n])=>'<option value="'+E(v)+'"'+(v===draft[key]?' selected':'')+'>'+E(n)+'</option>').join('')+'</select></label>';
+ };
+ const html='<div class="barberHero24"><div class="barberMirror24" id="barberPreview24"></div><div><b>'+E(s.name)+'</b><p class="muted">Experimente um novo visual.</p><small>Saldo: <strong>'+money24(s.cash)+'</strong></small></div></div><div class="barberServices24"><fieldset><legend>Cabelo</legend>'+select('cut','Corte · R$ 25')+select('hair','Cor · R$ 15')+'</fieldset><fieldset><legend>Rosto · R$ 20 por edição</legend>'+select('face','Formato do rosto')+select('skin','Tom de pele')+select('eyes','Cor dos olhos')+select('brows','Sobrancelhas')+select('beard','Barba')+'</fieldset></div><div class="barberTotal24"><div class="row"><span>Total</span><strong id="barberTotal24">R$ 0</strong></div><div class="muted" id="barberBalance24" aria-live="polite"></div><button id="barberBuy24" class="primary" type="button" disabled>Confirmar visual</button><p class="muted">Apenas dinheiro do jogo. Sem compras reais. Antes de virar profissional, você recebe R$ 30 de ajuda de custo a cada mês.</p></div>';
+ screen('✂️ Barbearia',html,[['Voltar sem comprar',()=>home()]],true);
+ const refresh=()=>{
+  $('barberPreview24').innerHTML=avatar(currentKitClub(),draft,142);
+  const total=barberPrice24(before,draft),remaining=s.cash-total;
+  $('barberTotal24').textContent=money24(total);
+  $('barberBalance24').textContent=total===0?'Escolha as mudanças que deseja.':remaining<0?'Saldo insuficiente. Faltam '+money24(-remaining)+'.':'Saldo após a compra: '+money24(remaining);
+  $('barberBuy24').disabled=total===0||remaining<0;
+ };
+ for(const k of Object.keys(BARBER24))$('barber-'+k).onchange=e=>{draft[k]=e.target.value;refresh()};
+ $('barberBuy24').onclick=()=>{
+  if(committed||s!==owner||activeSlot15!==slot||$('game').hidden||s.activeMatch||!$('barberBuy24'))return;
+  const cost=barberPrice24(before,draft);
+  if(cost<=0||s.cash<cost)return refresh();
+  const old={cash:s.cash,hair:s.hair,skin:s.skin,look24:s.look24,logs:s.logs.slice()};
+  s.cash-=cost;s.hair=draft.hair;s.skin=draft.skin;s.look24={cut:draft.cut,face:draft.face,eyes:draft.eyes,brows:draft.brows,beard:draft.beard};
+  log('Novo visual na barbearia · '+money24(cost));
+  if(!save()){Object.assign(s,old);refresh();$('barberBalance24').textContent='Não foi possível salvar. Nenhum valor foi descontado.';return}
+  committed=true;home('Visual atualizado! Você vai aparecer assim nas próximas partidas.');
+ };
+ refresh();
+}
+
+// Goal celebrations are a presentation phase only. The committed score and ball trajectory do not change.
+const GOAL_CELEBRATION24=2200;
+function goalCelebrates24(result){return result?.kind==='goal'||result?.kind==='assist'}
+function visualDuration24(result){return result?.celebrationOnly24?GOAL_CELEBRATION24:eventDuration18(result)+(goalCelebrates24(result)?GOAL_CELEBRATION24:0)}
+function celebrationPose24(heading,p){
+ const run=1-smooth18((p-.25)/.23),step=Math.sin(p*Math.PI*8)*run;
+ const jump=.39*Math.sin(Math.PI*C((p-.4)/.31,0,1));
+ return {heading,hip:.91+jump,tilt:.10*run,knee1:[.26*step,-.43],knee2:[-.26*step,-.43],foot1:[.42*step,-.83+.19*Math.max(0,step)],foot2:[-.42*step,-.83+.19*Math.max(0,-step)],arms:.5,raise24:smooth18(p/.32),celebrate24:true};
+}
+function celebrationMotion24(state,zone,p){
+ const heading=zone.side*Math.PI*.43,run=smooth18(p/.49),dir=point18(Math.cos(heading),Math.sin(heading));
+ const start=state.a,a=point18(C(start.x+dir.x*3.2*run,2,102),C(start.y+dir.y*3.2*run,-31,31));
+ const target=point18(a.x-1.3,a.y-zone.side*1.2),dist=laneDist22(state.b,target);
+ const b=tween18(state.b,target,Math.min(1,7.5*smooth18(p)/Math.max(.01,dist)));
+ return {...state,a,b,pose:celebrationPose24(heading,p),bPose:celebrationPose24(heading,C(p-.22)),style:null,kick:0,receiverKick:0,dPose:null,keeperDive:state.keeperDive};
+}
+function celebrationCamera24(actor,pose){
+ const heading=pose.heading,fx=Math.cos(heading),fy=Math.sin(heading);
+ return {pos:point18(actor.x+fx*7.6-fy*.9,actor.y+fy*7.6+fx*.9,2.7),target:point18(actor.x,actor.y,1.05),zoom:980};
+}
 
 function finish(){return retirement13()}function openGame(){migrate();$('start').hidden=true;$('game').hidden=false;home();window.scrollTo(0,0)}$('shopStart16').onclick=shopFromStart16;$('musicMenu17').onclick=toggleMusic17;musicInit17();$('social').onclick=social;$('new').onclick=()=>{let name=$('name').value.trim();if(!name){$('name').focus();return}let free;try{free=readSlots15().find(x=>x.empty)}catch(e){renderSlots15();return}if(!free){renderSlots15();return}activeSlot15=free.i;locked=false;s={name,pos:$('pos').value,m:0,ov:R(30,39),potential:R(74,96),peak:39,energy:88,health:100,happy:74,conf:61,disc:65,trust:45,rep:0,school:70,stage:0,tier:0,pro:false,club:'Time do bairro',clubs:['Várzea'],scout:true,agent:false,salary:0,cash:0,games:0,goals:0,assists:0,ratings:0,injury:0,injuries:0,titles:[],pending:[],last:0,used:{},logs:[],end:false,skin:P(['#f0c6a1','#c98f65','#96603e','#75472f']),hair:P(['#30221b','#191919','#67452b']),number:$('pos').value==='Goleiro'?1:R(2,30),followers:R(15,60),feed:[],unread:0,offline:0,sg:0,sa:0,sn:0,sm:0,afterMatch:false};log('Começou na várzea aos 12 anos.');post('Boa sorte no próximo jogo!');if(!save()){alert('Não foi possível criar a carreira. Verifique o espaço disponível no navegador.');return}openGame()};renderSlots15();window.addEventListener('storage',e=>{if(!$('start').hidden&&(e.key===null||e.key===key||e.key.startsWith(key+'-slot-')))renderSlots15()});
 </script><script>
