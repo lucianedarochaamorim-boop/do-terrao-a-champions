@@ -13,7 +13,7 @@ test('ground shot stays on the grass for success, saves, wide shots and blocks',
 });
 test('bicycle flips torso and strikes airborne ball with the shooting foot, then lands',()=>{
  const data=run(`(()=>{const z=context18(['Você recebe de costas, vigiado por um zagueiro.'],'attack'),p=SHOT_STYLES19.bicycle.contact,state=actionMotion18(z,'goal',p,0,false,'Arriscar uma bicicleta'),rig=rig19(state.a,state.pose);return {tilt:state.pose.tilt,hip:state.pose.hip,headX:rig.head.x,hipX:rig.hip.x,footZ:rig.foot1.z,ballZ:state.ball.z,ballFootDistance:Math.hypot(state.ball.x-rig.foot1.x,state.ball.y-rig.foot1.y,state.ball.z-rig.foot1.z),land:actionMotion18(z,'goal',.58,0,false,'Arriscar uma bicicleta').pose.hip,recover:actionMotion18(z,'goal',1,0,false,'Arriscar uma bicicleta').pose.hip,camera:cameraForFrame18('auto',z,state,'goal',p).name}})()`);
- assert.ok(data.tilt< -1.5&&data.hip>1.3&&data.headX<data.hipX&&data.footZ>1.6&&data.ballZ>1.6&&data.ballFootDistance<.2);
+ assert.ok(data.tilt< -1.5&&data.hip>1.3&&data.headX>data.hipX&&data.footZ>1.6&&data.ballZ>1.6&&data.ballFootDistance<.2);
  assert.ok(data.land<.6&&data.recover>.85);assert.equal(data.camera,'detail');
 });
 test('chip arcs high, header contacts head, volley hits above ground; actual results preserved',()=>{

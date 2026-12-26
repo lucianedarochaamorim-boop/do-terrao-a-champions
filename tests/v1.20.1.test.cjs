@@ -54,7 +54,7 @@ test('completed, intercepted, wide and miscontrolled passes end at different phy
  const r=run(`(()=>{const z=context18(['Companheiro livre na área'],'attack'),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),out={};
  for(const kind of ['pass_ok','pass_fail','pass_wide','pass_miscontrol']){const a=actionMotion18(z,kind,1,0);out[kind]={end:a.ball,mate:dist(a.ball,a.b),opponent:dist(a.ball,a.d)}}
  return out})()`);
- assert.ok(r.pass_ok.mate<.8);assert.ok(r.pass_fail.opponent<.8);assert.ok(Math.abs(r.pass_wide.end.y)>34);assert.ok(r.pass_miscontrol.mate>3);
+ assert.ok(r.pass_ok.mate<.8);assert.ok(r.pass_fail.opponent<.8);assert.ok(r.pass_wide.mate>5);assert.ok(r.pass_miscontrol.mate>3);
 });
 test('every real defensive decision is visible in all camera modes at success and failure',()=>{
  const r=run(`(()=>{let count=0,errors=[];for(const [role,qs] of [['attack',[...attack,...extraAttack]],['defense',[...defense,...extraDefense]],['keeper',[...keeper,...extraKeeper]]])for(const q of qs)for(let i=0;i<q[1].length;i++){

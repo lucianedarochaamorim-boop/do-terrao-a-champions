@@ -53,7 +53,7 @@
 .spMeterTrack20 i{position:absolute;height:100%;background:#63c98d;border-left:2px solid #b6ee9b;border-right:2px solid #b6ee9b}
 .spMeterTrack20 span{position:absolute;height:100%;width:4px;left:0;background:#fff;box-shadow:0 0 6px #0b2225;transform:translateX(-2px)}
 .spResult20{text-align:center}.spResult20 b{font-size:21px;color:#f7e8a7}.spResult20 p{font-size:20px;margin:6px 0 0}
-</style><header><div class="muted">MODO CARREIRA • V1.20.2 — TRAJETÓRIAS E BLOQUEIOS</div><h1>⚽ Do Terrão à Champions</h1><button id="musicMenu17" type="button" aria-pressed="true">🔊 Música</button></header><section id="start"><h2>Nova carreira</h2><label>Nome<input id="name" maxlength="40"></label><label>Posição<select id="pos"></select></label><p class="muted">Brasil · 12 anos · dificuldade realista</p><p class="update-note">NOVO: pênaltis e faltas com mira, força, efeito e animações realistas.</p><button id="new" class="primary" style="width:100%">Começar carreira</button><button id="shopStart16" style="width:100%;margin-top:8px">🛒 Loja (teste)</button><div id="shopSlots16" class="grid" hidden></div><div class="saved-careers15"><div class="row saved-heading15"><h2>Carreiras salvas</h2><span id="savedCount15" class="muted"></span></div><p class="muted" id="savedHint15" aria-live="polite"></p><div id="savedList15"></div></div></section><main id="game" hidden><section><div class="row"><div id="avatar"></div><div id="profile" style="flex:1"></div><button id="social">📱 Social</button></div><div id="numbers" class="grid"></div></section><section id="bars" class="grid"></section><section id="event" aria-live="polite"></section><section id="actions" class="grid"></section><section><h2>📖 Diário</h2><div id="log"></div></section><p class="muted" id="saveStatus"></p></main><footer class="muted" style="text-align:center;margin:16px 0 4px">© 2026 Lucas Amorim · Criado por Lucas Amorim · Todos os direitos reservados · <a href="./privacidade.html" style="color:#80dcaa">Política de privacidade</a></footer><script>
+</style><header><div class="muted">MODO CARREIRA • V1.20.3 — PASSES, DESARMES E BICICLETAS</div><h1>⚽ Do Terrão à Champions</h1><button id="musicMenu17" type="button" aria-pressed="true">🔊 Música</button></header><section id="start"><h2>Nova carreira</h2><label>Nome<input id="name" maxlength="40"></label><label>Posição<select id="pos"></select></label><p class="muted">Brasil · 12 anos · dificuldade realista</p><p class="update-note">NOVO: pênaltis e faltas com mira, força, efeito e animações realistas.</p><button id="new" class="primary" style="width:100%">Começar carreira</button><button id="shopStart16" style="width:100%;margin-top:8px">🛒 Loja (teste)</button><div id="shopSlots16" class="grid" hidden></div><div class="saved-careers15"><div class="row saved-heading15"><h2>Carreiras salvas</h2><span id="savedCount15" class="muted"></span></div><p class="muted" id="savedHint15" aria-live="polite"></p><div id="savedList15"></div></div></section><main id="game" hidden><section><div class="row"><div id="avatar"></div><div id="profile" style="flex:1"></div><button id="social">📱 Social</button></div><div id="numbers" class="grid"></div></section><section id="bars" class="grid"></section><section id="event" aria-live="polite"></section><section id="actions" class="grid"></section><section><h2>📖 Diário</h2><div id="log"></div></section><p class="muted" id="saveStatus"></p></main><footer class="muted" style="text-align:center;margin:16px 0 4px">© 2026 Lucas Amorim · Criado por Lucas Amorim · Todos os direitos reservados · <a href="./privacidade.html" style="color:#80dcaa">Política de privacidade</a></footer><script>
 'use strict';const $=id=>document.getElementById(id),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],C=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const positions=['Centroavante','Ponta direita','Ponta esquerda','Meia-atacante','Meia central','Volante','Lateral direito','Lateral esquerdo','Zagueiro','Goleiro'];positions.forEach(p=>$('pos').add(new Option(p,p)));const clubs=[["Manauz FC","AZA","Trese","Ferroviáryo","São Jozé-RS","Rio Neggru","Rio Brancu-AC","Goyás","Potyguar","Serrannu"],["Remmu","Paysandú","Amazonaz FC","Cearáh","Sportt","Vyla Nova","Avaý","Piauhy","Uniãu Capixaba","Oestte"],["Flammengu","Palmeirazz","Corinthyans","São Paulu","Santtos","Grêmiu","Botafogu","Internacionall","Fluminensse","Cruzeiru"],["Porttu","Benfyca","Ajjax","Brightton","Borussia Dortmünd","Atlétiko de Madryd","Liverpoll","Barcellona","Real Madryd","Manchesterr City"]];let s,locked=false,activeSlot15=0;const key='terrao-career-v14',age=()=>12+Math.floor(s.m/12),year=()=>2027+Math.floor(s.m/12),date=()=>['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][s.m%12]+' '+year(),cat=()=>s.stage===0?'Várzea':s.stage===1?'Peneira':s.pro?'Profissional':age()<13?'Sub-13':age()<15?'Sub-15':age()<17?'Sub-17':'Sub-20',shirt=()=>kit(currentKitClub())[0];const SLOT_LIMIT15=5;
 function slotKey15(i){return i===0?key:key+'-slot-'+(i+1)}
 function readSlots15(){
@@ -290,7 +290,7 @@ function decide(m,q,i){
    route=passCutPlan22(zone,action);
    if(!route){visualKind='pass_miscontrol';text='O companheiro não conseguiu dominar o passe.'+follow;}
    else text='Passe interceptado! O adversário cortou a trajetória da bola.'+follow;
-  }
+  }else if(isSteal23(visualKind)){route=stealPlan23(zone,visualKind);text='O marcador alcançou você e roubou a bola.'+follow;}
   let team=(m.teamGoals||[]).filter(i=>i===m.k).length,opp=(m.opponentGoals||[]).filter(i=>i===m.k).length;m.ours+=team;m.theirs+=opp;if(team)text+=' Seu time marcou '+(team===1?'um gol.':team+' gols.');if(opp)text+=' O adversário marcou '+(opp===1?'um gol.':opp+' gols.');m.last=text;m.timeline.push(text);m.k++;return {kind:visualKind,text,action,skill,good,possession,route};
 }
 function resumeMatch(){
@@ -1424,7 +1424,8 @@ function cameraForFrame18(mode,zone,state,type,p,reduced=false){
  const name=detail?'detail':mode==='auto'?(p>.38&&!reduced?preferred:auto):mode;
  let cam;
  if(detail){
-  const actor=state.a,side=actor.y>=0?1:-1,eye=point18(actor.x-9,side*44,12.5);
+  const actor=state.a,side=actor.y>=0?1:-1,goalHeading=heading23(actor,point18(105,0));
+  const eye=state.style==='bicycle'?point18(actor.x-Math.cos(goalHeading)*2-Math.sin(goalHeading)*side*40,actor.y-Math.sin(goalHeading)*2+Math.cos(goalHeading)*side*40,9.5):point18(actor.x-9,side*44,12.5);
   const target=point18(actor.x+.3,actor.y,.95),distance=Math.hypot(eye.x-target.x,eye.y-target.y,eye.z-target.z);
   cam={pos:eye,target,zoom:C(distance*62,980,2300)};
  }else{
@@ -1492,8 +1493,8 @@ const BICYCLE19=[
  [0,.91,0, .18,-.40,.04,-.83, -.10,-.40,-.12,-.83, 0],
  [.13,1.02,-.48, .38,.03,.16,-.50, -.15,-.39,-.16,-.94, .2],
  [.26,1.38,-1.12, .55,.26,.55,.15, .32,-.22,.20,-.62, .8],
- [.34,1.46,-1.65, .40,.25,.83,.35, .32,-.19,.03,-.64, 1],
- [.44,1.21,-1.88, .24,.34,.59,.55, .38,.08,.25,-.34, .9],
+ [.34,1.46,-1.65, .12,.43,.05,.90, .35,-.29,.14,-.76, 1],
+ [.44,1.21,-1.88, -.12,.34,-.38,.54, .38,.08,.25,-.34, .9],
  [.58,.46,-1.43, .40,.10,.74,.02, .25,.15,.40,-.23, .45],
  [.74,.64,-.65, .35,-.22,.38,-.55, -.08,-.30,-.16,-.55, .15],
  [.94,.91,0, .08,-.42,.08,-.83, -.09,-.42,-.09,-.83, 0],
@@ -1505,8 +1506,13 @@ function poseFromRows19(rows,p){
  const data=a.slice(1).map((v,j)=>v+(b[j+1]-v)*t);
  return {hip:data[0],tilt:data[1],knee1:[data[2],data[3]],foot1:[data[4],data[5]],knee2:[data[6],data[7]],foot2:[data[8],data[9]],arms:data[10]};
 }
-function shotPose19(style,p){
- if(style==='bicycle')return poseFromRows19(BICYCLE19,p);
+function heading23(a,b){return Math.atan2(b.y-a.y,b.x-a.x)}
+function shotPose19(style,p,zone=null){
+ if(style==='bicycle'){
+  const goalHeading=zone?heading23(zone.main,point18(105,0)):0;
+  // Back to the goal during preparation, takeoff and the overhead strike.
+  return {...poseFromRows19(BICYCLE19,p),heading:goalHeading+Math.PI};
+ }
  const c=SHOT_STYLES19[style].contact,up=smooth18(p/c),down=smooth18((p-c)/.27),swing=up*(1-down),prep=Math.sin(Math.PI*C(p/c,0,1));
  if(style==='header'){
   const jump=.53*swing,lean=.30*swing;
@@ -1523,10 +1529,12 @@ function shotPose19(style,p){
   arms:(power?.92:high?1:chip?.65:.5)*swing};
 }
 function rig19(p,pose){
- const hip=point18(p.x,p.y,pose.hip),axis=point18(Math.sin(pose.tilt),0,Math.cos(pose.tilt));
- const at=(d,y=0)=>point18(hip.x+axis.x*d,hip.y+y,Math.max(.12,hip.z+axis.z*d));
- const rel=(v,y)=>point18(hip.x+v[0],hip.y+y,Math.max(.07,hip.z+v[1]));
- return {hip,shoulder:at(.46),head:at(.79),neck:at(.57),waistL:at(.01,-.18),waistR:at(.01,.18),
+ const hip=point18(p.x,p.y,pose.hip),heading=pose.heading??0,fx=Math.cos(heading),fy=Math.sin(heading),rx=-fy,ry=fx;
+ const lean=Math.sin(pose.tilt),up=Math.cos(pose.tilt);
+ const at=(d,y=0)=>point18(hip.x+fx*lean*d+rx*y,hip.y+fy*lean*d+ry*y,Math.max(.12,hip.z+up*d));
+ const rel=(v,y)=>point18(hip.x+fx*v[0]+rx*y,hip.y+fy*v[0]+ry*y,Math.max(.07,hip.z+v[1]));
+ const head=at(.79),front=point18(fx*up,fy*up,-lean),face=point18(head.x+front.x*.17,head.y+front.y*.17,head.z+front.z*.17);
+ return {hip,shoulder:at(.46),head,face,front,heading,neck:at(.57),waistL:at(.01,-.18),waistR:at(.01,.18),
   shoulderL:at(.45,-.25),shoulderR:at(.45,.25),hipL:at(0,-.12),hipR:at(0,.12),
   knee1:rel(pose.knee1,-.13),foot1:rel(pose.foot1,-.13),knee2:rel(pose.knee2,.13),foot2:rel(pose.foot2,.13),
   elbow1:rel([.06- .18*pose.arms,.35],-.32-.22*pose.arms),hand1:rel([-.17-.12*pose.arms,.15],-.40-.30*pose.arms),
@@ -1541,7 +1549,7 @@ function shooterPosition19(zone,style,p){
  return a
 }
 function shotContact19(zone,style){
- const c=SHOT_STYLES19[style].contact,actor=shooterPosition19(zone,style,c),rig=rig19(actor,shotPose19(style,c));
+ const c=SHOT_STYLES19[style].contact,actor=shooterPosition19(zone,style,c),rig=rig19(actor,shotPose19(style,c,zone));
  const anchor=style==='header'?rig.head:rig.foot1;
  return point18(anchor.x+.13,anchor.y,style==='ground'?.12:Math.max(.12,anchor.z+(style==='header'?.1:0)));
 }
@@ -1599,7 +1607,29 @@ function shotBlockPlan22(zone,action){
  const seconds=techniqueDuration19({kind:'shot_blocked',action})/1000;
  return laneContact22(p=>shotFlight22(zone,style,target,p),zone.enemy,launch,.85,seconds);
 }
-function passTarget22(zone,action){return point18(zone.mate.x+.6,zone.mate.y,/rasteir/i.test(action)?.12:.16)}
+function controlPose23(heading,reach=.38,arms=.22){
+ return {hip:.91,tilt:.10,knee1:[.16+reach*.35,-.42],foot1:[reach,-.79],knee2:[-.13,-.43],foot2:[-.18,-.83],arms,heading};
+}
+function footOffset23(heading,reach=.38){const f=rig19(point18(0,0),controlPose23(heading,reach)).foot1;return point18(f.x,f.y,0)}
+function receiverHeading23(zone){return heading23(zone.mate,initialBall21(zone))}
+function passTarget22(zone,action){
+ const foot=rig19(zone.mate,controlPose23(receiverHeading23(zone))).foot1;
+ return point18(foot.x,foot.y,/rasteir/i.test(action)?.12:.16)
+}
+function passOvershoot23(zone,action){
+ const start=initialBall21(zone),target=passTarget22(zone,action),heading=heading23(start,target),ux=Math.cos(heading),uy=Math.sin(heading);
+ // Overhit passes go beyond the teammate, not arbitrarily towards a touchline.
+ const tx=ux>0?(106-target.x)/ux:ux<0?(-1-target.x)/ux:Infinity,ty=uy>0?(35-target.y)/uy:uy<0?(-35-target.y)/uy:Infinity;
+ const extra=Math.max(1,Math.min(10,tx,ty));
+ return point18(target.x+ux*extra,target.y+uy*extra,/rasteir/i.test(action)?.12:.16)
+}
+function passActor23(zone,action,p,contact=.11){
+ const start=initialBall21(zone),heading=heading23(start,passTarget22(zone,action)),swing=smooth18(p/contact)*(1-smooth18((p-contact)/.20));
+ const pose=controlPose23(heading,.12+.38*swing,.25+.45*swing),foot=rig19(point18(0,0),controlPose23(heading,.50)).foot1;
+ const stand=point18(start.x-foot.x,start.y-foot.y),a=tween18(zone.main,stand,smooth18(p/contact));
+ return {a,pose}
+}
+function blendHeading23(a,b,f){return a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*f}
 function passFlight22(zone,action,p){
  const start=initialBall21(zone),end=passTarget22(zone,action),f=smooth18((p-.11)/.72);
  const ball=tween18(start,end,f),arc=/rasteir/i.test(action)?0:/cruz|lanç/i.test(action)?1.6:.25;
@@ -1621,7 +1651,7 @@ function incomingCutPlan22(zone,type){
  return laneContact22(p=>incomingFlight22(zone,type,p),zone.main,.11,.83,techniqueDuration19({kind:type})/1000);
 }
 function shotState19(zone,type,p,action,route=null){
- const style=shotStyle19(action),spec=SHOT_STYLES19[style],c=spec.contact,actor=shooterPosition19(zone,style,p),pose=shotPose19(style,p),contact=shotContact19(zone,style);
+ const style=shotStyle19(action),spec=SHOT_STYLES19[style],c=spec.contact,actor=shooterPosition19(zone,style,p),pose=shotPose19(style,p,zone),contact=shotContact19(zone,style);
  const side=zone.side,ground=style==='ground',aerial=['bicycle','volley','header'].includes(style);
  let defender={...zone.enemy},keeper=zone.defensive?point18(102,0):{...zone.keeper};
  // All outcomes use the same chosen technique; target changes only for the actual result.
@@ -1630,7 +1660,8 @@ function shotState19(zone,type,p,action,route=null){
  const actualType=type==='shot_blocked'&&!block?'shot_saved':type;
  let ball;
  if(p<c){
-  const prep=smooth18(p/c),incoming=aerial?point18(zone.main.x+1.8,zone.main.y+side*.65,style==='header'?2.6:style==='bicycle'?1.28:1.36):point18(zone.main.x+.62,zone.main.y,.12);
+  const prep=smooth18(p/c),facing=pose.heading??0;
+  const incoming=style==='bicycle'?point18(zone.main.x+Math.cos(facing)*2.7,zone.main.y+Math.sin(facing)*2.7,2.45):aerial?point18(zone.main.x+1.8,zone.main.y+side*.65,style==='header'?2.6:1.36):point18(zone.main.x+.62,zone.main.y,.12);
   ball=tween18(incoming,contact,prep);
   if(ground)ball.z=.12;
  }else if(block&&p>=block.hitAt){
@@ -1657,7 +1688,7 @@ function shotState19(zone,type,p,action,route=null){
  if(actualType==='shot_saved'&&p>=c&&ball.x>=101.69)keeper=point18(ball.x+.25,ball.y);
  return {a:actor,d:defender,g:keeper,ball,pose,style,kick:0,keeperDive:block?0:side*response,keeperLow:ground&&!block?response:0,collision:block};
 }
-function eventDuration18(result){return techniqueDuration19(result)}
+function eventDuration18(result){return result?.route?.duration||techniqueDuration19(result)}
 function initialBall21(zone){
  if(zone.possession==='loose')return point18((zone.main.x+zone.enemy.x)/2,(zone.main.y+zone.enemy.y)/2,.16);
  if(zone.possession==='opponent')return point18(zone.enemy.x-.55,zone.enemy.y,.16);
@@ -1720,31 +1751,77 @@ function defensiveMotion21(zone,type,p,route=null){
  const enemyReceiver=intent==='intercept'?point18(C(a0.x-4.45,1,103),C(a0.y-side*3,-31,31)):null;
  return {a,b,d,g,ball,kick,keeperDive,pose,style:null,keeperLow:0,receiverKick:0,enemyReceiver,collision,possession:p<(collision?.hitAt??(['intercept','block'].includes(intent)?.83:contact))?zone.possession:possessionAfter};
 }
+const isSteal23=type=>/^(?:dribble|run|duel|hold)_fail$/.test(type);
+function carrier23(zone,type,p,takeAt=.64){
+ const f=smooth18(p/takeAt),advance=type.startsWith('hold')?0:type.startsWith('run')?2.4:1.5;
+ const a=point18(C(zone.main.x+advance*f,1,103),C(zone.main.y-zone.side*advance*.38*f,-32,32));
+ return {a,ball:point18(a.x+.65,a.y,.16)}
+}
+function stealPlan23(zone,type){
+ const takeAt=.64,hit=carrier23(zone,type,takeAt).ball,side=zone.enemy.y>=hit.y?1:-1,approach=point18(hit.x+.16,hit.y+side*.78),heading=heading23(approach,hit),reach=.68,offset=footOffset23(heading,reach);
+ const meet=point18(hit.x-offset.x,hit.y-offset.y),distance=laneDist22(zone.enemy,meet);
+ // Longer approach for a more distant opponent; no teleportation.
+ const duration=Math.max(2600,Math.ceil(distance*1.5/(6*takeAt)*1000));
+ return {takeAt,hit,heading,meet,duration,reach}
+}
+function pursuitPose23(heading,p,takeAt,reach){
+ const extension=.38+(reach-.38)*smooth18((p/takeAt-.7)/.3),pose=controlPose23(heading,extension),amp=Math.sin(Math.PI*C(p/takeAt,0,1)),stride=Math.sin(p*34);
+ pose.hip+=.035*Math.abs(stride)*amp;pose.tilt+=.13*amp;
+ pose.foot1=[extension+.28*stride*amp,-.79+.11*Math.max(0,stride)*amp];
+ pose.foot2=[-.18-.34*stride*amp,-.83+.13*Math.max(0,-stride)*amp];pose.knee1=[.28+.18*stride*amp,-.42];pose.knee2=[-.13-.18*stride*amp,-.43];
+ return pose
+}
+function stealMotion23(zone,type,p,route=null){
+ const plan=route||stealPlan23(zone,type),{takeAt,hit,heading,meet,reach}=plan,pre=carrier23(zone,type,p,takeAt);
+ let a=pre.a,d=tween18(zone.enemy,meet,smooth18(p/takeAt)),ball=pre.ball,dPose=pursuitPose23(heading,p,takeAt,reach);
+ if(p>=takeAt){
+  const f=smooth18((p-takeAt)/(1-takeAt)),away=Math.PI+zone.side*.18,h=blendHeading23(heading,away,f),r=reach+(.38-reach)*f,offset=footOffset23(h,r);
+  // Ball stays exactly at contact; only then does the tackler carry it away.
+  ball=point18(C(hit.x-3.0*f,1,104),C(hit.y+zone.side*1.2*f,-33,33),.16);
+  d=point18(ball.x-offset.x,ball.y-offset.y);
+  dPose=controlPose23(h,r,.35);dPose.foot2=[-.18+.22*Math.sin(f*15),-.83+.08*Math.abs(Math.sin(f*15))];
+  a=point18(C(pre.a.x+.55*f,1,103),C(pre.a.y-zone.side*.35*f,-32,32));
+ }
+ return {a,b:{...zone.mate},d,g:{...zone.keeper},ball,kick:0,keeperDive:0,pose:null,bPose:null,dPose,style:null,keeperLow:0,receiverKick:0,collision:null,possession:p<takeAt?'self':'opponent'}
+}
 function actionMotion18(zone,type,p,time,isKeeper=false,action='',route=null){
+ if(isSteal23(type))return stealMotion23(zone,type,p,route);
  if(/^(?:slide|tackle|intercept|mark|recover|block|clear|keeper|parry)_|^foul$/.test(type))return defensiveMotion21(zone,type,p,route);
  const a0=zone.main,b0=zone.mate,d0=zone.enemy,g0=zone.keeper,phase=smooth18((p-.11)/.72),dx=1;
- let a={...a0},b={...b0},d={...d0},g={...g0},ball=point18(a.x+.65,a.y,.16),kick=0,keeperDive=0,pose=null,style=null,keeperLow=0,receiverKick=0,collision=null;
+ let a={...a0},b={...b0},d={...d0},g={...g0},ball=point18(a.x+.65,a.y,.16),kick=0,keeperDive=0,pose=null,bPose=null,dPose=null,style=null,keeperLow=0,receiverKick=0,collision=null;
  const attackGoal=point18(105.6,zone.side*1.9,1.15);
  if(type==='goal'||type.startsWith('shot_')){
   const shot=shotState19(zone,type,p,action,route);
   ({a,d,g,ball,pose,style,kick,keeperDive,keeperLow,collision}=shot);
  }else if(type==='assist'||type==='assist_miss'){
-  const f=smooth18(p/.38),run=smooth18((p-.38)/.25),h=smooth18((p-.63)/.25);b.x=C(b0.x+2*f+Math.max(0,85-b0.x)*run,0,101);b.y=b0.y*(1-.25*run);
-  const receiveAt=point18(C(b0.x+2,0,101)+.6,b0.y,.17),receiver=point18(b.x+.6,b.y,.17),goalTarget=type==='assist'?attackGoal:point18(106.1,zone.side*7.2,.85);
-  ball=p<.38?tween18(point18(a0.x+.65,a0.y,.16),receiveAt,f):p<.63?receiver:tween18(receiver,goalTarget,h);
-  ball.z+=p<.38?Math.sin(f*Math.PI)*(/rasteir/i.test(action)?0:zone.zone==='Corredor lateral'?2.4:.35):p>.63?Math.sin(h*Math.PI)*1.15:0;
-  d=laneClear22(d0,point18(a0.x+.65,a0.y,.16),receiveAt,p,2.5);
-  if(p<.38&&/rasteir/i.test(action))ball.z=.12;receiverKick=Math.sin(Math.PI*C((p-.57)/.2,0,1));
-  if(zone.defensive)g=point18(102,0);g.y-=zone.side*2*h;keeperDive=-zone.side*h;kick=Math.sin(Math.PI*C(p/.32,0,1));
+  const f=smooth18((p-.11)/.32),run=smooth18((p-.43)/.20),h=smooth18((p-.63)/.25);
+  const receiveAt=passTarget22(zone,action),receiverHeading=receiverHeading23(zone),goalTarget=type==='assist'?attackGoal:point18(106.1,zone.side*7.2,.85);
+  const goalHeading=heading23(b0,goalTarget),heading=blendHeading23(receiverHeading,goalHeading,run);
+  b.x=C(b0.x+Math.min(6,Math.max(0,85-b0.x))*run,0,101);b.y=b0.y*(1-.15*run);
+  const kickRise=smooth18((p-.57)/.06),kickFall=1-smooth18((p-.63)/.18);
+  bPose=controlPose23(heading,.38+.28*kickRise*kickFall,.25+.25*kickRise*kickFall);
+  const foot=rig19(b,bPose).foot1,receiver=point18(foot.x,foot.y,/rasteir/i.test(action)?.12:.16),launchFoot=rig19(b,controlPose23(goalHeading,.66,.5)).foot1;
+  const shotStart=point18(launchFoot.x,launchFoot.y,/rasteir/i.test(action)?.12:.16);
+  ball=p<.43?tween18(initialBall21(zone),receiveAt,f):p<.63?receiver:tween18(shotStart,goalTarget,h);
+  ball.z+=p<.43?Math.sin(f*Math.PI)*(/rasteir/i.test(action)?0:/cruz|lanç/i.test(action)?1.6:.25):p>.63?Math.sin(h*Math.PI)*1.15:0;
+  d=laneClear22(d0,initialBall21(zone),receiveAt,p,2.5);
+  if(p<.43&&/rasteir/i.test(action))ball.z=.12;
+  ({a,pose}=passActor23(zone,action,p));receiverKick=Math.sin(Math.PI*C((p-.57)/.2,0,1));
+  if(zone.defensive)g=point18(102,0);g.y-=zone.side*2*h;keeperDive=-zone.side*h;
  }else if(type.startsWith('pass_')){
   const start=initialBall21(zone),receive=passTarget22(zone,action),cut=type==='pass_fail'?(route||passCutPlan22(zone,action)):null;
   const actualType=type==='pass_fail'&&!cut?'pass_miscontrol':type;collision=cut;
+  ({a,pose}=passActor23(zone,action,p));bPose=controlPose23(receiverHeading23(zone));
   if(cut){
    d=p<cut.hitAt?lanePlayer22(d0,cut.meet,p,cut.arrival):cut.player;
    if(p<cut.hitAt)ball=passFlight22(zone,action,p);
-   else ball=tween18(cut.hit,point18(d.x-.35,d.y,/rasteir/i.test(action)?.12:.16),smooth18((p-cut.hitAt)/Math.max(.01,1-cut.hitAt)));
+   else{
+    const heading=heading23(d0,cut.hit),offset=footOffset23(heading),meet=point18(cut.hit.x-offset.x,cut.hit.y-offset.y),f=smooth18((p-cut.hitAt)/Math.max(.01,1-cut.hitAt));
+    d=tween18(cut.player,meet,f);dPose=controlPose23(heading);
+    ball=point18(cut.hit.x,cut.hit.y,cut.hit.z+((/rasteir/i.test(action)?.12:.16)-cut.hit.z)*f);
+   }
   }else if(actualType==='pass_wide'){
-   const target=point18(C(b.x+10,3,104),zone.side*35.2,.16);
+   const target=passOvershoot23(zone,action);
    ball=tween18(start,target,phase);if(!/rasteir/i.test(action))ball.z+=Math.sin(Math.PI*phase)*.25;
    d=laneClear22(d0,start,target,p);
   }else{
@@ -1772,7 +1849,7 @@ function actionMotion18(zone,type,p,time,isKeeper=false,action='',route=null){
  }else{
   ball=initialBall21(zone);
  }
- return {a,b,d,g,ball,kick,keeperDive,pose,style,keeperLow,receiverKick,collision};
+ return {a,b,d,g,ball,kick,keeperDive,pose,bPose,dPose,style,keeperLow,receiverKick,collision};
 }
 function toggleCamera18(){
  cameraMode18=CAMERAS18[(CAMERAS18.indexOf(cameraMode18)+1)%CAMERAS18.length];
@@ -1878,16 +1955,22 @@ function stadiumScene17(m,q,outcome=null){
   // Both legs are independently articulated; overhead kicks have a high shooting leg and a lowered counter-leg.
   for(const [h,k,f] of [[r.hipL,r.knee1,r.foot1],[r.hipR,r.knee2,r.foot2]]){
    limb([h,k],skin,5.3);limb([k,sockEnd(k,f)],skin,4.7);limb([sockEnd(k,f),f],person.accent,4.6);
-   const toe=point18(f.x+.17,f.y,Math.max(.07,f.z-.03));limb([f,toe],'#15232e',5);
+   const toe=point18(f.x+.17*Math.cos(r.heading),f.y+.17*Math.sin(r.heading),Math.max(.07,f.z-.03));limb([f,toe],'#15232e',5);
   }
   limb([r.shoulderL,r.elbow1,r.hand1],skin,4.2);limb([r.shoulderR,r.elbow2,r.hand2],skin,4.2);
   // Thick, oriented jersey and shorts are projected along the actual torso axis.
   limb([r.hip,r.shoulder],shirt,17.7);limb([r.hip,r.waistL],'#25323a',9.6);limb([r.hip,r.waistR],'#25323a',9.6);
   limb([r.waistL,r.shoulderL],person.accent,3.4);limb([r.waistR,r.shoulderR],person.accent,3.4);
-  const chest=project(tween18(r.hip,r.shoulder,.61));
-  if(chest&&sc>.46){ctx.font='bold '+Math.max(8,9*sc)+'px system-ui';ctx.textAlign='center';ctx.strokeStyle='#16292d';ctx.lineWidth=2*sc;ctx.strokeText(person.num,chest.x,chest.y+3*sc);ctx.fillStyle='#fff';ctx.fillText(person.num,chest.x,chest.y+3*sc)}
+  const chestPoint=tween18(r.hip,r.shoulder,.61),frontChest=project(point18(chestPoint.x+r.front.x*.16,chestPoint.y+r.front.y*.16,chestPoint.z+r.front.z*.16)),chest=project(chestPoint);
+  if(chest&&sc>.46&&(!frontChest||frontChest.d>=chest.d)){ctx.font='bold '+Math.max(8,9*sc)+'px system-ui';ctx.textAlign='center';ctx.strokeStyle='#16292d';ctx.lineWidth=2*sc;ctx.strokeText(person.num,chest.x,chest.y+3*sc);ctx.fillStyle='#fff';ctx.fillText(person.num,chest.x,chest.y+3*sc)}
   limb([r.shoulder,r.neck],skin,4);
   ellipse(head.x,head.y,5.1*sc,5.7*sc,skin);ellipse(head.x,head.y-2.9*sc,4.8*sc,2.5*sc,person.selected?(s.hair||'#30241f'):'#30241f');
+  const face=project(r.face);
+  if(face&&sc>.48&&face.d<=head.d+.08){
+   const vx=face.x-head.x,vy=face.y-head.y,l=Math.hypot(vx,vy)||1;
+   ellipse(head.x+vx*.74,head.y+vy*.74,1.05*sc,1.1*sc,'#2b241e');
+   ellipse(head.x+vx*.95,head.y+vy*.95+.9*sc,1.15*sc,.85*sc,skin);
+  }
  }
  function drawPlayer(person,time){
   if(person.pose)return drawRig19(person);
@@ -1934,11 +2017,11 @@ function stadiumScene17(m,q,outcome=null){
    const reserved=team?[1,4,...(state.enemyReceiver?[7]:[])]:[1,controlledNum,teammateNum];const numbers=Array.from({length:24},(_,i)=>i+2).filter(n=>!reserved.includes(n));
    for(let i=0;i<count;i++)add(candidates[i],team,numbers[i],false,false,!!outcome&&p<.8);
   }
-  if(isKeeper){addTeam(homeBase,0,9,[state.a,state.b]);addTeam(awayBase,1,9,[state.d]);add(state.a,0,1,controlled,true,!!outcome,state.kick,state.keeperDive,state.pose);add(state.b,0,teammateNum,false,false,!!outcome,state.receiverKick);add(state.d,1,4,false,false,!!outcome);add(point18(103,0),1,1,false,true)}
+  if(isKeeper){addTeam(homeBase,0,9,[state.a,state.b]);addTeam(awayBase,1,9,[state.d]);add(state.a,0,1,controlled,true,!!outcome,state.kick,state.keeperDive,state.pose);add(state.b,0,teammateNum,false,false,!!outcome,state.receiverKick,0,state.bPose);add(state.d,1,4,false,false,!!outcome,0,0,state.dPose);add(point18(103,0),1,1,false,true)}
   else{
    addTeam(homeBase,0,8,[state.a,state.b]);addTeam(awayBase,1,state.enemyReceiver?8:9,state.enemyReceiver?[state.d,state.enemyReceiver]:[state.d]);
    if(state.enemyReceiver)add(state.enemyReceiver,1,7,false,false,!!outcome);
-   add(state.a,0,controlledNum,controlled,false,!!outcome&&p<.85,state.kick,0,state.pose);add(state.b,0,teammateNum,false,false,!!outcome,state.receiverKick);add(state.d,1,4,false,false,!!outcome);
+   add(state.a,0,controlledNum,controlled,false,!!outcome&&p<.85,state.kick,0,state.pose);add(state.b,0,teammateNum,false,false,!!outcome,state.receiverKick,0,state.bPose);add(state.d,1,4,false,false,!!outcome,0,0,state.dPose);
    // Keep both keepers on the pitch. In a defensive shot the simulated goal is still at the other end.
    if(zone.defensive&&!type.startsWith('shot_')&&type!=='goal'&&type!=='assist'&&type!=='assist_miss'){add(state.g,0,1,false,true,!!outcome,0,state.keeperDive);add(point18(102,0),1,1,false,true)}
    else{add(point18(3,0),0,1,false,true);add(state.g,1,1,false,true,!!outcome,0,state.keeperDive,null,state.keeperLow)}
