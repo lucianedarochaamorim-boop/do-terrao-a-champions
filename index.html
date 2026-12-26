@@ -1361,7 +1361,7 @@ function fullscreen17(){
 }
 function stadiumMinute17(m){return (m.reserve?[48,61,74,86]:[9,21,34,48,61,74,86])[m.k]??90}
 function stadiumMarkup17(m,minute){
- return '<div class="stadium17"><div class="scoreboard17"><div class="score-team17"><span class="teamSwatch17" style="background:'+kit(m.team||s.club)[0]+'"></span><b>'+E(m.team||s.club)+'</b></div><div class="score-center17"><small id="minute17">'+minute+'′</small><strong id="score17">'+m.ours+' : '+m.theirs+'</strong></div><div class="score-team17 away17"><b>'+E(m.opponent||m.opp||'Adversário')+'</b><span class="teamSwatch17" style="background:'+stadiumColors17(m)[1]+'"></span></div></div><div class="pitchWrap18"><canvas id="pitch17" width="960" height="530" role="img" aria-label="Campo de futebol em perspectiva com jogadores, torcida e marcação amarela do jogador controlado."></canvas><button id="camMode18" type="button" aria-label="Alternar ângulo da câmera">🎥 Automática</button></div><div class="stadiumTools17"><button id="musicMatch17" type="button">🔊 Música</button><span id="playBadge17">● AO VIVO</span><button id="fullMatch17" type="button" title="Tela cheia" aria-label="Alternar tela cheia">⛶</button><button id="exitMatch17" type="button">Salvar e sair</button></div></div>'
+ return '<div class="stadium17"><div class="scoreboard17"><div class="score-team17"><span class="teamSwatch17" style="background:'+kit(m.team||s.club)[0]+'"></span><b>'+E(m.team||s.club)+'</b></div><div class="score-center17"><small id="minute17">'+minute+'′</small><strong id="score17">'+m.ours+' : '+m.theirs+'</strong></div><div class="score-team17 away17"><b>'+E(m.opponent||m.opp||'Adversário')+'</b><span class="teamSwatch17" style="background:'+stadiumColors17(m)[1]+'"></span></div></div><div class="pitchWrap18"><canvas id="pitch17" width="960" height="530" role="img" aria-label="'+E(stadiumVenue25(m).label)+'. Campo em perspectiva com jogadores e marcação do jogador controlado."></canvas><button id="camMode18" type="button" aria-label="Alternar ângulo da câmera">🎥 Automática</button></div><div class="stadiumTools17"><button id="musicMatch17" type="button">🔊 Música</button><span id="playBadge17">● AO VIVO</span><button id="fullMatch17" type="button" title="Tela cheia" aria-label="Alternar tela cheia">⛶</button><button id="exitMatch17" type="button">Salvar e sair</button></div></div>'
 }
 function stadiumColors17(m){
  const home=kit(m.team||s.club)[0],away=kit(m.opponent||m.opp||'Adversário')[0];
@@ -1877,6 +1877,133 @@ function toggleCamera18(){
  const b=$('camMode18');if(b){b.textContent='🎥 '+CAMERA_NAMES18[cameraMode18];b.setAttribute?.('aria-label','Câmera: '+CAMERA_NAMES18[cameraMode18]+'. Toque para alternar.')}
  cameraRedraw18?.()
 }
+// Career-dependent venues: one visual profile for match, penalties and free kicks.
+// No state writes or random draws; the match engine and saved careers are unchanged.
+const VENUES25={
+ amateur:{key:'amateur',label:'Campo de terra da várzea',dirt:true,rows:0,density:0,edge:'#967047',grass:['#b48a5c','#b48a5c'],lines:'#eee1c9'},
+ academy:{key:'academy',label:'Campo gramado da base',dirt:false,rows:2,density:.36,edge:'#66824b',grass:['#4d914e','#519652'],lines:'#e7f0dc'},
+ professional:{key:'professional',label:'Estádio profissional lotado',dirt:false,rows:7,density:1,edge:'#175c35',grass:['#31854e','#39955a'],lines:'#f0f6e6'}
+};
+function stadiumVenue25(m){
+ if(m?.world||m?.national||s.mode13==='coach')return VENUES25.professional;
+ if(Number(s.stage)===0)return VENUES25.amateur;
+ if(Number(s.stage)===1||!s.pro)return VENUES25.academy;
+ return VENUES25.professional;
+}
+function venueNoise25(n){return ((Math.imul(n+31,2654435761)>>>0)%10007)/10007}
+function venueCrowd25(v){
+ const colors=['#e1e3d4','#d3a94f','#4d80ab','#a84e55','#73976b','#e1cdb3','#526474','#26364b'],people=[];
+ const add=(p,n)=>people.push([p,colors[n%colors.length],n]);
+ if(v.dirt){
+  // Spectators standing around the pitch, with open spaces and no grandstands.
+  for(const side of [-1,1])for(let i=0;i<13;i++)add(point18(3+i*8.15+venueNoise25(i+side*91)*2.2,side*(39.2+venueNoise25(i+201)*2),1.68),i+(side+1)*13);
+  for(const end of [-1,1])for(let i=0;i<7;i++)add(point18(end<0?-5.5:110.5,-28+i*9.2+venueNoise25(i+301)*2,1.68),i+41+(end+1)*5);
+ }else{
+  const pro=v.key==='professional',sideCount=pro?86:42,endCount=pro?48:24,spacing=pro?1.48:1.6,step=pro?3.2:2.1,rise=pro?1.95:.78;
+  for(const side of [-1,1])for(let r=0;r<v.rows;r++)for(let i=0;i<sideCount;i++){
+   const n=i*53+r*97+(side+1)*13+17;
+   if(venueNoise25(n)<v.density)add(point18((pro?-10:19)+i*spacing+(r%2)*.65,side*(40+r*step),1.75+r*rise),n);
+   if(pro)add(point18(-10+i*spacing+.67,side*(41.5+r*step),2.45+r*rise),n+3);
+  }
+  for(const end of [-1,1])for(let r=0;r<v.rows;r++)for(let i=0;i<endCount;i++){
+   const n=i*43+r*71+(end+1)*17+193;
+   if(venueNoise25(n)<v.density)add(point18((end<0?-6:111)+end*r*step,(pro?-38:-19)+i*(pro?1.6:1.65),1.75+r*rise),n);
+   if(pro)add(point18((end<0?-7.5:112.5)+end*r*step,-38+i*1.6+.8,2.45+r*rise),n+4);
+  }
+ }
+ return people;
+}
+function venueScenery25(v,ctx,project,poly,path,quad,cam,W,H,crowd){
+ const pro=v.key==='professional';
+ if(!pro){
+  // Open neighborhood / training center. Low buildings, simple roofs and trees beyond fences.
+  quad(-90,195,-118,118,0,v.dirt?'#927b55':'#67804e');
+  const scenery=[];
+  for(const side of [-1,1])for(let i=0;i<9;i++)scenery.push([i*15-12,side*(49+venueNoise25(i+11)*9),i+(side+1)*11,0]);
+  for(const end of [-1,1])for(let i=0;i<5;i++)scenery.push([end<0?-18:124,-38+i*19,i+40+(end+1)*9,1]);
+  scenery.sort((a,b)=>Math.hypot(b[0]-cam.pos.x,b[1]-cam.pos.y)-Math.hypot(a[0]-cam.pos.x,a[1]-cam.pos.y));
+  for(const [x,y,n,end] of scenery){
+   // Don't render scenery between the camera and the play.
+   if((end?Math.sign(x-52.5)===Math.sign(cam.pos.x-52.5)&&Math.abs(cam.pos.x-52.5)>53:Math.sign(y)===Math.sign(cam.pos.y)&&Math.abs(cam.pos.y)<72)&&Math.hypot(cam.pos.x-x,cam.pos.y-y)<27)continue;
+   if(n%3===0){
+    const h=3.3+venueNoise25(n+2)*1.8,w=7.8,d=3.8,wall=['#bda88a','#cabca2','#a59e91'][n%3],roof=v.dirt?'#985e48':'#617974';
+    // Simple roofed buildings: all faces in world coordinates.
+    poly([point18(x-w/2,y-d),point18(x+w/2,y-d),point18(x+w/2,y-d,h),point18(x-w/2,y-d,h)],wall);
+    poly([point18(x-w/2,y+d),point18(x+w/2,y+d),point18(x+w/2,y+d,h),point18(x-w/2,y+d,h)],wall);
+    poly([point18(x-w/2,y-d),point18(x-w/2,y+d),point18(x-w/2,y+d,h),point18(x-w/2,y,h+1.1),point18(x-w/2,y-d,h)],'#a7977f');
+    poly([point18(x+w/2,y-d),point18(x+w/2,y+d),point18(x+w/2,y+d,h),point18(x+w/2,y,h+1.1),point18(x+w/2,y-d,h)],'#a7977f');
+    for(const k of [-1,1])poly([point18(x-w/2-.35,y+k*(d+.3),h),point18(x+w/2+.35,y+k*(d+.3),h),point18(x+w/2+.35,y,h+1.2),point18(x-w/2-.35,y,h+1.2)],roof);
+   }else{
+    const h=4.5+venueNoise25(n+23)*2.8,p=project(point18(x,y,h*.68)),base=project(point18(x,y,.1));
+    if(!p||!base||p.x<-80||p.x>W+80||p.y>H+80||p.y<-80)continue;
+    path([point18(x,y),point18(x,y,h*.75)],'#655541',Math.max(1,p.scale*.28));
+    const radius=C(p.scale*h*.47,2,80);ctx.fillStyle=n%2?'#476a3d':'#567a43';ctx.beginPath();ctx.ellipse(p.x,p.y,radius,radius*.81,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#638849';ctx.beginPath();ctx.ellipse(p.x-radius*.23,p.y-radius*.22,radius*.67,radius*.57,0,0,Math.PI*2);ctx.fill();
+   }
+  }
+ }
+ const sideSpan=pro?[-13,118]:[17,88],endSpan=pro?[-39,39]:[-22,22],step=pro?3.3:2.1,rise=pro?1.95:.78;
+ for(const side of [-1,1].sort((a,b)=>Math.abs(cam.pos.y-b*48)-Math.abs(cam.pos.y-a*48))){
+  if(Math.sign(cam.pos.y)===side&&Math.abs(cam.pos.y)<65)continue;
+  for(let r=v.rows-1;r>=0;r--){
+   const y=side*(39+r*step),z=(pro?1.3:.55)+r*rise;
+   poly([point18(sideSpan[0],y,z),point18(sideSpan[1],y,z),point18(sideSpan[1],y+side*step,z+(pro?1.05:.48)),point18(sideSpan[0],y+side*step,z+(pro?1.05:.48))],pro?(r%2?'#263b50':'#32495a'):(r%2?'#a4aaa4':'#959c95'),pro?'#546877':'#c7cec4',.8);
+  }
+ }
+ for(const end of [-1,1]){
+  if((end<0&&cam.pos.x<0&&cam.pos.x>-35)||(end>0&&cam.pos.x>105&&cam.pos.x<140))continue;
+  for(let r=v.rows-1;r>=0;r--){
+   const x=(end<0?-6:111)+end*r*step,z=(pro?1.3:.55)+r*rise;
+   poly([point18(x,endSpan[0],z),point18(x,endSpan[1],z),point18(x+end*step,endSpan[1],z+(pro?1:.48)),point18(x+end*step,endSpan[0],z+(pro?1:.48))],pro?(r%2?'#2d4051':'#394d60'):(r%2?'#a4aaa4':'#959c95'),pro?'#526775':'#c7cec4',.8);
+  }
+ }
+ for(const [p,color,n] of crowd){
+  if(Math.abs(p.y)>38&&Math.sign(cam.pos.y)===Math.sign(p.y)&&Math.abs(cam.pos.y)<65)continue;
+  if(Math.abs(cam.pos.y-p.y)<6&&Math.abs(cam.pos.x-p.x)<20)continue;
+  if((p.x<0&&cam.pos.x<0&&cam.pos.x>-35)||(p.x>105&&cam.pos.x>105&&cam.pos.x<140))continue;
+  const a=project(p);if(!a||a.x<-10||a.x>W+10||a.y<-10||a.y>H+10)continue;
+  const r=C(a.scale*(pro?.39:.30),.9,pro?11:7);
+  ctx.fillStyle=pro?['#c99776','#875e46','#e3c2a0'][n%3]:'#b98b66';ctx.fillRect(a.x-r*.55,a.y-r*.76,r*1.10,r*1.14);
+  ctx.fillStyle=color;ctx.fillRect(a.x-r,a.y+r*.4,r*2,r*(pro?1.65:2.1));
+  if(pro&&n%13===0){ctx.fillRect(a.x-r*1.35,a.y-r*.05,r*.38,r*1.45);ctx.fillRect(a.x+r*.97,a.y-r*.05,r*.38,r*1.45)}
+  if(!pro){ctx.fillStyle='#353a37';ctx.fillRect(a.x-r*.60,a.y+r*2.5,r*.48,r*1.1);ctx.fillRect(a.x+r*.12,a.y+r*2.5,r*.48,r*1.1)}
+ }
+}
+function venueSurface25(v,poly,quad){
+ quad(-5,110,-38,38,0,v.edge);
+ if(v.dirt){
+  quad(0,105,-34,34,.012,v.grass[0]);
+  // Irregular natural dirt color, deterministic and independent of match randomness.
+  for(let i=0;i<100;i++){
+   const x=1+venueNoise25(i*13+3)*103,y=-33+venueNoise25(i*13+4)*66,rx=.7+venueNoise25(i*13+5)*4.6,ry=.6+venueNoise25(i*13+6)*2.8;
+   const points=Array.from({length:7},(_,j)=>{const a=j*Math.PI*2/7,k=.7+venueNoise25(i*71+j)*.45;return point18(C(x+Math.cos(a)*rx*k,0,105),C(y+Math.sin(a)*ry*k,-34,34),.017)});
+   poly(points,['#af8558','#b88e60','#bc9363','#ad8356'][i%4]);
+  }
+ }else for(let i=0;i<14;i++)quad(i*7.5,(i+1)*7.5,-34,34,.012,v.grass[i%2]);
+}
+function venuePerimeter25(v,poly,path,endOnly=false){
+ if(v.key==='professional'){
+  if(!endOnly)for(const side of [-1,1])for(let i=0;i<8;i++){
+   const x=i*13.2;poly([point18(x,side*37,.1),point18(x+12.8,side*37,.1),point18(x+12.8,side*37,1.05),point18(x,side*37,1.05)],i%2?'#234b55':'#1c3546','#82a4a2',.6);
+  }
+  for(const end of endOnly?[1]:[-1,1])for(let i=0;i<12;i++){
+   const x=end<0?-3.4:108.4,y=-35+i*5.9;poly([point18(x,y,.15),point18(x,y+5.75,.15),point18(x,y+5.75,1.2),point18(x,y,1.2)],i%2?'#1e3b4d':'#305363','#87a5a5',.7);
+  }
+ }else{
+  // Simple low boundary instead of professional advertising boards.
+  const col=v.dirt?'#8c6947':'#c0c7bc',height=v.dirt?.76:1.05;
+  if(!endOnly)for(const side of [-1,1]){
+   for(let i=0;i<=14;i++){const x=i*7.5;path([point18(x,side*37.6),point18(x,side*37.6,height)],col,1.5)}
+   for(const h of [height*.52,height])path([point18(0,side*37.6,h),point18(105,side*37.6,h)],col,1);
+  }
+  for(const end of endOnly?[1]:[-1,1]){
+   const x=end<0?-4.3:109.3;
+   for(let i=0;i<=9;i++){const y=-36+i*8;path([point18(x,y),point18(x,y,height)],col,1.5)}
+   for(const h of [height*.52,height])path([point18(x,-36,h),point18(x,36,h)],col,1);
+  }
+ }
+}
+
 function stadiumScene17(m,q,outcome=null){
  const canvas=$('pitch17');if(!canvas||typeof canvas.getContext!=='function')return false;
  const ctx=canvas.getContext('2d');if(!ctx||typeof requestAnimationFrame!=='function')return false;
@@ -1889,20 +2016,7 @@ function stadiumScene17(m,q,outcome=null){
   Object.assign(zone,{main:a,mate:point18(a.x-5,a.y-zone.side*4),enemy:point18(a.x+4,a.y+zone.side*5),keeper:outcome.celebrationOnly24.g,zone:'Comemoração',defensive:false});
  }
  const look24=playerLook24(),jerseyAccents=[kit(m.team||s.club)[1],kit(m.opponent||m.opp||'Adversário')[1]],skinColors=['#bf855d','#8b543b','#e5b58d','#a86e4d'];
- const fieldRows=[[-42,-30],[-30,-18],[18,30],[30,42]];
- const crowdColors=['#d7dde0','#c1a64f','#426a8c','#a64f56','#587d6b','#d2cbb6','#536474','#283c50'];
- const crowdRows=[];
- // Stadium tiers extend around all four sides; deterministic crowd, no random game events.
- for(let side of [-1,1])for(let r=0;r<5;r++)for(let i=0;i<86;i++){
-  const noise=(i*53+r*97+(side+1)*13)%89;
-  crowdRows.push([point18(-10+i*1.48+(r%2)*.65,side*(40+r*3.2),2+r*1.95),crowdColors[noise%crowdColors.length],noise]);
-  crowdRows.push([point18(-10+i*1.48+.67,side*(41.5+r*3.2),2.7+r*1.95),crowdColors[(noise+3)%crowdColors.length],noise+1]);
- }
- for(let end of [-1,1])for(let r=0;r<5;r++)for(let i=0;i<44;i++){
-  const noise=(i*43+r*71+(end+1)*17)%89;
-  crowdRows.push([point18((end<0?-5:110)+end*r*3,-36+i*1.7,2+r*1.95),crowdColors[noise%crowdColors.length],noise]);
-  crowdRows.push([point18((end<0?-6.5:111.5)+end*r*3,-36+i*1.7+.8,2.7+r*1.95),crowdColors[(noise+4)%crowdColors.length],noise+1]);
- }
+ const venue=stadiumVenue25(m),crowdRows=venueCrowd25(venue);
  const homeBase=[[17,-24],[15,-8],[15,8],[17,24],[37,-19],[34,0],[37,19],[64,-24],[68,0],[64,24]];
  const awayBase=[[86,-24],[90,-8],[90,8],[86,24],[68,-18],[71,0],[68,18],[45,-25],[40,0],[45,25]];
  let project=null,clipDepth24=null;
@@ -1937,29 +2051,8 @@ function stadiumScene17(m,q,outcome=null){
   const sky=ctx.createLinearGradient?.(0,0,0,H);
   if(sky?.addColorStop){sky.addColorStop(0,'#526f86');sky.addColorStop(.44,'#b1bec1');sky.addColorStop(1,'#263b40');ctx.fillStyle=sky}else ctx.fillStyle='#526f86';
   ctx.fillRect(0,0,W,H);
-  // Far-side architecture and stepped seating.
-  const sides=[-1,1].sort((a,b)=>Math.abs(cam.pos.y-b*48)-Math.abs(cam.pos.y-a*48));
-  for(const side of sides){
-   if(Math.sign(cam.pos.y)===side&&Math.abs(cam.pos.y)<65)continue;
-   for(let r=4;r>=0;r--){
-    const y=side*(39+r*3.3),z=1.3+r*1.95;
-    poly([point18(-13,y,z),point18(118,y,z),point18(118,y+side*3.3,z+1.05),point18(-13,y+side*3.3,z+1.05)],r%2?'#263b50':'#32495a','#546877',.8)
-   }
-  }
-  for(const end of [-1,1]){
-   for(let r=4;r>=0;r--){
-    const x=(end<0?-6:111)+end*r*3,z=1.3+r*1.95;
-    poly([point18(x,-39,z),point18(x,39,z),point18(x+end*3,39,z+1),point18(x+end*3,-39,z+1)],r%2?'#2d4051':'#394d60','#526775',.8)
-   }
-  }
-  for(const [p,color,n] of crowdRows){
-   const v=project(p);if(!v||v.x<-10||v.x>W+10||v.y<-10||v.y>H+10)continue;
-   if(Math.abs(cam.pos.y-p.y)<6&&Math.abs(cam.pos.x-p.x)<20)continue;
-   const r=C(v.scale*.23,.75,4);ctx.fillStyle=color;ctx.fillRect(v.x-r*.68,v.y-r*.8,r*1.36,r*1.25);ctx.fillRect(v.x-r,v.y+r*.4,r*2,r*1.5)
-  }
-  // Pitch and mowing stripes, rendered in world coordinates.
-  quad(-5,110,-38,38,0,'#175c35');
-  for(let i=0;i<14;i++)quad(i*7.5,(i+1)*7.5,-34,34,.012,i%2?'#39955a':'#31854e');
+  venueScenery25(venue,ctx,project,poly,path,quad,cam,W,H,crowdRows);
+  venueSurface25(venue,poly,quad);
   // Edge texture, then field markings.
   rectangle(0,105,-34,34,'#f0f6e6');path([point18(52.5,-34,.03),point18(52.5,34,.03)],'#eef7e9',2);
   groundMark(52.5,0,9.15,'#eef7e9');
@@ -1969,11 +2062,7 @@ function stadiumScene17(m,q,outcome=null){
    const arc=[];for(let i=0;i<=18;i++){const a=-.93+i*1.86/18;arc.push(point18(x+sign*(11+9.15*Math.cos(a)),9.15*Math.sin(a),.04))}path(arc,'#e7f4e4',1.7);
   }
   const mid=project(point18(52.5,0,.05));if(mid)ellipse(mid.x,mid.y,2.1,1.6,'#fff');
-  // Fictional perimeter boards, without brand logos.
-  for(const side of [-1,1])for(let i=0;i<8;i++){
-   const x=i*13.2;
-   poly([point18(x,side*37,.1),point18(x+12.8,side*37,.1),point18(x+12.8,side*37,1.05),point18(x,side*37,1.05)],i%2?'#234b55':'#1c3546','#82a4a2',.6)
-  }
+  venuePerimeter25(venue,poly,path);
   for(const x of [0,105])for(const y of [-34,34]){path([point18(x,y),point18(x,y,1.6)],'#f7f7f3',1.5);poly([point18(x,y,1.6),point18(x+1,y,1.28),point18(x,y,1.1)],'#fbc84b')}
  }
  function drawRig19(person){
@@ -2046,7 +2135,7 @@ function stadiumScene17(m,q,outcome=null){
   if(celebrating){const score=$('score17'),badge=$('playBadge17');if(score)score.textContent=m.ours+' : '+m.theirs;if(badge){badge.textContent='⚽ COMEMORAÇÃO';badge.className='resolved17'}}
   project=cameraProjection18(cam,W,H);
   const forward24=norm18(point18(cam.target.x-cam.pos.x,cam.target.y-cam.pos.y,cam.target.z-cam.pos.z));
-  clipDepth24=celebrating?pt=>dot18(point18(pt.x-cam.pos.x,pt.y-cam.pos.y,(pt.z||0)-cam.pos.z),forward24):null;
+  clipDepth24=pt=>dot18(point18(pt.x-cam.pos.x,pt.y-cam.pos.y,(pt.z||0)-cam.pos.z),forward24);
   stadium(cam);
   if(label&&celebrating){label.textContent='🎥 Comemoração';label.disabled=true}else if(label&&cameraMode18==='auto'){const text='🎥 Auto · '+CAMERA_NAMES18[shot.name];if(label.textContent!==text)label.textContent=text}
   const shift=C((zone.main.x-52.5)*.48,-16,20),persons=[];
@@ -2219,7 +2308,7 @@ function resolveFree(m,aim,power,curve,height=62,rng=Math.random){
  m.last=plan.text;save();return plan
 }
 function spMarkup20(m,scene,score=null){
- return '<div class="stadium17 spStadium20"><div class="scoreboard17"><div class="score-team17"><span class="teamSwatch17" style="background:'+kit(scene.team)[0]+'"></span><b>'+E(scene.team)+'</b></div><div class="score-center17"><small>'+(scene.free?'78′':'90+3′')+'</small><strong id="spScore20">'+(score?.[0]??m.ours)+' : '+(score?.[1]??m.theirs)+'</strong></div><div class="score-team17 away17"><b>'+E(scene.opponent)+'</b><span class="teamSwatch17" style="background:'+stadiumColors17(m)[1]+'"></span></div></div><div class="pitchWrap18"><canvas id="pitch17" width="960" height="530" role="img" aria-label="Câmera atrás do cobrador; toque ou arraste no gol para escolher direção e altura."></canvas><div class="spDistance20">'+(scene.free?'FALTA · '+scene.distance+' m':'PÊNALTI · 11 m')+'</div></div><div class="stadiumTools17"><button id="musicMatch17" type="button">🔊 Música</button><span id="playBadge17">● COBRANÇA</span><button id="fullMatch17" type="button" aria-label="Alternar tela cheia">⛶</button><button id="exitMatch17" type="button">Salvar e sair</button></div></div>'
+ return '<div class="stadium17 spStadium20"><div class="scoreboard17"><div class="score-team17"><span class="teamSwatch17" style="background:'+kit(scene.team)[0]+'"></span><b>'+E(scene.team)+'</b></div><div class="score-center17"><small>'+(scene.free?'78′':'90+3′')+'</small><strong id="spScore20">'+(score?.[0]??m.ours)+' : '+(score?.[1]??m.theirs)+'</strong></div><div class="score-team17 away17"><b>'+E(scene.opponent)+'</b><span class="teamSwatch17" style="background:'+stadiumColors17(m)[1]+'"></span></div></div><div class="pitchWrap18"><canvas id="pitch17" width="960" height="530" role="img" aria-label="'+E(stadiumVenue25(m).label)+'. Câmera atrás do cobrador; toque ou arraste no gol para escolher direção e altura."></canvas><div class="spDistance20">'+(scene.free?'FALTA · '+scene.distance+' m':'PÊNALTI · 11 m')+'</div></div><div class="stadiumTools17"><button id="musicMatch17" type="button">🔊 Música</button><span id="playBadge17">● COBRANÇA</span><button id="fullMatch17" type="button" aria-label="Alternar tela cheia">⛶</button><button id="exitMatch17" type="button">Salvar e sair</button></div></div>'
 }
 function setRenderer20(canvas,m,scene){
  const ctx=canvas.getContext('2d'),W=SP_W20,H=SP_H20,cam=spCamera20(scene),project=cameraProjection18(cam,W,H),colors=stadiumColors17(m),accent=kit(scene.team)[1];
@@ -2240,23 +2329,16 @@ function setRenderer20(canvas,m,scene){
  function ellipse(x,y,rx,ry,color,stroke=null,w=1){ctx.beginPath();ctx.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}}
  function path(points,color,w){for(let i=1;i<points.length;i++)line(points[i-1],points[i],color,w)}
  function rect(x1,x2,y1,y2){path([point18(x1,y1,.015),point18(x2,y1,.015),point18(x2,y2,.015),point18(x1,y2,.015),point18(x1,y1,.015)],'#e5f6e6',3)}
- const crowdColors=['#cfb35c','#dce5e9','#905e61','#7d9aa2','#526c87','#526e61','#d5bfad'];
- const crowd=[];for(let row=0;row<8;row++)for(let i=0;i<112;i++){const n=(i*47+row*23)%89;crowd.push([point18(111+row*1.65,-36+i*.66,1.6+row*.78),crowdColors[n%7]])}
+ const venue=stadiumVenue25(m),crowd=venueCrowd25(venue);
  let cached=null;
  function pitch(){
   const sky=ctx.createLinearGradient?.(0,0,0,H);if(sky?.addColorStop){sky.addColorStop(0,'#233e55');sky.addColorStop(.8,'#b2c8cf');sky.addColorStop(1,'#527f79');ctx.fillStyle=sky}else ctx.fillStyle='#526f86';ctx.fillRect(0,0,W,H);
-  for(let row=7;row>=0;row--){
-   const x=111+row*1.65,z=1.2+row*.78;
-   poly([point18(x,-38,z),point18(x,38,z),point18(x+1.65,38,z+.45),point18(x+1.65,-38,z+.45)],row%2?'#344c62':'#273a4d','#8294a1',.65)
-  }
-  for(const [p,c] of crowd){const v=project(p);if(!v||v.x<0||v.x>W||v.y<0||v.y>H)continue;const r=C(v.scale*.2,.8,4.5);ctx.fillStyle=c;ctx.fillRect(v.x-r*.65,v.y-r,r*1.3,r*1.4);ctx.fillRect(v.x-r,v.y+r*.4,r*2,r*1.4)}
-  // Sky, pitch perimeter and striped grass with correct 16.5 m / 5.5 m boxes.
-  q(cam.pos.x-4,110,-38,38,0,'#18683d');
-  for(let x=Math.floor((cam.pos.x-5)/6)*6;x<105;x+=6)q(x,Math.min(x+6,105),-34,34,.012,Math.round(x/6)%2?'#388d51':'#2d8449');
+  venueScenery25(venue,ctx,project,poly,path,q,cam,W,H,crowd);
+  venueSurface25(venue,poly,q);
   rect(88.5,105,-20.16,20.16);rect(99.5,105,-9.16,9.16);line(point18(cam.pos.x-3,-34,.04),point18(105,-34,.04),'#edf6e8',2);line(point18(cam.pos.x-3,34,.04),point18(105,34,.04),'#edf6e8',2);
   const arc=[];for(let i=0;i<=30;i++){const a=-.93+i*1.86/30;arc.push(point18(94-9.15*Math.cos(a),9.15*Math.sin(a),.03))}path(arc,'#e8f6eb',2.1);
   const spot=project(point18(94,0,.02));if(spot)ellipse(spot.x,spot.y,3,2,'#fff');
-  for(let i=0;i<12;i++){const y=-35+i*5.9;poly([point18(108.4,y,.15),point18(108.4,y+5.75,.15),point18(108.4,y+5.75,1.2),point18(108.4,y,1.2)],i%2?'#1e3b4d':'#305363','#87a5a5',.7)}
+  venuePerimeter25(venue,poly,path,true);
   // Far goal: transparent mesh and posts behind the keeper.
   const x=105,b=107.25,w=SP_HALF20,z=SP_BAR20;
   poly([point18(x,-w,z),point18(x,w,z),point18(b,w,1.98),point18(b,-w,1.98)],'#dbe8ef16');
